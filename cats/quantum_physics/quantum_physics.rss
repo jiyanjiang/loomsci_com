@@ -7,10 +7,18 @@
     <link>https://www.loomsci.com/cats/quantum_physics/</link>
     <description>Latest Quantum Physics articles from LoomSci</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Sep 2026 09:59:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Sep 2026 11:48:07 GMT</lastBuildDate>
     <atom:link href="https://www.loomsci.com/cats/quantum_physics/quantum_physics.rss"
                rel="self"
                type="application/rss+xml" />
+    <item>
+      <title>Strong Coupling on a Telecom-Band Nanofiber</title>
+      <link>https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25232_strong_coupling_on_a_telecom_band_nanofiber.html</link>
+      <description>A single ytterbium atom strongly couples to a telecom-band nanofiber cavity, enabling a scalable interface between neutral-atom quantum processors and fiber networks.</description>
+      <pubDate>Tue, 22 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25232_strong_coupling_on_a_telecom_band_nanofiber.html</guid>
+      <category>Quantum Physics</category>
+    </item>
     <item>
       <title>Bell Pairs Without a Pump: Teleporting Microwave to Light</title>
       <link>https://www.loomsci.com/pages/2026/09/16/arxiv_2609_16364_bell_pairs_without_a_pump_teleporting_microwave_to_light.html</link>

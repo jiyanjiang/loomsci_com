@@ -7,10 +7,50 @@
     <link>https://www.loomsci.com</link>
     <description>Latest articles from LoomSci</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Sep 2026 09:59:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Sep 2026 11:48:07 GMT</lastBuildDate>
     <atom:link href="https://www.loomsci.com/latest.rss"
                rel="self"
                type="application/rss+xml" />
+    <item>
+      <title>Strong Coupling on a Telecom-Band Nanofiber</title>
+      <link>https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25232_strong_coupling_on_a_telecom_band_nanofiber.html</link>
+      <description>A single ytterbium atom strongly couples to a telecom-band nanofiber cavity, enabling a scalable interface between neutral-atom quantum processors and fiber networks.</description>
+      <pubDate>Tue, 22 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25232_strong_coupling_on_a_telecom_band_nanofiber.html</guid>
+      <category>Quantum Physics</category>
+    </item>
+    <item>
+      <title>Sculpting Visible Light with Sound on a CMOS Chip</title>
+      <link>https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25593_sculpting_visible_light_with_sound_on_a_cmos_chip.html</link>
+      <description>Two acoustic tones shake a CMOS photonic chip, sculpting visible light into tailored sidebands and precise frequency shifts.</description>
+      <pubDate>Tue, 22 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/23/arxiv_2609_25593_sculpting_visible_light_with_sound_on_a_cmos_chip.html</guid>
+      <category>Matter Science</category>
+    </item>
+    <item>
+      <title>Stabilizing a Simple System Defeats Every Algorithm</title>
+      <link>https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20636_stabilizing_a_simple_system_defeats_every_algorithm.html</link>
+      <description>Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.</description>
+      <pubDate>Thu, 17 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20636_stabilizing_a_simple_system_defeats_every_algorithm.html</guid>
+      <category>Mathematics</category>
+    </item>
+    <item>
+      <title>When a Magnetic Whirlpool Learns to Skip</title>
+      <link>https://www.loomsci.com/pages/2026/09/18/arxiv_2608_02552_when_a_magnetic_whirlpool_learns_to_skip.html</link>
+      <description>A twisted optical skyrmion beam makes a magnetic whirlpool rotate, skip, and trace looping trochoidal paths through a thin film.</description>
+      <pubDate>Thu, 17 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/18/arxiv_2608_02552_when_a_magnetic_whirlpool_learns_to_skip.html</guid>
+      <category>Matter Science</category>
+    </item>
+    <item>
+      <title>How Counting Commuting Matrices Revives an Old Identity</title>
+      <link>https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20567_how_counting_commuting_matrices_revives_an_old_identity.html</link>
+      <description>A glowing torus knot, commuting matrix grids, and cylindrical partitions visualize how finite-field counts reveal the hidden geometry behind Rogers–Ramanujan identities.</description>
+      <pubDate>Thu, 17 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20567_how_counting_commuting_matrices_revives_an_old_identity.html</guid>
+      <category>Mathematics</category>
+    </item>
     <item>
       <title>Bell Pairs Without a Pump: Teleporting Microwave to Light</title>
       <link>https://www.loomsci.com/pages/2026/09/16/arxiv_2609_16364_bell_pairs_without_a_pump_teleporting_microwave_to_light.html</link>
@@ -210,46 +250,6 @@
       <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
       <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18743_a_quantum_tower_beneath_cern_listening_for_dark_matter.html</guid>
       <category>Cosmos</category>
-    </item>
-    <item>
-      <title>A Metal That Remembers: Breaking an Old Ferroelectric Taboo</title>
-      <link>https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18189_a_metal_that_remembers_breaking_an_old_ferroelectric_taboo.html</link>
-      <description>Nitrogen-doped cubic silicon carbide becomes a ferroelectric metal: directional conduction electrons preserve a switchable bulk polarization, enabling fast, low-voltage memory devices.</description>
-      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
-      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18189_a_metal_that_remembers_breaking_an_old_ferroelectric_taboo.html</guid>
-      <category>Matter Science</category>
-    </item>
-    <item>
-      <title>Can Machines Learn the Grammar of Emergence?</title>
-      <link>https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18248_can_machines_learn_the_grammar_of_emergence.html</link>
-      <description>An enzyme emerges layer by layer, from a low-entropy architectural skeleton to high-entropy catalytic details, revealing a learnable grammar of construction.</description>
-      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
-      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18248_can_machines_learn_the_grammar_of_emergence.html</guid>
-      <category>Matter Science</category>
-    </item>
-    <item>
-      <title>Painting Voltage Maps with an Exciton Sensor</title>
-      <link>https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18382_painting_voltage_maps_with_an_exciton_sensor.html</link>
-      <description>An exciton sensor in a monolayer molybdenum diselenide crystal maps electrostatic potential across a bilayer semiconductor without electrical contact, revealing the intrinsic voltage landscape hidden by contact resistance.</description>
-      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
-      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2608_18382_painting_voltage_maps_with_an_exciton_sensor.html</guid>
-      <category>Matter Science</category>
-    </item>
-    <item>
-      <title>Building a Superconducting Diode That Reverses Without a Field</title>
-      <link>https://www.loomsci.com/pages/2026/08/21/arxiv_2608_19099_building_a_superconducting_diode_that_reverses_without_a_field.html</link>
-      <description>A superconducting diode built from atomically thin niobium diselenide and chromium tribromide crystals carries current without resistance and flips polarity through magnetic-field history.</description>
-      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
-      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2608_19099_building_a_superconducting_diode_that_reverses_without_a_field.html</guid>
-      <category>Matter Science</category>
-    </item>
-    <item>
-      <title>A Plasma Wakefield Joins the Axion Hunt</title>
-      <link>https://www.loomsci.com/pages/2026/08/21/arxiv_2504_12500_a_plasma_wakefield_joins_the_axion_hunt.html</link>
-      <description>A laser-driven plasma wake replaces superconducting magnets, converting photons into axions and back into a telltale photon signal.</description>
-      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
-      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/08/21/arxiv_2504_12500_a_plasma_wakefield_joins_the_axion_hunt.html</guid>
-      <category>Matter Science</category>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<meta name="description" content="Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.">
+<meta property="og:title" content="Stabilizing a Simple System Defeats Every Algorithm">
+<meta property="og:description" content="Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20636_stabilizing_a_simple_system_defeats_every_algorithm.html">
+
+<meta property="og:image" content="https://www.loomsci.com/images/2026/09/18/arxiv_2609_20636.jpg">
+
+<meta property="og:site_name" content="LoomSci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stabilizing a Simple System Defeats Every Algorithm">
+<meta name="twitter:description" content="Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.">
+
+<meta name="twitter:image" content="https://www.loomsci.com/images/2026/09/18/arxiv_2609_20636.jpg">
+
+
+  <title>Stabilizing a Simple System Defeats Every Algorithm — LoomSci</title>
+  <link rel="alternate" type="application/rss+xml" title="LoomSci RSS" href="/latest.rss">
+  <!-- Favicon & Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo_32x32_v3.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">
+        <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+        <span class="nav-name">LoomSci</span>
+      </a>
+      <div class="nav-links-desktop">
+        
+        <a class="nav-link"
+           href="/cats/quantum_physics/">Quantum</a>
+        
+        <a class="nav-link"
+           href="/cats/artificial_intelligence/">AI</a>
+        
+        <a class="nav-link"
+           href="/cats/bioscience/">Bioscience</a>
+        
+        <a class="nav-link"
+           href="/cats/cosmos/">Cosmos</a>
+        
+        <a class="nav-link"
+           href="/cats/mathematics/">Math</a>
+        
+        <a class="nav-link"
+           href="/cats/matter_science/">Matter</a>
+        
+        <a class="nav-link"
+           href="/cats/people/">People</a>
+        
+        <a class="nav-link"
+           href="/cats/other_sciences/">Other</a>
+        
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle">About</button>
+          <div class="nav-dropdown-menu">
+            <a class="nav-dropdown-item" href="/about.html">About</a>
+            <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+            
+            <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+            
+          </div>
+        </div>
+        <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer">
+      <div class="nav-drawer-overlay"></div>
+      <div class="nav-drawer-content">
+        <div class="nav-drawer-header">
+          <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+          <button class="nav-drawer-close" aria-label="Close">✕</button>
+        </div>
+        <div class="nav-drawer-links">
+          
+          <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+          
+          <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+          
+          <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+          
+          <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+          
+          <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+          
+          <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+          
+          <a class="nav-drawer-link" href="/cats/people/">People</a>
+          
+          <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+          
+          <div class="nav-drawer-collapsible">
+            <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+            <div class="nav-drawer-collapsible-content">
+              <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+              <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+              
+              <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+              
+            </div>
+          </div>
+          <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <!-- MAIN -->
+  
+<div class="article">
+  <h1 class="article-title">Stabilizing a Simple System Defeats Every Algorithm</h1>
+
+  <div class="article-meta">
+    
+    <span>September 18, 2026</span>
+    
+    
+    <span class="card-tag" style="background: #DC262620; color: #DC2626;">Mathematics</span>
+    
+    
+    <span>Source: arXiv:2609.20636</span>
+    
+  </div>
+
+  
+  <figure class="article-hero">
+    <img class="article-hero-img" src="/images/2026/09/18/arxiv_2609_20636.jpg" alt="Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP." />
+    
+    <figcaption class="article-hero-caption">Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.</figcaption>
+    
+  </figure>
+  
+
+  <div class="article-body">
+    <p>Try balancing a broomstick upright on the palm of your hand. You can watch the top tilt, but you cannot see the small eddies of air, the flex of the bristles, or the exact way your muscles fight gravity. You are steering with partial information: you observe the output, and from that output alone you must decide how to move. Control theorists call this <strong>output feedback stabilization</strong>. It is the intellectual architecture behind autopilots, chemical reactors, supply chains, and even the regulation of a beating heart. The broomstick is not a linear system, but it clears the conceptual hurdle: the controller must act on partial observations of a hidden state.</p>
+<p>In a new preprint (arXiv:2609.20636), Amir Ali Ahmadi at Princeton University, together with Yukai Tang, Abraar Chaudhry, and Ijay Narang—a collaboration spanning Princeton, the University of Colorado Boulder, and the Georgia Institute of Technology—asks a sobering question. How hard is it, in general, to compute the controller that stabilizes such a system? The answer, it turns out, is as hard as the hardest problems in computer science. The team shows that unless P = NP, there is no polynomial-time, or even pseudo-polynomial-time, algorithm for output-feedback stabilization of a linear dynamical system with a linear controller. This settles one of the best-known open problems in control theory.</p>
+<p>Unlike the black boxes of modern AI, the systems under study here are deliberately plain: linear equations, linear controllers, no hidden layers. That plainness is exactly what makes the result so disturbing. If the simplest, most transparent class of control systems is computationally intractable under the P ≠ NP hypothesis, then the more complex nonlinear world can only be harder.</p>
+<h2 id="steering-with-one-eye-closed">Steering with one eye closed</h2>
+<p>Consider a simpler system than the broomstick: a car on a hill. You want to hold its speed constant. The engine torque, the gradient, the wind—all of these are internal or hidden; the only measurement you have is the speedometer. A <strong>linear controller</strong> is a fixed rule: if the speed drops below a set point, press the accelerator a little; if it rises, ease off. Output-feedback stabilization asks whether such a rule exists and, if so, whether a computer can find it in reasonable time.</p>
+<p>Behind this example is a <strong>linear dynamical system</strong>: the system’s internal state evolves according to linear equations, and the measured output is a linear combination of that state. This is the workhorse of control engineering, not because the world is truly linear, but because linearity captures small deviations from equilibrium. When a controller can read the full internal state, stabilization is a comparatively well-understood problem. Output feedback removes that privilege, and this is where the trouble begins.</p>
+<p>Now, you are probably thinking that if a system can be stabilized, there should be a fast way to find the controller. That intuition is exactly what the new result overturns. Here is the catch. A system can be <strong>stabilizable</strong> in principle—meaning some feedback rule can drive its state to zero over time—yet that rule may require reading the full internal state. Output feedback only permits the controller to read the measured output. A system may be easy to stabilize when the full state is measured, but deciding whether an output-feedback rule exists can be computationally intractable. This is not willfulness on the system’s part; it is a rigorous statement about the mathematical structure of the problem.</p>
+<h2 id="the-drawer-of-keys">The drawer of keys</h2>
+<p>Here is a mental model. Existence says a key exists somewhere in a vast drawer of possible controllers. Constructability asks whether you can find the key without emptying the drawer piece by piece. The new paper shows that, for output-feedback stabilization, the drawer is so large that no universal shortcut exists—not even a forgivably slow one—unless you can solve the hardest problems in computer science. The drawer is not a physical drawer, of course; it is an abstract space of matrix entries.</p>
+<p>To understand what hard means here, recall <strong>polynomial-time algorithms</strong>. A polynomial-time algorithm runs in time proportional to some fixed power of the input size, such as the square or cube of the number of bits needed to describe the system. That is the gold standard of computational feasibility. But some problems are hard only when the numbers in their input are large. A <strong>pseudo-polynomial-time algorithm</strong> is held to a much more forgiving standard: its runtime may be polynomial in the numeric values appearing in the input, rather than in the number of bits. If even a pseudo-polynomial algorithm is impossible, the hardness is deep and structural.</p>
+<p>The team’s result is exactly that. They prove that, unless P = NP, no polynomial-time algorithm—and not even a pseudo-polynomial one—can solve the general linear output-feedback stabilization problem. Here, P denotes the class of problems a computer can solve quickly, while NP is the class of problems whose candidate solutions can be checked quickly. Whether P equals NP is one of the most famous open questions in mathematics. The new paper plants output-feedback stabilization firmly on the difficult side of that divide.</p>
+<p>The stakes are not purely theoretical. Output feedback stabilization is the setting of most real controllers, because engineers rarely have sensors for every internal state. A negative result for the full class means the search for a universal algorithm should stop, and attention should shift to identifying tractable subclasses. The paper’s title is, in this sense, a boundary sign rather than a surrender.</p>
+<h2 id="a-boundary-on-the-map">A boundary on the map</h2>
+<p>Even more pointedly, the authors construct a family of linear systems that are stabilizable. Each one has a stabilizing linear controller, yet no polynomial-time algorithm can write that controller down in its standard representation—the matrices and gain values an engineer would need to type into a digital controller. In other words, the controller exists, but finding it is computationally out of reach in general. The result holds whether time advances continuously, as in a physical plant, or in discrete steps, as in a digital controller.</p>
+<p>This lands like a boundary marker on the map of constructive mathematics. For centuries, mathematicians have known that an object can exist without our being able to exhibit it explicitly. But here the non-constructive existence has sharp engineering teeth: the system is physically stabilizable, yet no fast program can produce the very controller that stabilizes it. Existence and computability, usually friendly neighbors, part ways. This is not a refusal by nature, but a precise statement about the limits of algorithms.</p>
+<p>For practicing engineers, the result is not a decree of despair. Many real-world systems have special structure that makes stabilization tractable, and specialized heuristics or optimization methods often work well. The hardness is about the general problem—the full class of linear output-feedback systems—not about every instance. The value of the theorem is that it tells researchers where the hard terrain begins.</p>
+<h2 id="the-hard-terrain-finally-marked">The hard terrain, finally marked</h2>
+<p>For the rest of us, the finding is a reminder that the computer can find the controller is not a free assumption. When a controller must act on partial measurements, the space of possible hidden behaviors can grow so rich that the most basic question—how does one stabilize it?—enters the territory of the hardest computational questions we know. It tells us that, in control theory, the gap between knowing a solution exists and actually finding it can be not merely inconvenient but algorithmic.</p>
+<p>The paper also clears a conceptual fog. Instead of searching for one universal fast algorithm, future researchers can now map the frontier: which structural properties make output-feedback stabilization tractable? The authors have already shown that the cleanest setting—linear dynamics, linear controllers, partial output—is as hard as it gets. From here, work can hunt for boundaries and develop certifiably good methods for the structured systems that matter in practice. The door is not closed; it is finally marked with a sign that says where the genuinely hard ground begins.</p>
+<div class="article-byline">
+<p class="byline-name">— Yanjiang</p>
+<p class="byline-bio">Yanjiang is an online editor of LoomSci.com.</p>
+</div>
+<p><strong>References</strong></p>
+<ul>
+<li>Amir Ali Ahmadi <em>et al.</em>, Complexity of Output Feedback Stabilization, arXiv:2609.20636</li>
+</ul>
+  </div>
+
+  <div class="article-copyright">
+    This article was researched, edited, and approved by LoomSci's human editorial team. AI tools were used as an assistive drafting aid. All final creative decisions were made by human editors. © 2026 LoomSci.
+  </div>
+</div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">© 2026 LoomSci</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-tagline">Understanding science in the age of AI</span>
+      </div>
+      <div class="footer-right">
+        <a class="footer-link" href="/about.html">About</a>
+        <a class="footer-link" href="/policy.html">Policy</a>
+        
+        <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        
+        <a class="footer-link" href="/latest.rss">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+  (function(){
+    var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+    if(!h||!d)return;
+    var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+        ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+        cc=d.querySelector('.nav-drawer-collapsible');
+    function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+    function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+    h.onclick=function(){d.classList.contains('open')?close():open();};
+    if(o)o.onclick=close;
+    if(c)c.onclick=close;
+    d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+    if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+    document.onkeydown=function(e){if(e.key==='Escape')close();};
+    window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+  })();
+  </script>
+</body>
+</html>

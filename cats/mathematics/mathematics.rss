@@ -7,10 +7,26 @@
     <link>https://www.loomsci.com/cats/mathematics/</link>
     <description>Latest Mathematics articles from LoomSci</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Sep 2026 09:59:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Sep 2026 11:48:08 GMT</lastBuildDate>
     <atom:link href="https://www.loomsci.com/cats/mathematics/mathematics.rss"
                rel="self"
                type="application/rss+xml" />
+    <item>
+      <title>Stabilizing a Simple System Defeats Every Algorithm</title>
+      <link>https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20636_stabilizing_a_simple_system_defeats_every_algorithm.html</link>
+      <description>Output feedback stabilization, even for simple linear systems, eludes every polynomial-time and pseudo-polynomial-time algorithm unless P equals NP.</description>
+      <pubDate>Thu, 17 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20636_stabilizing_a_simple_system_defeats_every_algorithm.html</guid>
+      <category>Mathematics</category>
+    </item>
+    <item>
+      <title>How Counting Commuting Matrices Revives an Old Identity</title>
+      <link>https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20567_how_counting_commuting_matrices_revives_an_old_identity.html</link>
+      <description>A glowing torus knot, commuting matrix grids, and cylindrical partitions visualize how finite-field counts reveal the hidden geometry behind Rogers–Ramanujan identities.</description>
+      <pubDate>Thu, 17 Sep 2026 16:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.loomsci.com/pages/2026/09/18/arxiv_2609_20567_how_counting_commuting_matrices_revives_an_old_identity.html</guid>
+      <category>Mathematics</category>
+    </item>
     <item>
       <title>Squaring the Shadow: Hyperbolic Cubics Find Their Spectrahedral Form</title>
       <link>https://www.loomsci.com/pages/2026/09/15/arxiv_2609_12957_squaring_the_shadow_hyperbolic_cubics_find_their_spectrahedral_form.html</link>
