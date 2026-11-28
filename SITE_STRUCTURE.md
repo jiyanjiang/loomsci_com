@@ -31,6 +31,8 @@ archive. They are not deleted or rewritten by the product homepage change.
 - Do not delete or rewrite article pages just because the homepage changes.
 - Product images go under `assets/images/loomreport/`; article images stay under
   `images/YYYY/MM/DD/`.
+- GitHub Pages caches CSS for 4 hours. When homepage CSS changes, bump the query
+  string on the homepage stylesheet link (`main.css?v=YYYYMMDD-name`).
 - Shared nav and footer live in the page HTML. A future template refactor should
   move them into one source, but the first launch changes the homepage only.
 - The legacy generator must not overwrite the product homepage. If the archive is
