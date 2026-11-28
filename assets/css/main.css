@@ -822,16 +822,16 @@ body {
 
 .product-hero {
   background: #fff;
-  padding: 72px 0 58px;
+  padding: 56px 0 48px;
 }
 .product-hero-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
-  gap: 52px;
+  gap: 44px;
 }
 .product-hero-copy { min-width: 0; }
 .product-kicker {
@@ -843,12 +843,12 @@ body {
 }
 .product-hero h1 {
   font-family: var(--heading-font);
-  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
-  line-height: 1.04;
+  font-size: clamp(2.2rem, 3.6vw, 3.5rem);
+  line-height: 1.05;
   letter-spacing: -0.045em;
   font-weight: 700;
   color: var(--text);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 .product-sub {
   max-width: 560px;
