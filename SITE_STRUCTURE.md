@@ -17,9 +17,10 @@ archive. They are not deleted or rewritten by the product homepage change.
   index.html                     LoomReport product homepage
   assets/css/main.css            shared site styles
   assets/images/loomreport/      product homepage assets (hero screenshot)
+  library/index.html             Research Library page 1 (30 stories)
   pages/YYYY/MM/DD/...           published article archive
   cats/<category>/               category archive
-  page/N.html                    archived homepage pagination
+  page/N.html                    Research Library pagination, pages 2–12
   about.html                     about page
   policy.html                    policy page
   latest.rss                     legacy archive feed
@@ -45,8 +46,10 @@ Only add these when there is enough content to justify them:
 ```text
 /loomreport/       product detail, sample report, FAQ
 /pricing/          pricing and credits
-/library/          curated entry into the article archive
 ```
+
+The archive entry point is now `/library/`; pages 2–12 remain at
+`/page/2.html` … `/page/12.html`.
 
 Until then, keep the homepage as a single page:
 
