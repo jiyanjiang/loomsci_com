@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>相互作用与无序</title>
+<meta name="description" content="库仑相互作用、无序和边缘重构会改变边缘模式；自由费米图像在强关联或强无序下可能失效。">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261128-loomreport-2">
+<style>
+body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;}
+:root{--domain-accent:#0f62fe;--ibm-black:#161616;--ibm-gray-10:#f4f4f4;--ibm-gray-20:#e0e0e0;--ibm-gray-60:#6f6f6f;--ibm-gray-90:#262626}
+.guide-header{max-width:1200px;margin:0 auto;padding:46px 32px 30px;min-width:0;border-top:4px solid var(--domain-accent);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:24px 56px;align-items:end}
+.guide-kicker{grid-column:1/-1;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--domain-accent);margin-bottom:2px}
+.guide-header h1,.guide-title{min-width:0;overflow-wrap:anywhere;word-break:break-word;font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-size:clamp(2.7rem,5vw,4.35rem);font-weight:600;letter-spacing:-.055em;line-height:1.04;margin:0;color:var(--ibm-black);grid-column:1}
+.guide-header p{min-width:0;overflow-wrap:anywhere;grid-column:2;align-self:end;max-width:430px;margin:0 0 3px;font-size:1rem;line-height:1.65;color:#525252}
+.guide-main{max-width:1200px;margin:0 auto;padding:0 32px}
+.guide-body{padding:24px 0 10px}
+.guide-body h2{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-size:1.8rem;font-weight:600;letter-spacing:-.03em;line-height:1.22;margin:34px 0 8px;color:var(--ibm-black)}
+.guide-body h3{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-size:1.15rem;font-weight:600;line-height:1.4;margin:0 0 7px;color:var(--ibm-black)}
+.guide-body .sub{font-size:.86rem;line-height:1.6;color:var(--ibm-gray-60);margin:4px 0 12px}
+.guide-body .lead{font-size:1.05rem;line-height:1.75;color:#525252;margin:0 0 18px;max-width:900px}
+.guide-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ibm-black);border-bottom:1px solid var(--ibm-gray-20);margin:24px 0 28px}
+.guide-stat{padding:15px 18px 18px;border-right:1px solid var(--ibm-gray-20);background:#fff}
+.guide-stat:last-child{border-right:0}
+.guide-stat b{display:block;font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;font-size:2.1rem;font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--ibm-black)}
+.guide-stat span{display:block;margin-top:6px;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.67rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ibm-gray-60)}
+.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-left:1px solid var(--ibm-gray-20);margin-top:18px}
+.entry-card{border:1px solid var(--ibm-gray-20);border-left:0;background:#fff;padding:18px 20px 20px;min-height:150px;transition:background .15s,border-color .15s}
+.entry-card:hover{background:var(--ibm-gray-10)}
+.entry-card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.64rem;letter-spacing:.04em;color:var(--ibm-gray-60);margin-bottom:12px;text-transform:uppercase}
+.entry-card h3{overflow-wrap:anywhere;font-size:1.1rem;line-height:1.42;font-weight:500;margin:0 0 10px;color:var(--ibm-black)}
+.entry-card h3 a{color:inherit;text-decoration:none;border-bottom:0}.entry-card h3 a:hover{color:var(--domain-accent)}
+.entry-card p{font-size:.86rem;line-height:1.6;color:#525252;margin:0}
+.pill{display:inline-block;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.62rem;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:0;background:var(--ibm-gray-10);color:#525252;white-space:nowrap;text-transform:uppercase}
+.pill.open{background:#fff1e6;color:#8a3800}.pill.partial{background:#edf5ff;color:#0043ce}.pill.contested{background:#fff1f1;color:#a2191f}.pill.confirmed{background:#defbe6;color:#0e6027}
+.guide-legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 0;color:var(--ibm-gray-60);font-size:.76rem}
+.guide-legend span{display:inline-flex;gap:5px;align-items:center}
+.toc{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 12px;border-left:1px solid var(--ibm-gray-20)}
+.toc a{border:1px solid var(--ibm-gray-20);border-left:0;border-radius:0;padding:8px 11px;background:#fff;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.66rem;letter-spacing:.03em;color:#525252;text-decoration:none;text-transform:uppercase}
+.toc a:hover{background:var(--ibm-gray-10);color:var(--ibm-black)}
+.toc a b{color:var(--domain-accent);font-weight:600}
+.searchbox{width:100%;max-width:640px;border:1px solid var(--ibm-gray-20);border-bottom:2px solid var(--ibm-black);border-radius:0;background:#fff;padding:12px 14px;font:inherit;font-size:.9rem;color:var(--ibm-black);margin:10px 0 4px;outline:none}
+.searchbox:focus{border-color:var(--domain-accent);border-bottom-color:var(--domain-accent)}
+.group{border-top:3px solid var(--ibm-black);padding-top:20px;margin-top:30px}
+.grouphead{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.group-index{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.8rem;font-weight:600;color:var(--domain-accent);letter-spacing:.04em}
+.grouphead h3{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;margin:0;color:var(--ibm-black)}
+.grouphead span{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.64rem;letter-spacing:.05em;color:var(--ibm-gray-60);white-space:nowrap;text-transform:uppercase}
+.groupdesc{grid-column:2/4;font-size:.86rem;line-height:1.6;color:#525252;margin:4px 0 10px;max-width:850px}
+.qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;list-style:none;margin:0;padding:0}
+.qitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--ibm-gray-20)}
+.qtext{margin:0;overflow-wrap:anywhere;font-size:.94rem;line-height:1.65;color:var(--ibm-black)}
+.qmeta{display:flex;justify-content:flex-end;padding-top:1px}
+.empty{display:none;padding:18px 0;color:var(--ibm-gray-60);font-size:.88rem}
+.refs{font-size:.82rem;line-height:1.7;padding-left:20px;color:#525252}
+.refs li{margin:6px 0}.refs a{color:var(--ibm-black);text-decoration:underline;text-underline-offset:2px}
+.guide-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:10px 0 20px}
+.guide-table th,.guide-table td{padding:9px 10px;border-bottom:1px solid var(--ibm-gray-20);text-align:left;vertical-align:top}
+.guide-table th{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.65rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--ibm-gray-60)}
+.review-section{border-top:3px solid var(--ibm-black);padding-top:18px;margin:28px 0 0}
+.review-section h2{font-size:1.45rem;margin:0 0 8px}
+.review-section h3{font-size:1.05rem;margin:18px 0 6px}
+.review-section p{font-size:.92rem;line-height:1.75;color:#393939;margin:0 0 10px;max-width:920px}
+.review-list{margin:6px 0 12px;padding-left:20px;font-size:.9rem;line-height:1.7;color:#393939}
+.review-list li{margin:4px 0}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.review-card{border:1px solid var(--ibm-gray-20);padding:13px 15px;background:#fff}
+.review-card h3{font-size:.98rem;margin:0 0 5px}
+.review-card p{font-size:.84rem;line-height:1.6;margin:0}
+.review-card .pill{margin-bottom:7px}
+.table-scroll{overflow-x:auto;margin:10px 0 16px}
+.evidence-table{min-width:720px;font-size:.78rem}
+.evidence-table td{line-height:1.55}
+.node-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.68rem;color:var(--ibm-gray-60);text-transform:uppercase}
+.node-relations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.node-relation{border-top:2px solid var(--ibm-gray-20);padding:9px 10px 0;font-size:.85rem;color:#525252}
+.node-relation b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:var(--ibm-gray-60);text-transform:uppercase;margin-bottom:3px}
+.node-relation a{color:var(--ibm-black);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:768px){.review-grid,.node-relations{grid-template-columns:1fr}}
+.entry-graph{overflow-x:auto;border:1px solid var(--ibm-gray-20);background:#fff;margin:18px 0}
+.entry-graph svg{display:block;width:100%;height:auto;min-width:700px}
+.small{font-size:.82rem;color:var(--ibm-gray-60);line-height:1.6}
+.guide-back{font-size:.82rem;color:var(--ibm-gray-60);margin:24px 0 0}.guide-back a{color:#525252;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1000px){.entry-grid,.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qlist{grid-template-columns:1fr}.guide-header{grid-template-columns:1fr;gap:14px}.guide-header p{grid-column:1;max-width:700px}.guide-header h1{grid-column:1}}
+@media(max-width:768px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .guide-header{display:block;padding:30px 18px 22px;border-top-width:4px}.guide-header h1{font-size:1.95rem;word-break:break-all;max-width:100%}.guide-header p{max-width:none;margin-top:1rem}.guide-main{padding:0 18px}
+ .guide-stats{grid-template-columns:repeat(2,1fr)}.guide-stat:nth-child(2){border-right:0}.guide-stat:nth-child(-n+2){border-bottom:1px solid var(--ibm-gray-20)}
+ .guide-body h2{font-size:1.55rem}.grouphead{grid-template-columns:36px minmax(0,1fr)}.grouphead span{grid-column:2;margin-top:2px}.groupdesc{grid-column:2}
+ .qitem{grid-template-columns:1fr}.qmeta{grid-column:1;justify-content:flex-start}.entry-grid{grid-template-columns:1fr}
+ .toc{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:hidden}.toc a{border-left:1px solid var(--ibm-gray-20);overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body style="--domain-accent: #0f62fe">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="guide-header" id="top"><div class="guide-kicker">NODE / MATERIALS GUIDE</div><h1>相互作用与无序</h1><p>库仑相互作用、无序和边缘重构会改变边缘模式；自由费米图像在强关联或强无序下可能失效。</p></header><main class="guide-main"><div class="guide-body"><div class="node-meta"><span>机制</span><span>·</span><span>有争议</span><span>·</span><span>证据等级：综述级</span><span>·</span><span>最后核对：2026-12-08</span></div><section class="review-section"><h2>范围</h2><p>本页讨论相互作用与无序对拓扑边缘的影响，不把所有偏离理想量子化的现象都归因于拓扑保护失败。</p><h3>已建立</h3><p>在量子自旋霍尔边缘中，非磁性无序不能产生单粒子背散射；但相互作用、边缘重构和磁性杂质可以引入新的散射通道。</p><p>分数量子霍尔边缘是强关联边缘，不能用自由费米图像完整描述；边缘模式与体拓扑序、分数激发相互关联。</p><p>无序和有限温度会改变边缘的相干性、电导平台和局域态密度；拓扑保护不等于所有测量都理想。</p><h3>边界与反例</h3><ul class="review-list"><li>“拓扑保护”通常指单粒子背散射被禁止，不等于对所有多体散射或边缘重构免疫。</li><li>弱无序、强无序和磁性无序是不同区间，不能用同一个结论覆盖。</li><li>体态导电和接触效应可能伪装成边缘散射；需要非局域测量区分。</li></ul><h3>证据表</h3><div class="table-scroll"><table class="guide-table evidence-table"><thead><tr><th>主张</th><th>来源</th><th>位置</th><th>类型</th><th>独立性</th></tr></thead><tbody><tr><td>相互作用和无序会改变螺旋边缘的输运；保护只针对特定散射通道。</td><td>X.-L. Qi 2011</td><td>Sec. II.C.2 (Interactions and quenched disorder)</td><td>综述</td><td>综述</td></tr><tr><td>分数量子霍尔边缘是强关联边缘，与体拓扑序和分数激发相联系。</td><td>X.-G. Wen 2017</td><td>Sec. III.B (Quantum Hall states)</td><td>综述</td><td>综述</td></tr><tr><td>量子自旋霍尔边缘的输运需要同时考虑保护、无序和相互作用。</td><td>J. Maciejko 2011</td><td>review</td><td>综述</td><td>综述</td></tr></tbody></table></div><h3>关系</h3><div class="node-relations"><div class="node-relation"><b>影响</b><a href="/portal/zh/materials/nodes/quantum-spin-hall/">量子自旋霍尔态</a></div><div class="node-relation"><b>影响</b><a href="/portal/zh/materials/nodes/fractional-quantum-hall/">分数量子霍尔态</a></div><div class="node-relation"><b>约束</b><a href="/portal/zh/materials/nodes/bulk-boundary-correspondence/">体边对应</a></div></div><h3>关联问题</h3><p><a href="/portal/zh/fractional-quantum-hall-spin-hall/">返回：体拓扑序与边缘物理</a></p><h3>参考文献</h3><ul class="refs"><li><a href="" target="_blank" rel="noopener">X.-L. Qi 2011 · Topological insulators and superconductors</a></li><li><a href="" target="_blank" rel="noopener">X.-G. Wen 2017 · Colloquium: Zoo of quantum-topological phases of matter</a></li><li><a href="" target="_blank" rel="noopener">J. Maciejko 2011 · The quantum spin Hall effect</a></li></ul></section><p class="guide-back"><a href="/portal/zh/fractional-quantum-hall-spin-hall/">← 返回根问题</a></p></div></main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
