@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261128-loomreport-2">
 <style>
 body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;}
-:root{--ibm-blue:#0f62fe;--ibm-black:#161616;--ibm-gray-10:#f4f4f4;--ibm-gray-20:#e0e0e0;--ibm-gray-60:#6f6f6f;--ibm-gray-90:#262626}
-.guide-header{max-width:1200px;margin:0 auto;padding:46px 32px 30px;min-width:0;border-top:4px solid var(--ibm-blue);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:24px 56px;align-items:end}
-.guide-kicker{grid-column:1/-1;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ibm-blue);margin-bottom:2px}
+:root{--domain-accent:#0f62fe;--ibm-black:#161616;--ibm-gray-10:#f4f4f4;--ibm-gray-20:#e0e0e0;--ibm-gray-60:#6f6f6f;--ibm-gray-90:#262626}
+.guide-header{max-width:1200px;margin:0 auto;padding:46px 32px 30px;min-width:0;border-top:4px solid var(--domain-accent);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:24px 56px;align-items:end}
+.guide-kicker{grid-column:1/-1;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--domain-accent);margin-bottom:2px}
 .guide-header h1,.guide-title{min-width:0;overflow-wrap:anywhere;word-break:break-word;font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-size:clamp(2.7rem,5vw,4.35rem);font-weight:600;letter-spacing:-.055em;line-height:1.04;margin:0;color:var(--ibm-black);grid-column:1}
 .guide-header p{min-width:0;overflow-wrap:anywhere;grid-column:2;align-self:end;max-width:430px;margin:0 0 3px;font-size:1rem;line-height:1.65;color:#525252}
 .guide-main{max-width:1200px;margin:0 auto;padding:0 32px}
@@ -30,7 +30,7 @@ body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif
 .entry-card:hover{background:var(--ibm-gray-10)}
 .entry-card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.64rem;letter-spacing:.04em;color:var(--ibm-gray-60);margin-bottom:12px;text-transform:uppercase}
 .entry-card h3{overflow-wrap:anywhere;font-size:1.1rem;line-height:1.42;font-weight:500;margin:0 0 10px;color:var(--ibm-black)}
-.entry-card h3 a{color:inherit;text-decoration:none;border-bottom:0}.entry-card h3 a:hover{color:var(--ibm-blue)}
+.entry-card h3 a{color:inherit;text-decoration:none;border-bottom:0}.entry-card h3 a:hover{color:var(--domain-accent)}
 .entry-card p{font-size:.86rem;line-height:1.6;color:#525252;margin:0}
 .pill{display:inline-block;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.62rem;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:0;background:var(--ibm-gray-10);color:#525252;white-space:nowrap;text-transform:uppercase}
 .pill.open{background:#fff1e6;color:#8a3800}.pill.partial{background:#edf5ff;color:#0043ce}.pill.contested{background:#fff1f1;color:#a2191f}.pill.confirmed{background:#defbe6;color:#0e6027}
@@ -39,12 +39,12 @@ body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif
 .toc{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 12px;border-left:1px solid var(--ibm-gray-20)}
 .toc a{border:1px solid var(--ibm-gray-20);border-left:0;border-radius:0;padding:8px 11px;background:#fff;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.66rem;letter-spacing:.03em;color:#525252;text-decoration:none;text-transform:uppercase}
 .toc a:hover{background:var(--ibm-gray-10);color:var(--ibm-black)}
-.toc a b{color:var(--ibm-blue);font-weight:600}
+.toc a b{color:var(--domain-accent);font-weight:600}
 .searchbox{width:100%;max-width:640px;border:1px solid var(--ibm-gray-20);border-bottom:2px solid var(--ibm-black);border-radius:0;background:#fff;padding:12px 14px;font:inherit;font-size:.9rem;color:var(--ibm-black);margin:10px 0 4px;outline:none}
-.searchbox:focus{border-color:var(--ibm-blue);border-bottom-color:var(--ibm-blue)}
+.searchbox:focus{border-color:var(--domain-accent);border-bottom-color:var(--domain-accent)}
 .group{border-top:3px solid var(--ibm-black);padding-top:20px;margin-top:30px}
 .grouphead{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:baseline}
-.group-index{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.8rem;font-weight:600;color:var(--ibm-blue);letter-spacing:.04em}
+.group-index{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.8rem;font-weight:600;color:var(--domain-accent);letter-spacing:.04em}
 .grouphead h3{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;margin:0;color:var(--ibm-black)}
 .grouphead span{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.64rem;letter-spacing:.05em;color:var(--ibm-gray-60);white-space:nowrap;text-transform:uppercase}
 .groupdesc{grid-column:2/4;font-size:.86rem;line-height:1.6;color:#525252;margin:4px 0 10px;max-width:850px}
@@ -73,7 +73,7 @@ body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif
 }
 </style>
 </head>
-<body>
+<body style="--domain-accent: #0f62fe">
 
 <nav class="nav">
   <div class="nav-inner">
