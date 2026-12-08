@@ -58,6 +58,26 @@ body{font-family:"IBM Plex Sans","Helvetica Neue",Arial,"PingFang SC",sans-serif
 .guide-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:10px 0 20px}
 .guide-table th,.guide-table td{padding:9px 10px;border-bottom:1px solid var(--ibm-gray-20);text-align:left;vertical-align:top}
 .guide-table th{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.65rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--ibm-gray-60)}
+.review-section{border-top:3px solid var(--ibm-black);padding-top:18px;margin:28px 0 0}
+.review-section h2{font-size:1.45rem;margin:0 0 8px}
+.review-section h3{font-size:1.05rem;margin:18px 0 6px}
+.review-section p{font-size:.92rem;line-height:1.75;color:#393939;margin:0 0 10px;max-width:920px}
+.review-list{margin:6px 0 12px;padding-left:20px;font-size:.9rem;line-height:1.7;color:#393939}
+.review-list li{margin:4px 0}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.review-card{border:1px solid var(--ibm-gray-20);padding:13px 15px;background:#fff}
+.review-card h3{font-size:.98rem;margin:0 0 5px}
+.review-card p{font-size:.84rem;line-height:1.6;margin:0}
+.review-card .pill{margin-bottom:7px}
+.table-scroll{overflow-x:auto;margin:10px 0 16px}
+.evidence-table{min-width:720px;font-size:.78rem}
+.evidence-table td{line-height:1.55}
+.node-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:.68rem;color:var(--ibm-gray-60);text-transform:uppercase}
+.node-relations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.node-relation{border-top:2px solid var(--ibm-gray-20);padding:9px 10px 0;font-size:.85rem;color:#525252}
+.node-relation b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:var(--ibm-gray-60);text-transform:uppercase;margin-bottom:3px}
+.node-relation a{color:var(--ibm-black);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:768px){.review-grid,.node-relations{grid-template-columns:1fr}}
 .entry-graph{overflow-x:auto;border:1px solid var(--ibm-gray-20);background:#fff;margin:18px 0}
 .entry-graph svg{display:block;width:100%;height:auto;min-width:700px}
 .small{font-size:.82rem;color:var(--ibm-gray-60);line-height:1.6}
