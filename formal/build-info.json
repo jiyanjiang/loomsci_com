@@ -1,0 +1,16 @@
+{
+  "site": "LoomSci Formal",
+  "stage": "E0 human preview",
+  "version": "v0.2c",
+  "content_updated_at": "2026-12-10",
+  "chapters": 2,
+  "theorems": 9,
+  "lean_declarations": 22,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_review_status": "pending",
+  "artifact": "loomsciformal-lean-v0.2c.tar.gz"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "loomsci.formal.index.v1",
+  "language": "en",
+  "title": "Formal Condensed Matter and Magnetism",
+  "updated_at": "2026-12-10",
+  "mechanism_schema": "/formal/data/en/mechanism-schema.json",
+  "chapters": [
+    {
+      "chapter_id": "cm-spin",
+      "title": "Spin algebra",
+      "subtitle": "Spin-1/2, Pauli matrices, and the two-spin singlet/triplet",
+      "part": 1,
+      "part_title": "Spin and magnetism",
+      "order": 1,
+      "reading_minutes": 22,
+      "url": "/formal/data/en/condensed-matter/spin.json",
+      "markdown": "/formal/data/en/condensed-matter/spin.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-spin.json",
+      "theorem_count": 6,
+      "status": "source"
+    },
+    {
+      "chapter_id": "cm-heisenberg-dimer",
+      "title": "Heisenberg dimer",
+      "subtitle": "Exchange coupling, singlet/triplet splitting, and the two-spin spectrum",
+      "part": 1,
+      "part_title": "Spin and magnetism",
+      "order": 2,
+      "reading_minutes": 16,
+      "url": "/formal/data/en/condensed-matter/heisenberg-dimer.json",
+      "markdown": "/formal/data/en/condensed-matter/heisenberg-dimer.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-heisenberg-dimer.json",
+      "theorem_count": 3,
+      "status": "source"
+    }
+  ],
+  "mechanism_count": 2
+}

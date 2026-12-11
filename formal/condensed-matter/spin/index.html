@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Spin algebra · LoomSci Formal</title>
+<meta name="description" content="Spin-1/2, Pauli matrices, and the two-spin singlet/triplet">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 01 · Spin and magnetism</div>
+  <h1>Spin algebra</h1>
+  <p class="formal-lead">本章从二维复希尔伯特空间出发，写出自旋-1/2 的矩阵表示、对易关系、S² 与 Sz 的谱，以及两自旋的单态/三重态。所有定义和定理都有对应的 Lean 声明。</p>
+  <div class="formal-meta"><span>Spin-1/2, Pauli matrices, and the two-spin singlet/triplet</span><span>6 theorem IDs</span><span>17 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/spin.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>How can a two-level quantum system carry angular momentum? What are the operators, commutation relations, and eigenstates of a spin-1/2 object? And what happens when two spin-1/2 objects are combined?</p>
+<p>This chapter builds the smallest non-trivial model in magnetism. It is small enough to write down with explicit matrices, but rich enough to contain the singlet/triplet structure that reappears in exchange interactions, the Heisenberg dimer, and many later models.</p>
+<p>The chapter is deliberately finite-dimensional. No thermodynamic limit, field theory, or topology is assumed.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the spin-1/2 operators as Pauli matrices;</li>
+<li>derive the commutation relations of spin operators;</li>
+<li>compute the spectrum of <code>S^2</code> and <code>S_z</code> for one spin-1/2;</li>
+<li>apply raising and lowering operators to the computational basis;</li>
+<li>construct the two-spin singlet and triplet states;</li>
+<li>distinguish an informal proof from a Lean proof.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>complex numbers and 2-by-2 matrices;</li>
+<li>vector spaces, bases, eigenvalues, and eigenvectors;</li>
+<li>Dirac notation at the level of <code>|up&gt;</code> and <code>|down&gt;</code>;</li>
+<li>the idea of a tensor product of two two-dimensional spaces.</li>
+</ul>
+<p>No prior knowledge of magnetism is required.</p></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>A spin-1/2 object is not a tiny classical arrow. It is a two-dimensional quantum system whose observable angular momentum has a fixed magnitude and two possible values along a chosen axis.</p>
+<p>In units where <code>hbar = 1</code>, the three spin components are half the Pauli matrices. The non-commutativity of those matrices is the algebraic origin of the quantum behaviour: different spin components cannot be sharp at the same time. The total spin squared, <code>S^2</code>, commutes with every component and can be sharp together with one chosen component, conventionally <code>S_z</code>.</p>
+<p>For two spins, the tensor product has four states. Those four states split into one singlet and three triplet states. The singlet is rotationally invariant and entangled; the triplet carries total spin one. This is the first example of angular-momentum addition and the first place where an exchange Hamiltonian becomes natural.</p>
+<p>Throughout this chapter we use <code>hbar = 1</code>. Restoring <code>hbar</code> only requires multiplying each spin operator by <code>hbar</code>.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-spin-half-state-space">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-spin-half-state-space</code></div>
+  <div class="formal-prose"><p>The state space of a single spin-1/2 is a two-dimensional complex Hilbert space</p>
+<p><code>H_1 = C^2</code></p>
+<p>with an orthonormal basis written as</p>
+<p><code>|up&gt; = (1, 0)^T</code>, <code>|down&gt; = (0, 1)^T</code>.</p>
+<p>A general pure state is <code>alpha |up&gt; + beta |down&gt;</code> with <code>|alpha|^2 + |beta|^2 = 1</code>. In this basis, <code>|up&gt;</code> and <code>|down&gt;</code> are the eigenstates of <code>S_z</code> with eigenvalues <code>+1/2</code> and <code>-1/2</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-pauli-matrices">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-pauli-matrices</code></div>
+  <div class="formal-prose"><p>The Pauli matrices are</p>
+<p><code>sigma_x = [[0, 1], [1, 0]]</code>,</p>
+<p><code>sigma_y = [[0, -i], [i, 0]]</code>,</p>
+<p><code>sigma_z = [[1, 0], [0, -1]]</code>.</p>
+<p>They are Hermitian, traceless, and square to the identity:</p>
+<p><code>sigma_i^2 = I_2</code> for <code>i = x, y, z</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-spin-operators">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-spin-operators</code></div>
+  <div class="formal-prose"><p>The spin operators are</p>
+<p><code>S_i = (1/2) sigma_i</code>, <code>i = x, y, z</code>,</p>
+<p>and the total spin squared is</p>
+<p><code>S^2 = S_x^2 + S_y^2 + S_z^2</code>.</p>
+<p>With <code>hbar = 1</code>, these operators have the usual angular-momentum dimensions of action. The commutator of two operators is <code>[A, B] = A B - B A</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ladder-operators">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ladder-operators</code></div>
+  <div class="formal-prose"><p>The raising and lowering operators are</p>
+<p><code>S_+ = S_x + i S_y</code>,</p>
+<p><code>S_- = S_x - i S_y</code>.</p>
+<p>They are not Hermitian: <code>(S_+)^dagger = S_-</code>. They are useful because they move between <code>S_z</code> eigenstates.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-two-spin-total">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-two-spin-total</code></div>
+  <div class="formal-prose"><p>For two spin-1/2 objects, the two-spin state space is</p>
+<p><code>H_2 = H_1 tensor H_1</code>,</p>
+<p>with product basis</p>
+<p><code>|up up&gt;</code>, <code>|up down&gt;</code>, <code>|down up&gt;</code>, <code>|down down&gt;</code>.</p>
+<p>The total spin operator is</p>
+<p><code>S = S_1 + S_2</code>,</p>
+<p>where <code>S_1</code> acts on the first factor and <code>S_2</code> on the second. The total spin squared is</p>
+<p><code>S^2 = S_x^2 + S_y^2 + S_z^2</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/Spin.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-pauli-algebra">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-pauli-algebra</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The Pauli matrices satisfy</p>
+<p><code>sigma_i sigma_j = delta_ij I_2 + i epsilon_ijk sigma_k</code>,</p>
+<p>with summation over the repeated index <code>k</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.pauli_algebra</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Pauli matrices are the standard matrices in def-pauli-matrices.</li><li>Indices i, j, k range over x, y, z.</li><li>The Levi-Civita symbol is normalized by epsilon_xyz = +1.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-spin-commutation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-spin-commutation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The spin operators satisfy</p>
+<p><code>[S_i, S_j] = i epsilon_ijk S_k</code>,</p>
+<p>with summation over <code>k</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.spin_commutation</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>hbar = 1.</li><li>S_i = (1/2) sigma_i.</li><li>The Pauli algebra of thm-pauli-algebra holds.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-casimir-spin-half">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-casimir-spin-half</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> On the spin-1/2 state space,</p>
+<p><code>S^2 = (3/4) I_2</code>.</p>
+<p>In particular, every vector in <code>C^2</code> is an eigenvector of <code>S^2</code> with eigenvalue <code>3/4</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.casimir_spin_half</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The state space is C^2.</li><li>S_i = (1/2) sigma_i.</li><li>S^2 = S_x^2 + S_y^2 + S_z^2.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-sz-spectrum">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-sz-spectrum</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The operator <code>S_z</code> has eigenvalues <code>+1/2</code> and <code>-1/2</code>, with eigenvectors <code>|up&gt;</code> and <code>|down&gt;</code> respectively.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.sz_up</code><code>LoomSciPhys.sz_down</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The basis is |up&gt; = (1, 0)^T and |down&gt; = (0, 1)^T.</li><li>S_z = (1/2) sigma_z.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ladder-spin-half">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ladder-spin-half</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The ladder operators act as</p>
+<p><code>S_+ |down&gt; = |up&gt;</code>, <code>S_+ |up&gt; = 0</code>,</p>
+<p><code>S_- |up&gt; = |down&gt;</code>, <code>S_- |down&gt; = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.ladder_plus_down</code><code>LoomSciPhys.ladder_plus_up</code><code>LoomSciPhys.ladder_minus_up</code><code>LoomSciPhys.ladder_minus_down</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>S_+ = S_x + i S_y and S_- = S_x - i S_y.</li><li>The basis is |up&gt;, |down&gt;.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-two-spin-singlet-triplet">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-two-spin-singlet-triplet</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The two-spin space decomposes into one singlet and three triplet states:</p>
+<p><code>|1, 1&gt; = |up up&gt;</code>,</p>
+<p><code>|1, 0&gt; = (|up down&gt; + |down up&gt;) / sqrt(2)</code>,</p>
+<p><code>|1, -1&gt; = |down down&gt;</code>,</p>
+<p><code>|0, 0&gt; = (|up down&gt; - |down up&gt;) / sqrt(2)</code>.</p>
+<p>The triplet states have <code>S^2 = 2</code>; the singlet has <code>S^2 = 0</code>. The corresponding <code>S_z</code> eigenvalues are <code>+1, 0, -1</code> for the triplet and <code>0</code> for the singlet.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.two_spin_singlet_sq</code><code>LoomSciPhys.two_spin_triplet0_sq</code><code>LoomSciPhys.two_spin_triplet_plus_sq</code><code>LoomSciPhys.two_spin_triplet_minus_sq</code><code>LoomSciPhys.two_spin_singlet_sz</code><code>LoomSciPhys.two_spin_triplet0_sz</code><code>LoomSciPhys.two_spin_triplet_plus_sz</code><code>LoomSciPhys.two_spin_triplet_minus_sz</code></div>
+    <div><b>File</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Two spin-1/2 objects.</li><li>S = S_1 + S_2 and S^2 = S_x^2 + S_y^2 + S_z^2.</li><li>The product basis is |up up&gt;, |up down&gt;, |down up&gt;, |down down&gt;.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p>The proofs below are informal. They do not change the formal status of the theorems, which remains <code>unstated</code> until a Lean statement exists.</p>
+<p><strong>Pauli algebra.</strong> Compute the products directly. The diagonal products give <code>sigma_x^2 = sigma_y^2 = sigma_z^2 = I_2</code>. The off-diagonal products give <code>sigma_x sigma_y = i sigma_z</code>, <code>sigma_y sigma_z = i sigma_x</code>, and <code>sigma_z sigma_x = i sigma_y</code>; reversing the order changes the sign. These six identities are exactly the content of the Pauli algebra.</p>
+<p><strong>Spin commutator.</strong> Use <code>S_i = (1/2) sigma_i</code> and the Pauli commutator <code>[sigma_i, sigma_j] = 2 i epsilon_ijk sigma_k</code>. Dividing by four gives the stated spin commutator.</p>
+<p><strong>Casimir for spin-1/2.</strong> Each Pauli matrix squares to the identity, so each <code>S_i^2</code> equals <code>(1/4) I_2</code>. Adding the three contributions gives <code>S^2 = (3/4) I_2</code>.</p>
+<p><strong><code>S_z</code> spectrum.</strong> The matrix <code>S_z = (1/2) diag(1, -1)</code> is diagonal in the chosen basis, so its eigenvalues and eigenvectors can be read off directly.</p>
+<p><strong>Ladder action.</strong> In the <code>|up&gt;, |down&gt;</code> basis,</p>
+<p><code>S_+ = [[0, 1], [0, 0]]</code>, <code>S_- = [[0, 0], [1, 0]]</code>.</p>
+<p>Multiplying these matrices by the basis vectors gives the four stated actions.</p>
+<p><strong>Singlet and triplet.</strong> Use</p>
+<p><code>S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2</code>.</p>
+<p>For two spin-1/2 objects, <code>S_1^2 = S_2^2 = (3/4) I</code>, so the first two terms give <code>(3/2) I</code>. The operator <code>S_1 dot S_2</code> has eigenvalue <code>-3/4</code> on the singlet and <code>+1/4</code> on the triplet. Substitution gives <code>S^2 = 0</code> on the singlet and <code>S^2 = 2</code> on the triplet. The stated vectors are the standard singlet/triplet basis.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/Spin.lean</code>. Mathlib <code>v4.12.0</code> is staged and the file is checked by <code>lake build</code>.</p>
+<p>Formalized objects:</p>
+<ul>
+<li><code>SpinHalf</code> as <code>Fin 2 -&gt; Complex</code>;</li>
+<li><code>pauliX</code>, <code>pauliY</code>, <code>pauliZ</code> as <code>Matrix (Fin 2) (Fin 2) Complex</code>;</li>
+<li><code>spinX</code>, <code>spinY</code>, <code>spinZ</code> as half the corresponding Pauli matrices;</li>
+<li><code>totalSpinSq</code> as the sum of squares;</li>
+<li><code>TwoSpin</code> as <code>Fin 4 -&gt; Complex</code>, with explicit two-spin <code>S_x</code>, <code>S_y</code>,</li>
+</ul>
+<p><code>S_z</code>, and <code>S^2</code> matrices;</p>
+<ul>
+<li>normalized singlet and triplet vectors.</li>
+</ul>
+<p>The six theorem statements in this chapter are represented by kernel-checked Lean theorems: the Pauli algebra, spin commutators, <code>S^2 = 3/4</code>, the <code>S_z</code> spectrum, the ladder action, and the two-spin singlet/triplet spectrum.</p>
+<p>The formal status and the physical evidence status are separate. A completed Lean proof moves <code>formal_status</code> to <code>proved</code>; it does not by itself establish any experimental claim.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-spin-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-01</code></div><div class="formal-prose"><p>Verify by matrix multiplication that</p>
+<p><code>sigma_x sigma_y = i sigma_z</code>, <code>sigma_y sigma_x = -i sigma_z</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Using the Pauli matrices,</p>
+<p><code>sigma_x sigma_y = [[i, 0], [0, -i]] = i sigma_z</code>,</p>
+<p>while reversing the order gives <code>-i sigma_z</code>. The other Pauli products follow by cyclic permutation.</p></div></details></article><article class="formal-exercise" id="ex-spin-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-02</code></div><div class="formal-prose"><p>Compute <code>S^2 |up&gt;</code> using <code>S^2 = S_x^2 + S_y^2 + S_z^2</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Each <code>S_i^2</code> is <code>(1/4) I_2</code>, so</p>
+<p><code>S^2 |up&gt; = (3/4) |up&gt;</code>.</p>
+<p>The state <code>|up&gt;</code> is an eigenvector of <code>S^2</code> with eigenvalue <code>3/4</code>.</p></div></details></article><article class="formal-exercise" id="ex-spin-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-03</code></div><div class="formal-prose"><p>Compute <code>S_+ |down&gt;</code> and <code>S_- |up&gt;</code>. Explain why the names raising and lowering are appropriate.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>S_+ |down&gt; = |up&gt;</code> and <code>S_- |up&gt; = |down&gt;</code>. In the <code>S_z</code> basis, <code>S_+</code> raises the eigenvalue by one unit and <code>S_-</code> lowers it by one unit.</p></div></details></article><article class="formal-exercise" id="ex-spin-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-04</code></div><div class="formal-prose"><p>Show that the singlet vector</p>
+<p><code>|0, 0&gt; = (|up down&gt; - |down up&gt;) / sqrt(2)</code></p>
+<p>is annihilated by <code>S_z</code> and by <code>S^2</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The singlet is a superposition of <code>|up down&gt;</code> and <code>|down up&gt;</code> with opposite signs, so the total <code>S_z</code> eigenvalue is <code>(1/2) + (-1/2) = 0</code>. Using <code>S^2 = (3/2) I + 2 S_1 dot S_2</code> and <code>S_1 dot S_2 = -3/4</code> on the singlet gives <code>S^2 = 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-spin-05"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-05</code></div><div class="formal-prose"><p>Compute the eigenvalue of <code>S_1 dot S_2</code> on <code>|1, 1&gt;</code> and on <code>|0, 0&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>S_1 dot S_2</code> has eigenvalue <code>+1/4</code> on the triplet state <code>|1, 1&gt;</code> and <code>-3/4</code> on the singlet state <code>|0, 0&gt;</code>. Equivalently, <code>S^2</code> is <code>2</code> on the triplet and <code>0</code> on the singlet.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>Spin is not a classical arrow.</strong> <code>|up&gt;</code> and <code>|down&gt;</code> refer to a chosen</li>
+</ul>
+<p>quantization axis, not to a literal spatial orientation.</p>
+<ul>
+<li><strong><code>S^2</code> is not <code>S_z^2</code>.</strong> For spin-1/2, <code>S^2</code> has eigenvalue <code>3/4</code>, while</li>
+</ul>
+<p><code>S_z^2</code> has eigenvalue <code>1/4</code> on both basis states.</p>
+<ul>
+<li><strong>The singlet is not a product state.</strong> It is entangled; neither spin has a</li>
+</ul>
+<p>definite <code>S_z</code> value in the singlet.</p>
+<ul>
+<li><strong>Units matter.</strong> The matrices above use <code>hbar = 1</code>. Restoring <code>hbar</code></li>
+</ul>
+<p>multiplies every spin operator by <code>hbar</code>.</p>
+<ul>
+<li><strong>A formal proof is not a physical confirmation.</strong> Lean can check a</li>
+</ul>
+<p>statement about a model; it cannot by itself confirm that the model describes a particular material.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, *Modern Quantum</li>
+</ul>
+<p>Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.</p>
+<ul>
+<li><code>cohen-tannoudji-1977</code> — C. Cohen-Tannoudji, B. Diu, and F. Laloë,</li>
+</ul>
+<p><em>Quantum Mechanics</em>, Vol. 1, Wiley, 1977, Ch. IV.</p>
+<ul>
+<li><code>nielsen-chuang-2010</code> — M. A. Nielsen and I. L. Chuang, *Quantum Computation</li>
+</ul>
+<p>and Quantum Information*, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.</p>
+<ul>
+<li><code>griffiths-2018</code> — D. J. Griffiths and D. F. Schroeter, *Introduction to</li>
+</ul>
+<p>Quantum Mechanics*, 3rd ed., Cambridge University Press, 2018, Ch. 4.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>No material node is linked in this first agent edition. Node links will be added only after the node audit, so that a formal chapter is not presented as evidence for a material claim it does not support.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-spin/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
