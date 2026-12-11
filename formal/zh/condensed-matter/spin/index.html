@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>自旋代数 · LoomSci Formal</title>
 <meta name="description" content="自旋-1/2、Pauli 矩阵与两自旋单态/三重态">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
 <link rel="stylesheet" href="/formal/formal.css">
 <script>
@@ -23,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -84,6 +87,14 @@ window.MathJax = {
   </div>
 </nav>
 
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
 
 
 <header class="formal-header">
@@ -94,12 +105,24 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+
   <div class="formal-article-actions">
     <a href="/formal/zh/condensed-matter/">← 章节列表</a>
     <a href="/formal/zh/status/">形式化状态 →</a>
     <a href="/formal/data/en/condensed-matter/spin.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
+  
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
     <b>阅读提示</b>
     <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
   </div>
@@ -319,11 +342,43 @@ window.MathJax = {
 <li><code>nielsen-chuang-2010</code> — M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.</li>
 <li><code>griffiths-2018</code> — D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018, Ch. 4.</li>
 </ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>第一版 agent edition 尚未链接材料节点。节点链接要等节点审计完成后再加入，避免让形式化章节看起来像是在为某个材料主张提供证据。</p></div></section>
-  <section class="formal-section">
+  <section class="formal-section formal-formal-only">
     <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
     <p><a href="/formal/zh/mechanisms/cm-spin/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">
