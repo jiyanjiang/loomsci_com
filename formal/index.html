@@ -4,10 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>凝聚态与磁学形式化讲义 · LoomSci Formal</title>
-<meta name="description" content="LoomSci Formal 的人类预览与 agent 数据入口。">
+<title>选择语言 · LoomSci Formal</title>
+<meta name="description" content="LoomSci Formal 中文版与 agent 数据入口。">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
 <link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
 <body class="formal-site">
 
@@ -74,89 +88,33 @@
 
 <header class="formal-header">
   <div class="formal-kicker">LOOMSCI · FORMAL</div>
-  <h1>凝聚态与磁学形式化讲义</h1>
-  <p class="formal-lead">从自旋代数开始，一本可以运行、可以检查的凝聚态讲义。这里展示当前已经形式化的定义、定理、机制卡和 Lean 对应关系。</p>
-  <div class="formal-meta"><span>E0 human preview</span><span>content 2026-12-10</span><span>site v0.2c</span></div>
+  <h1>LoomSci Formal</h1>
+  <p class="formal-lead">选择阅读语言。中文为 C1 人类完整版；英文页面保留 canonical 正文与 E0 agent 数据入口。</p>
+  <div class="formal-meta"><span>C1 中文版</span><span>E0 agent data</span><span>Lean verified</span></div>
 </header>
 
 <main class="formal-main">
-  
-<section class="formal-stats" aria-label="当前规模">
-  <div><b>2</b><span>chapters</span></div>
-  <div><b>9</b><span>theorem IDs</span></div>
-  <div><b>22</b><span>Lean declarations</span></div>
-  <div><b>9</b><span>proved</span></div>
-  <div><b>3</b><span>allowed axioms</span></div>
-  <div><b>1</b><span>typed edges</span></div>
-</section>
-<div class="formal-note">
-  <strong>预览版。</strong> 中文用于导航、状态和阅读提示；章节正文暂时保留英文 canonical。
-  这不是完整的 C1 中文版，也不是 E1 英文人类版。
-  <span class="formal-inline-status">2 个机制仍待 source review。</span>
-</div>
-
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>Spin → Heisenberg dimer</span></div>
-    <div class="formal-chapter-grid">
-<a class="formal-chapter-card" href="/formal/condensed-matter/spin/">
-  <div class="formal-card-top"><span>CHAPTER 01</span><span>Spin and magnetism</span></div>
-  <h3>Spin algebra</h3>
-  <p>Spin-1/2, Pauli matrices, and the two-spin singlet/triplet</p>
-  <div class="formal-card-stats">
-    <span>6 theorem IDs</span>
-    <span>17 Lean declarations</span>
-    <span>22 min</span>
+  <div class="formal-chapter-grid">
+    <a class="formal-chapter-card" href="/formal/zh/">
+      <div class="formal-card-top"><span>中文</span><span>C1 人类完整版</span></div>
+      <h3>凝聚态与磁学形式化讲义</h3>
+      <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
+      <div class="formal-card-stats"><span>2 章</span><span>9 个定理</span><span>22 个 Lean 声明</span></div>
+    </a>
+    <a class="formal-chapter-card" href="/formal/preview/">
+      <div class="formal-card-top"><span>English</span><span>E0 human preview</span></div>
+      <h3>Formal Condensed Matter and Magnetism</h3>
+      <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
+      <div class="formal-card-stats"><span>2 chapters</span><span>9 theorem IDs</span><span>22 Lean declarations</span></div>
+    </a>
   </div>
-</a>
-
-<a class="formal-chapter-card" href="/formal/condensed-matter/heisenberg-dimer/">
-  <div class="formal-card-top"><span>CHAPTER 02</span><span>Spin and magnetism</span></div>
-  <h3>Heisenberg dimer</h3>
-  <p>Exchange coupling, singlet/triplet splitting, and the two-spin spectrum</p>
-  <div class="formal-card-stats">
-    <span>3 theorem IDs</span>
-    <span>5 Lean declarations</span>
-    <span>16 min</span>
-  </div>
-</a>
-</div>
-  </section>
-  <section class="formal-section formal-two-col">
-    <div>
-      <h2>当前证明了什么</h2>
-      <p>9 个 theorem ID 全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
-      <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
-      <p><a class="formal-button" href="/formal/status/">查看形式化状态总览 →</a></p>
-    </div>
-    <div class="formal-edge-card">
-      <div class="formal-kicker">TYPED COMPOSITION</div>
-      <div class="formal-edge-line"><a href="/formal/mechanisms/cm-spin/">cm-spin</a><span>→</span><a href="/formal/mechanisms/cm-heisenberg-dimer/">cm-heisenberg-dimer</a></div>
-      <p>两自旋状态空间和 singlet/triplet 基是 dimer 交换项的输入接口。</p>
-    </div>
-  </section>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>Agent 入口</h2><span>machine-readable</span></div>
+    <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
     <div class="formal-agent-grid">
-      <a href="/formal/llms.txt"><b>llms.txt</b><span>导航与入口</span></a>
-      <a href="/formal/data/en/index.json"><b>index.json</b><span>章节索引</span></a>
-      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>9 个 theorem</span></a>
-      <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>定律与 Lean 映射</span></a>
-    </div>
-  </section>
-  <section class="formal-section formal-two-col">
-    <div>
-      <h2>这一版还包括</h2>
-      <ul class="formal-list">
-        <li>章节页：定义、定理、证明思路、习题与形式化说明；</li>
-        <li>状态页：逐条查看 theorem → Lean declaration 映射；</li>
-        <li>机制页：对象、参数、定律、组合边；</li>
-        <li>参考页：状态语义与阅读边界。</li>
-      </ul>
-    </div>
-    <div class="formal-callout">
-      <b>下一阶段</b>
-      <p>当前是 E0 agent 数据 + 人类预览。下一步是 C1 中文人类版，或继续形式化 <code>cm-three-spin-heisenberg</code>。</p>
-      <p><a href="/formal/reference/">先看状态语义 →</a></p>
+      <a href="/formal/llms.txt"><b>llms.txt</b><span>navigation</span></a>
+      <a href="/formal/data/en/index.json"><b>index.json</b><span>chapters</span></a>
+      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>theorem registry</span></a>
+      <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>Lean mapping</span></a>
     </div>
   </section>
 </main>

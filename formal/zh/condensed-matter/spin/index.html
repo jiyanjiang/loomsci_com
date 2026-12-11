@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>自旋代数 · LoomSci Formal</title>
+<meta name="description" content="自旋-1/2、Pauli 矩阵与两自旋单态/三重态">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+<header class="formal-header">
+  <div class="formal-kicker">第 01 章 · Spin and magnetism</div>
+  <h1>自旋代数</h1>
+  <p class="formal-lead">本章从二维复希尔伯特空间出发，写出自旋-1/2 的矩阵表示、对易关系、$S^2$ 与 $S_z$ 的谱，以及两自旋的单态/三重态。所有定义和定理都有对应的 Lean 声明。</p>
+  <div class="formal-meta"><span>自旋-1/2、Pauli 矩阵与两自旋单态/三重态</span><span>6 个定理编号</span><span>17 个 Lean 声明</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/spin.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>本章要回答什么</h2><div class="formal-prose"><p>一个两能级量子系统如何携带角动量？自旋-1/2 的算符、对易关系和本征态是什么？两个自旋-1/2 组合后又会发生什么？</p>
+<p>本章建立磁学中最小的非平凡模型。它小到可以写出显式矩阵，却又足以包含单态/三重态结构；这一结构会反复出现在交换相互作用、Heisenberg dimer 以及后续模型中。</p>
+<p>本章刻意停留在有限维：不引入热力学极限、场论或拓扑。</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>学习目标</h2><div class="formal-prose"><p>读完本章，读者应能：</p>
+<ol>
+<li>用 Pauli 矩阵写出自旋-1/2 算符；</li>
+<li>推导自旋算符的对易关系；</li>
+<li>计算单个自旋-1/2 的 $S^2$ 与 $S_z$ 谱；</li>
+<li>把升、降算符作用在计算基上；</li>
+<li>构造两自旋单态与三重态；</li>
+<li>区分自然语言证明与 Lean 证明。</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>预备知识</h2><div class="formal-prose"><ul>
+<li>复数与 $2\times 2$ 矩阵；</li>
+<li>向量空间、基、本征值与 eigenvectors；</li>
+<li>到 $|\uparrow\rangle$、$|\downarrow\rangle$ 程度的 Dirac 记号；</li>
+<li>两个二维空间张量积的直观概念。</li>
+</ul>
+<p>不要求预先学过磁学。</p></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>自旋-1/2 不是一枚微小的经典箭头。它是一个二维量子系统；可观测角动量有固定大小，但沿某个选定轴只有两个可能取值。</p>
+<p>取 $\hbar=1$，三个自旋分量就是 Pauli 矩阵的一半。Pauli 矩阵的不对易性正是量子行为的代数来源：不同自旋分量不能同时取确定值。总自旋平方 $S^2$ 与每个分量都对易，因此可以与一个选定分量（通常取 $S_z$）同时确定。</p>
+<p>对两个自旋，张量积空间有四维。四个态分成一个单态和三个三重态。单态在旋转下不变，并且是纠缠态；三重态携带总自旋 1。这是角动量相加的第一个例子，也是交换 Hamiltonian 第一次自然出现的地方。</p>
+<p>全章取 $\hbar=1$。恢复 $\hbar$ 只需把每个自旋算符乘以 $\hbar$。</p></div></section><section class="formal-section" id="sec-definitions"><h2>定义</h2>
+<article class="formal-def" id="def-spin-half-state-space">
+  <div class="formal-card-top"><span>定义</span><code>def-spin-half-state-space</code></div>
+  <div class="formal-prose"><p>单个自旋-1/2 的状态空间是二维复希尔伯特空间</p>
+<p>$\mathcal{H}_1=\mathbb{C}^2$，</p>
+<p>其正交归一基写作</p>
+<p>$|\uparrow\rangle=(1,0)^T$，$|\downarrow\rangle=(0,1)^T$。</p>
+<p>一般纯态为 $\alpha|\uparrow\rangle+\beta|\downarrow\rangle$，并满足 $|\alpha|^2+|\beta|^2=1$。在这个基中，$|\uparrow\rangle$ 和 $|\downarrow\rangle$ 是 $S_z$ 的本征态，本征值分别为 $+\frac{1}{2}$ 和 $-\frac{1}{2}$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-pauli-matrices">
+  <div class="formal-card-top"><span>定义</span><code>def-pauli-matrices</code></div>
+  <div class="formal-prose"><p>Pauli 矩阵为</p>
+<p>$\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$，</p>
+<p>$\sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}$，</p>
+<p>$\sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$。</p>
+<p>它们都是 Hermitian、无迹，并且平方等于单位矩阵：</p>
+<p>$\sigma_i^2=I_2$，其中 $i=x,y,z$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-spin-operators">
+  <div class="formal-card-top"><span>定义</span><code>def-spin-operators</code></div>
+  <div class="formal-prose"><p>自旋算符为</p>
+<p>$S_i=\frac{1}{2}\sigma_i$，$i=x,y,z$，</p>
+<p>总自旋平方为</p>
+<p>$S^2=S_x^2+S_y^2+S_z^2$。</p>
+<p>取 $\hbar=1$ 时，这些算符具有通常的作用量角动量量纲。两个算符的对易子定义为 $[A,B]=AB-BA$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ladder-operators">
+  <div class="formal-card-top"><span>定义</span><code>def-ladder-operators</code></div>
+  <div class="formal-prose"><p>升、降算符为</p>
+<p>$S_+=S_x+iS_y$，</p>
+<p>$S_-=S_x-iS_y$。</p>
+<p>它们不是 Hermitian 的：$(S_+)^\dagger=S_-$。它们的作用是在 $S_z$ 本征态之间移动。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/Spin.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-two-spin-total">
+  <div class="formal-card-top"><span>定义</span><code>def-two-spin-total</code></div>
+  <div class="formal-prose"><p>对两个自旋-1/2，两自旋状态空间为</p>
+<p>$\mathcal{H}_2=\mathcal{H}_1\otimes\mathcal{H}_1$，</p>
+<p>其乘积基为</p>
+<p>$|\uparrow\uparrow\rangle$、$|\uparrow\downarrow\rangle$、$|\downarrow\uparrow\rangle$、$|\downarrow\downarrow\rangle$。</p>
+<p>总自旋算符为</p>
+<p>$S=S_1+S_2$，</p>
+<p>其中 $S_1$ 作用在第一个因子上，$S_2$ 作用在第二个因子上。总自旋平方为</p>
+<p>$S^2=S_x^2+S_y^2+S_z^2$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/Spin.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>定理</h2>
+<article class="formal-theorem" id="thm-pauli-algebra">
+  <div class="formal-card-top"><span>定理</span><code>thm-pauli-algebra</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> Pauli 矩阵满足</p>
+<p>$\sigma_i\sigma_j=\delta_{ij}I_2+i\varepsilon_{ijk}\sigma_k$，</p>
+<p>其中对重复指标 $k$ 求和。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.pauli_algebra</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Pauli 矩阵取 <code>def-pauli-matrices</code> 中的标准矩阵。</li><li>指标 $i,j,k$ 取 $x,y,z$。</li><li>Levi-Civita 符号取 $\varepsilon_{xyz}=+1$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-spin-commutation">
+  <div class="formal-card-top"><span>定理</span><code>thm-spin-commutation</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 自旋算符满足</p>
+<p>$[S_i,S_j]=i\varepsilon_{ijk}S_k$，</p>
+<p>其中对 $k$ 求和。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.spin_commutation</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>$\hbar=1$。</li><li>$S_i=\frac{1}{2}\sigma_i$。</li><li><code>thm-pauli-algebra</code> 的 Pauli 代数成立。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-casimir-spin-half">
+  <div class="formal-card-top"><span>定理</span><code>thm-casimir-spin-half</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 在自旋-1/2 状态空间上，</p>
+<p>$S^2=\frac{3}{4}I_2$。</p>
+<p>特别地，$\mathbb{C}^2$ 中每个向量都是 $S^2$ 的本征向量，本征值为 $\frac{3}{4}$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.casimir_spin_half</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>状态空间为 $\mathbb{C}^2$。</li><li>$S_i=\frac{1}{2}\sigma_i$。</li><li>$S^2=S_x^2+S_y^2+S_z^2$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-sz-spectrum">
+  <div class="formal-card-top"><span>定理</span><code>thm-sz-spectrum</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 算符 $S_z$ 的本征值为 $+\frac{1}{2}$ 和 $-\frac{1}{2}$，对应本征向量分别为 $|\uparrow\rangle$ 和 $|\downarrow\rangle$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.sz_up</code><code>LoomSciPhys.sz_down</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>基为 $|\uparrow\rangle=(1,0)^T$ 与 $|\downarrow\rangle=(0,1)^T$。</li><li>$S_z=\frac{1}{2}\sigma_z$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ladder-spin-half">
+  <div class="formal-card-top"><span>定理</span><code>thm-ladder-spin-half</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 升、降算符的作用为</p>
+<p>$S_+|\downarrow\rangle=|\uparrow\rangle$，$S_+|\uparrow\rangle=0$，</p>
+<p>$S_-|\uparrow\rangle=|\downarrow\rangle$，$S_-|\downarrow\rangle=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.ladder_plus_down</code><code>LoomSciPhys.ladder_plus_up</code><code>LoomSciPhys.ladder_minus_up</code><code>LoomSciPhys.ladder_minus_down</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>$S_+=S_x+iS_y$，$S_-=S_x-iS_y$。</li><li>基为 $|\uparrow\rangle,|\downarrow\rangle$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-two-spin-singlet-triplet">
+  <div class="formal-card-top"><span>定理</span><code>thm-two-spin-singlet-triplet</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 两自旋空间分解为一个单态和三个三重态：</p>
+<p>$|1,1\rangle=|\uparrow\uparrow\rangle$，</p>
+<p>$|1,0\rangle=\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$，</p>
+<p>$|1,-1\rangle=|\downarrow\downarrow\rangle$，</p>
+<p>$|0,0\rangle=\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$。</p>
+<p>三重态的 $S^2=2$，单态的 $S^2=0$。对应的 $S_z$ 本征值对三重态为 $+1,0,-1$，对单态为 $0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <code>LoomSciPhys.two_spin_singlet_sq</code><code>LoomSciPhys.two_spin_triplet0_sq</code><code>LoomSciPhys.two_spin_triplet_plus_sq</code><code>LoomSciPhys.two_spin_triplet_minus_sq</code><code>LoomSciPhys.two_spin_singlet_sz</code><code>LoomSciPhys.two_spin_triplet0_sz</code><code>LoomSciPhys.two_spin_triplet_plus_sz</code><code>LoomSciPhys.two_spin_triplet_minus_sz</code></div>
+    <div><b>文件</b> <code>LoomSciPhys/Spin.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>两个自旋-1/2 对象。</li><li>$S=S_1+S_2$，$S^2=S_x^2+S_y^2+S_z^2$。</li><li>乘积基为 $|\uparrow\uparrow\rangle,|\uparrow\downarrow\rangle,|\downarrow\uparrow\rangle,|\downarrow\downarrow\rangle$。</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p>下面的证明是自然语言说明。它们不改变定理的形式状态；当前形式状态以 Lean 声明和 theorem 卡片为准。</p>
+<p><strong>Pauli 代数。</strong> 直接计算乘积。对角乘积给出 $\sigma_x^2=\sigma_y^2=\sigma_z^2=I_2$。非对角乘积给出 $\sigma_x\sigma_y=i\sigma_z$、$\sigma_y\sigma_z=i\sigma_x$、$\sigma_z\sigma_x=i\sigma_y$；交换顺序会改变符号。这六个恒等式正是 Pauli 代数的内容。</p>
+<p><strong>自旋对易子。</strong> 利用 $S_i=\frac{1}{2}\sigma_i$ 与 Pauli 对易子 $[\sigma_i,\sigma_j]=2i\varepsilon_{ijk}\sigma_k$。两边除以四，即得所需的自旋对易关系。</p>
+<p><strong>自旋-1/2 的 Casimir。</strong> 每个 Pauli 矩阵平方都是单位矩阵，所以每个 $S_i^2$ 等于 $\frac{1}{4}I_2$。三项相加得到 $S^2=\frac{3}{4}I_2$。</p>
+<p><strong>$S_z$ 的谱。</strong> 在所选取的基中，$S_z=\frac{1}{2}\operatorname{diag}(1,-1)$ 是对角矩阵，因此本征值和本征向量可以直接读出。</p>
+<p><strong>升、降算符的作用。</strong> 在 $|\uparrow\rangle,|\downarrow\rangle$ 基中，</p>
+<p>$S_+=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}$，$S_-=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}$。</p>
+<p>把它们作用在基向量上，就得到四个作用关系。</p>
+<p><strong>单态与三重态。</strong> 利用</p>
+<p>$S^2=S_1^2+S_2^2+2S_1\cdot S_2$。</p>
+<p>对两个自旋-1/2，$S_1^2=S_2^2=\frac{3}{4}I$，所以前两项给出 $\frac{3}{2}I$。算符 $S_1\cdot S_2$ 在单态上的本征值为 $-\frac{3}{4}$，在三重态上为 $+\frac{1}{4}$。代入可得单态 $S^2=0$，三重态 $S^2=2$。所列向量就是标准的单态/三重态基。</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>形式化说明</h2><div class="formal-prose"><p>Lean 目标文件是 <code>LoomSciPhys/Spin.lean</code>。Mathlib <code>v4.12.0</code> 已预编译，文件由 <code>lake build</code> 检查。</p>
+<p>已形式化的对象包括：</p>
+<ul>
+<li><code>SpinHalf</code>，即 <code>Fin 2 -&gt; Complex</code>；</li>
+<li><code>pauliX</code>、<code>pauliY</code>、<code>pauliZ</code>，即 <code>Matrix (Fin 2) (Fin 2) Complex</code>；</li>
+<li><code>spinX</code>、<code>spinY</code>、<code>spinZ</code>，即对应 Pauli 矩阵的一半；</li>
+<li><code>totalSpinSq</code>，即三项平方和；</li>
+<li><code>TwoSpin</code>，即 <code>Fin 4 -&gt; Complex</code>，以及显式的两自旋 $S_x,S_y,S_z,S^2$ 矩阵；</li>
+<li>归一化的单态与三重态向量。</li>
+</ul>
+<p>本章六个定理陈述都由 kernel-checked Lean 定理表示：Pauli 代数、自旋对易子、$S^2=\frac{3}{4}$、$S_z$ 谱、升/降算符作用，以及两自旋单态/三重态谱。</p>
+<p>形式状态与物理证据状态是分开的。Lean 证明完成只把 <code>formal_status</code> 推到 <code>proved</code>；它本身不建立任何实验结论。</p></div></section><section class="formal-section" id="sec-exercises"><h2>习题</h2><article class="formal-exercise" id="ex-spin-01"><div class="formal-card-top"><span>习题</span><code>ex-spin-01</code></div><div class="formal-prose"><p>用矩阵乘法验证</p>
+<p>$\sigma_x\sigma_y=i\sigma_z$，$\sigma_y\sigma_x=-i\sigma_z$。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>利用 Pauli 矩阵，</p>
+<p>$\sigma_x\sigma_y=\begin{pmatrix}i&amp;0\\0&amp;-i\end{pmatrix}=i\sigma_z$，</p>
+<p>交换顺序则得到 $-i\sigma_z$。其余 Pauli 乘积可由循环置换得到。</p></div></details></article><article class="formal-exercise" id="ex-spin-02"><div class="formal-card-top"><span>习题</span><code>ex-spin-02</code></div><div class="formal-prose"><p>利用 $S^2=S_x^2+S_y^2+S_z^2$ 计算 $S^2|\uparrow\rangle$。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>每个 $S_i^2$ 都是 $\frac{1}{4}I_2$，所以</p>
+<p>$S^2|\uparrow\rangle=\frac{3}{4}|\uparrow\rangle$。</p>
+<p>因此 $|\uparrow\rangle$ 是 $S^2$ 的本征向量，本征值为 $\frac{3}{4}$。</p></div></details></article><article class="formal-exercise" id="ex-spin-03"><div class="formal-card-top"><span>习题</span><code>ex-spin-03</code></div><div class="formal-prose"><p>计算 $S_+|\downarrow\rangle$ 与 $S_-|\uparrow\rangle$，并解释“升”“降”这两个名字为什么合适。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$S_+|\downarrow\rangle=|\uparrow\rangle$，$S_-|\uparrow\rangle=|\downarrow\rangle$。在 $S_z$ 基中，$S_+$ 把本征值提高一个单位，$S_-$ 把本征值降低一个单位，因此分别称为升算符和降算符。</p></div></details></article><article class="formal-exercise" id="ex-spin-04"><div class="formal-card-top"><span>习题</span><code>ex-spin-04</code></div><div class="formal-prose"><p>证明单态向量</p>
+<p>$|0,0\rangle=\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$</p>
+<p>被 $S_z$ 和 $S^2$ 湮灭。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>单态是 $|\uparrow\downarrow\rangle$ 与 $|\downarrow\uparrow\rangle$ 的异号叠加，所以总 $S_z$ 本征值为 $\frac{1}{2}+(-\frac{1}{2})=0$。利用 $S^2=\frac{3}{2}I+2S_1\cdot S_2$，且单态上 $S_1\cdot S_2=-\frac{3}{4}$，得到 $S^2=0$。</p></div></details></article><article class="formal-exercise" id="ex-spin-05"><div class="formal-card-top"><span>习题</span><code>ex-spin-05</code></div><div class="formal-prose"><p>计算 $S_1\cdot S_2$ 在 $|1,1\rangle$ 和 $|0,0\rangle$ 上的本征值。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$S_1\cdot S_2$ 在三重态 $|1,1\rangle$ 上的本征值为 $+\frac{1}{4}$，在单态 $|0,0\rangle$ 上为 $-\frac{3}{4}$。等价地，$S^2$ 在三重态上为 $2$，在单态上为 $0$。</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>常见误解</h2><div class="formal-prose"><ul>
+<li><strong>自旋不是经典箭头。</strong> $|\uparrow\rangle$ 和 $|\downarrow\rangle$ 是相对于选定量子化轴而言，不是字面意义上的空间朝向。</li>
+<li><strong>$S^2$ 不是 $S_z^2$。</strong> 对自旋-1/2，$S^2$ 的本征值是 $\frac{3}{4}$，而 $S_z^2$ 在两个基态上的本征值都是 $\frac{1}{4}$。</li>
+<li><strong>单态不是乘积态。</strong> 它是纠缠态；单态中任何一个自旋都没有确定的 $S_z$ 值。</li>
+<li><strong>单位很重要。</strong> 上面的矩阵取 $\hbar=1$。恢复 $\hbar$ 时，每个自旋算符都要乘以 $\hbar$。</li>
+<li><strong>形式证明不是物理确认。</strong> Lean 可以检查关于模型的陈述，但它本身不能确认该模型描述了某种具体材料。</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>参考文献</h2><div class="formal-prose"><p>本章使用的参考条目如下（书目信息保留原文）：</p>
+<ul>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020, Ch. 3.</li>
+<li><code>cohen-tannoudji-1977</code> — C. Cohen-Tannoudji, B. Diu, and F. Laloë, <em>Quantum Mechanics</em>, Vol. 1, Wiley, 1977, Ch. IV.</li>
+<li><code>nielsen-chuang-2010</code> — M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.</li>
+<li><code>griffiths-2018</code> — D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018, Ch. 4.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>第一版 agent edition 尚未链接材料节点。节点链接要等节点审计完成后再加入，避免让形式化章节看起来像是在为某个材料主张提供证据。</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/cm-spin/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
