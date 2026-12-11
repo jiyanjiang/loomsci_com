@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Three-spin Heisenberg triangle · LoomSci Formal</title>
+<meta name="description" content="Symmetric triangle, quartet/doublet spectrum, and antiferromagnetic preference">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 03 · Spin and magnetism</div>
+  <h1>Three-spin Heisenberg triangle</h1>
+  <p class="formal-lead">Symmetric triangle, quartet/doublet spectrum, and antiferromagnetic preference</p>
+  <div class="formal-meta"><span>Symmetric triangle, quartet/doublet spectrum, and antiferromagnetic preference</span><span>5 theorem IDs</span><span>5 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/three-spin-heisenberg.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What happens when three spin-1/2 objects are coupled pairwise on a triangle? Why does the eight-dimensional product space split into a four-dimensional quartet and two doublets? And which sector is lower for an antiferromagnetic coupling?</p>
+<p>This chapter extends the dimer composition edge to a three-body interaction graph. It keeps the same finite-dimensional matrix language.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the symmetric three-spin Heisenberg Hamiltonian;</li>
+<li>identify the quartet and doublet sectors;</li>
+<li>state the quartet and doublet energies;</li>
+<li>compute the quartet-doublet gap;</li>
+<li>explain why the doublet is lower for <code>J &gt; 0</code>.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>the spin-1/2 operators and two-spin basis from <code>cm-spin</code>;</li>
+<li>the dimer Hamiltonian and singlet/triplet spectrum from <code>cm-heisenberg-dimer</code>;</li>
+<li>finite-dimensional matrix notation;</li>
+<li><code>hbar = 1</code>.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>Three localized spin-1/2 moments on a triangle are coupled by isotropic exchange. The total spin is still a good quantum number because every pairwise coupling has the same strength in the symmetric triangle.</p>
+<p>The product space has dimension eight. Angular-momentum addition gives one quartet with total spin <code>3/2</code> and two doublets with total spin <code>1/2</code>. In the symmetric triangle the Hamiltonian is diagonal in this total-spin basis: the quartet has energy <code>3J/4</code>, and both doublets have energy <code>-3J/4</code>.</p>
+<p>For <code>J &gt; 0</code> the doublet is lower. The model is deliberately minimal: it excludes anisotropy, a magnetic field, disorder, and coupling to an environment.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-three-spin-state-space">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-three-spin-state-space</code></div>
+  <div class="formal-prose"><p>The three-spin product space is</p>
+<p><code>H_3 = C^2 tensor C^2 tensor C^2</code>,</p>
+<p>with ordered product basis</p>
+<p><code>|up up up&gt;</code>, <code>|up up down&gt;</code>, <code>|up down up&gt;</code>, <code>|up down down&gt;</code>, <code>|down up up&gt;</code>, <code>|down up down&gt;</code>, <code>|down down up&gt;</code>, <code>|down down down&gt;</code>.</p>
+<p>It is an eight-dimensional complex vector space. We use <code>hbar = 1</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-symmetric-triangle-hamiltonian">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-symmetric-triangle-hamiltonian</code></div>
+  <div class="formal-prose"><p>The symmetric three-spin Heisenberg Hamiltonian is</p>
+<p><code>H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)</code>,</p>
+<p>where <code>S_A</code>, <code>S_B</code>, and <code>S_C</code> are the spin operators on the three sites. The coupling <code>J</code> is the same on every edge of the triangle.</p>
+<p>Equivalently, in the total-spin basis,</p>
+<p><code>H = (J/2) (S_total^2 - (9/4) I)</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-three-spin-total-spin-basis">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-three-spin-total-spin-basis</code></div>
+  <div class="formal-prose"><p>The eight product states decompose into:</p>
+<ul>
+<li>one quartet with total spin <code>3/2</code> and four states;</li>
+<li>two doublets with total spin <code>1/2</code>, four states total.</li>
+</ul>
+<p>The explicit vectors used in the formalization are unnormalized eigenvectors. Their normalization does not affect the eigenvalue equations.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-three-spin-hamiltonian-hermitian">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-three-spin-hamiltonian-hermitian</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For real <code>J</code>, the symmetric three-spin Heisenberg Hamiltonian is Hermitian.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_hamiltonian_hermitian</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The state space is the eight-dimensional three-spin product space.</li><li>The coupling J is real.</li><li>The Hamiltonian is the symmetric triangle H = J sum of pairwise spin dot products.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-quartet-energy">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-three-spin-quartet-energy</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Every quartet state is an eigenstate of <code>H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)</code> with eigenvalue <code>3J/4</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_quartet_energy</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The state space is the eight-dimensional three-spin product space.</li><li>The Hamiltonian is the symmetric triangle.</li><li>The quartet vectors span the total-spin 3/2 sector.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-doublet-energy">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-three-spin-doublet-energy</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Every doublet state is an eigenstate of <code>H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)</code> with eigenvalue <code>-3J/4</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_doublet_energy</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The state space is the eight-dimensional three-spin product space.</li><li>The Hamiltonian is the symmetric triangle.</li><li>The doublet vectors span the two total-spin 1/2 sectors.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-gap">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-three-spin-gap</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The quartet-doublet energy gap is <code>3J/2</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_energy_gap</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Quartet energy is 3J/4.</li><li>Doublet energy is -3J/4.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-antiferromagnetic">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-three-spin-antiferromagnetic</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For <code>J &gt; 0</code>, the doublet energy <code>-3J/4</code> is lower than the quartet energy <code>3J/4</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_antiferromagnetic</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>J is a positive real number.</li><li>The doublet energy is -3J/4 and the quartet energy is 3J/4.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p><strong>Total-spin decomposition.</strong> For three spin-1/2 objects,</p>
+<p><code>S_total^2 = S_A^2 + S_B^2 + S_C^2 + 2 (S_A dot S_B + S_B dot S_C + S_A dot S_C)</code>.</p>
+<p>Each single-spin Casimir is <code>3/4 I</code>, so the first three terms give <code>9/4 I</code>. Therefore the pairwise sum is <code>(S_total^2 - 9/4 I)/2</code>. Multiplying by <code>J</code> gives the Hamiltonian in the total-spin basis.</p>
+<p><strong>Spectrum.</strong> The total-spin sectors satisfy <code>S_total^2 = 15/4 I</code> on the quartet and <code>S_total^2 = 3/4 I</code> on each doublet. Substitution gives <code>3J/4</code> and <code>-3J/4</code>.</p>
+<p><strong>Gap.</strong> Subtract the doublet energy from the quartet energy:</p>
+<p><code>3J/4 - (-3J/4) = 3J/2</code>.</p>
+<p><strong>Antiferromagnetic preference.</strong> For <code>J &gt; 0</code>, <code>-3J/4 &lt; 3J/4</code>, so the doublet is lower.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code>. The file defines the eight-dimensional product basis, the symmetric triangle Hamiltonian, explicit quartet/doublet vectors, and kernel-checked eigenvalue equations.</p>
+<p>The formal exchange constant is complex in the matrix eigenvalue statements. The real-coupling Hermiticity theorem and the <code>J &gt; 0</code> comparison are stated separately. This separates matrix algebra from the physical sign convention.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-three-spin-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-01</code></div><div class="formal-prose"><p>Use angular-momentum addition to explain why three spin-1/2 objects give one quartet and two doublets.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Combine two spins first: <code>1/2 tensor 1/2 = 1 + 0</code>. Adding the third spin gives <code>(1 tensor 1/2) = 3/2 + 1/2</code> and <code>(0 tensor 1/2) = 1/2</code>. Thus one quartet and two doublets.</p></div></details></article><article class="formal-exercise" id="ex-three-spin-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-02</code></div><div class="formal-prose"><p>Compute <code>S_total^2</code> on the quartet and on a doublet.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The quartet has <code>S_total^2 = (3/2)(5/2) = 15/4</code>. Each doublet has <code>S_total^2 = (1/2)(3/2) = 3/4</code>.</p></div></details></article><article class="formal-exercise" id="ex-three-spin-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-03</code></div><div class="formal-prose"><p>For which sign of <code>J</code> is the doublet the lower sector? What happens for the opposite sign?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>For <code>J &gt; 0</code>, the doublet energy <code>-3J/4</code> is lower. For <code>J &lt; 0</code>, the quartet energy <code>3J/4</code> is lower.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>Three spins do not give a single total-spin sector.</strong> The product space</li>
+</ul>
+<p>splits into one quartet and two doublets.</p>
+<ul>
+<li><strong>The gap is not <code>J</code>.</strong> In the symmetric triangle the quartet-doublet gap is</li>
+</ul>
+<p><code>3J/2</code>, not the dimer gap <code>J</code>.</p>
+<ul>
+<li><strong>The vectors in Lean are unnormalized.</strong> Normalization changes the vector,</li>
+</ul>
+<p>not the eigenvalue.</p>
+<ul>
+<li><strong>A formal proof is not an experimental confirmation.</strong> It verifies the</li>
+</ul>
+<p>matrix model, not a material.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>auerbach-1994</code> — A. Auerbach, <em>Interacting Electrons and Quantum Magnetism</em>,</li>
+</ul>
+<p>Springer, 1994, Ch. 2.</p>
+<ul>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>,</li>
+</ul>
+<p>3rd ed., Cambridge University Press, 2020, Ch. 3.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter extends the spin and dimer chapters from two-body exchange to a three-body triangle. It is the first multi-edge interaction graph in the formal library.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-three-spin-heisenberg/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

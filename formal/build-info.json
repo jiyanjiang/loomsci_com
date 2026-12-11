@@ -1,16 +1,16 @@
 {
   "site": "LoomSci Formal",
   "stage": "C1 Chinese human edition + E0 agent data",
-  "version": "v0.2c",
-  "content_updated_at": "2026-12-10",
-  "chapters": 2,
-  "theorems": 9,
-  "lean_declarations": 22,
+  "version": "v0.3.0",
+  "content_updated_at": "2026-12-11",
+  "chapters": 3,
+  "theorems": 14,
+  "lean_declarations": 27,
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "source_review_status": "pending",
-  "artifact": "loomsciformal-lean-v0.2c.tar.gz"
+  "artifact": "loomsciformal-lean-v0.3.0.tar.gz"
 }

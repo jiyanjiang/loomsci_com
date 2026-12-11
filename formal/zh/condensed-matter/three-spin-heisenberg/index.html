@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>三自旋 Heisenberg 三角形 · LoomSci Formal</title>
+<meta name="description" content="对称三角形、四重态/双重态谱与反铁磁偏好">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site formal-reading">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">第 03 章 · 自旋与磁性</div>
+  <h1>三自旋 Heisenberg 三角形</h1>
+  <p class="formal-lead">本章把两体交换推广到三自旋三角形：$H=J\sum_{i&lt;j}S_i\cdot S_j$。八维乘积空间分成一个四重态和两个双重态；对称三角形中，四重态能量为 $3J/4$，双重态能量为 $-3J/4$。</p>
+  <div class="formal-meta"><span>对称三角形、四重态/双重态谱与反铁磁偏好</span><span>5 个定理编号</span><span>5 个 Lean 声明</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/three-spin-heisenberg.json">agent JSON</a>
+  </div>
+  
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>本章要回答什么</h2><div class="formal-prose"><p>三个自旋-1/2 在三角形上两两耦合时会发生什么？为什么八维乘积空间会分成一个四维四重态和两个双重态？对反铁磁耦合，哪一个扇区能量更低？</p>
+<p>本章把 dimer 的二体组合边推广到三体相互作用图。它仍然使用有限维矩阵语言。</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>学习目标</h2><div class="formal-prose"><p>读完本章，读者应能：</p>
+<ol>
+<li>写出对称三自旋 Heisenberg Hamiltonian；</li>
+<li>识别四重态与双重态扇区；</li>
+<li>写出四重态与双重态能量；</li>
+<li>计算四重态-双重态能隙；</li>
+<li>解释为什么 $J&gt;0$ 时双重态更低。</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>预备知识</h2><div class="formal-prose"><ul>
+<li><code>cm-spin</code> 中的自旋-1/2 算符与两自旋基；</li>
+<li><code>cm-heisenberg-dimer</code> 中的 dimer Hamiltonian 与单态/三重态谱；</li>
+<li>有限维矩阵记号；</li>
+<li>$\hbar=1$。</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>三个局域自旋-1/2 磁矩位于三角形上，通过各向同性交换耦合。对称三角形中每条边的耦合相同，因此总自旋仍然是好量子数。</p>
+<p>乘积空间是八维的。角动量相加给出一个总自旋 $3/2$ 的四重态，以及两个总自旋 $1/2$ 的双重态。在对称三角形中，Hamiltonian 在总自旋基下是对角的：四重态能量为 $3J/4$，两个双重态能量都是 $-3J/4$。</p>
+<p>对 $J&gt;0$，双重态更低。这个模型刻意保持最小：不含各向异性、磁场、无序或与环境的耦合。</p></div></section><section class="formal-section" id="sec-definitions"><h2>定义</h2>
+<article class="formal-def" id="def-three-spin-state-space">
+  <div class="formal-card-top"><span>定义</span><code>def-three-spin-state-space</code></div>
+  <div class="formal-prose"><p>三自旋乘积空间为</p>
+<p>$\mathcal{H}_3=\mathbb{C}^2\otimes\mathbb{C}^2\otimes\mathbb{C}^2$，</p>
+<p>其有序乘积基为</p>
+<p>$|\uparrow\uparrow\uparrow\rangle$、$|\uparrow\uparrow\downarrow\rangle$、$|\uparrow\downarrow\uparrow\rangle$、$|\uparrow\downarrow\downarrow\rangle$、$|\downarrow\uparrow\uparrow\rangle$、$|\downarrow\uparrow\downarrow\rangle$、$|\downarrow\downarrow\uparrow\rangle$、$|\downarrow\downarrow\downarrow\rangle$。</p>
+<p>这是一个八维复向量空间。取 $\hbar=1$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-symmetric-triangle-hamiltonian">
+  <div class="formal-card-top"><span>定义</span><code>def-symmetric-triangle-hamiltonian</code></div>
+  <div class="formal-prose"><p>对称三自旋 Heisenberg Hamiltonian 为</p>
+<p>$H=J\left(S_A\cdot S_B+S_B\cdot S_C+S_A\cdot S_C\right)$，</p>
+<p>其中 $S_A,S_B,S_C$ 是三个格点上的自旋算符。三角形三条边的耦合 $J$ 相同。</p>
+<p>等价地，在总自旋基下，</p>
+<p>$H=\frac{J}{2}\left(S_{\mathrm{total}}^2-\frac{9}{4}I\right)$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-three-spin-total-spin-basis">
+  <div class="formal-card-top"><span>定义</span><code>def-three-spin-total-spin-basis</code></div>
+  <div class="formal-prose"><p>八个乘积态分解为：</p>
+<ul>
+<li>一个总自旋 $3/2$ 的四重态，共四个态；</li>
+<li>两个总自旋 $1/2$ 的双重态，共四个态。</li>
+</ul>
+<p>形式化使用的显式向量是未归一化的本征向量。归一化不改变本征值方程。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>定理</h2>
+<article class="formal-theorem" id="thm-three-spin-hamiltonian-hermitian">
+  <div class="formal-card-top"><span>定理</span><code>thm-three-spin-hamiltonian-hermitian</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 对实 $J$，对称三自旋 Heisenberg Hamiltonian 是 Hermitian 的。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_hamiltonian_hermitian</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>状态空间是八维三自旋乘积空间。</li><li>耦合 $J$ 是实数。</li><li>Hamiltonian 是对称三角形的 $H=J\sum_{i&lt;j}S_i\cdot S_j$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-quartet-energy">
+  <div class="formal-card-top"><span>定理</span><code>thm-three-spin-quartet-energy</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 每个四重态都是 $H=J(S_A\cdot S_B+S_B\cdot S_C+S_A\cdot S_C)$ 的本征态，本征值为 $\frac{3J}{4}$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_quartet_energy</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>状态空间是八维三自旋乘积空间。</li><li>Hamiltonian 是对称三角形。</li><li>四重态向量张成总自旋 $3/2$ 扇区。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-doublet-energy">
+  <div class="formal-card-top"><span>定理</span><code>thm-three-spin-doublet-energy</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 每个双重态都是 $H=J(S_A\cdot S_B+S_B\cdot S_C+S_A\cdot S_C)$ 的本征态，本征值为 $-\frac{3J}{4}$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_doublet_energy</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>状态空间是八维三自旋乘积空间。</li><li>Hamiltonian 是对称三角形。</li><li>双重态向量张成两个总自旋 $1/2$ 扇区。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-gap">
+  <div class="formal-card-top"><span>定理</span><code>thm-three-spin-gap</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 四重态-双重态能隙为 $\frac{3J}{2}$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_energy_gap</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>四重态能量为 $\frac{3J}{4}$。</li><li>双重态能量为 $-\frac{3J}{4}$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-three-spin-antiferromagnetic">
+  <div class="formal-card-top"><span>定理</span><code>thm-three-spin-antiferromagnetic</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 对 $J&gt;0$，双重态能量 $-\frac{3J}{4}$ 低于四重态能量 $\frac{3J}{4}$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.threeSpin_antiferromagnetic</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>$J$ 是正实数。</li><li>双重态能量为 $-\frac{3J}{4}$，四重态能量为 $\frac{3J}{4}$。</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>总自旋分解。</strong> 对三个自旋-1/2，</p>
+<p>$S_{\mathrm{total}}^2=S_A^2+S_B^2+S_C^2+2(S_A\cdot S_B+S_B\cdot S_C+S_A\cdot S_C)$。</p>
+<p>每个单自旋 Casimir 都是 $\frac{3}{4}I$，所以前三项给出 $\frac{9}{4}I$。因此两两交换之和等于 $(S_{\mathrm{total}}^2-\frac{9}{4}I)/2$。乘以 $J$ 就得到总自旋基下的 Hamiltonian。</p>
+<p><strong>谱。</strong> 四重态满足 $S_{\mathrm{total}}^2=\frac{15}{4}I$，每个双重态满足 $S_{\mathrm{total}}^2=\frac{3}{4}I$。代入得到 $3J/4$ 和 $-3J/4$。</p>
+<p><strong>能隙。</strong> 用四重态能量减去双重态能量：</p>
+<p>$\frac{3J}{4}-\left(-\frac{3J}{4}\right)=\frac{3J}{2}$。</p>
+<p><strong>反铁磁偏好。</strong> 对 $J&gt;0$，$-\frac{3J}{4}&lt;\frac{3J}{4}$，所以双重态更低。</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>形式化说明</h2><div class="formal-prose"><p>Lean 目标文件是 <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code>。文件定义八维乘积基、对称三角形 Hamiltonian、显式四重态/双重态向量，以及 kernel-checked 本征值方程。</p>
+<p>形式陈述中的交换常数在矩阵本征值定理里取复数；实耦合 Hermiticity 和 $J&gt;0$ 比较分别陈述。这样把矩阵代数与物理符号约定分开。</p></div></section><section class="formal-section" id="sec-exercises"><h2>习题</h2><article class="formal-exercise" id="ex-three-spin-01"><div class="formal-card-top"><span>习题</span><code>ex-three-spin-01</code></div><div class="formal-prose"><p>用角动量相加解释：为什么三个自旋-1/2 给出一个四重态和两个双重态？</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>先合成两个自旋：$\frac{1}{2}\otimes\frac{1}{2}=1\oplus0$。再加入第三个自旋：$1\otimes\frac{1}{2}=\frac{3}{2}\oplus\frac{1}{2}$，而 $0\otimes\frac{1}{2}=\frac{1}{2}$。因此得到一个四重态和两个双重态。</p></div></details></article><article class="formal-exercise" id="ex-three-spin-02"><div class="formal-card-top"><span>习题</span><code>ex-three-spin-02</code></div><div class="formal-prose"><p>计算四重态与一个双重态上的 $S_{\mathrm{total}}^2$。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>四重态上 $S_{\mathrm{total}}^2=\frac{3}{2}\cdot\frac{5}{2}=\frac{15}{4}$；每个双重态上 $S_{\mathrm{total}}^2=\frac{1}{2}\cdot\frac{3}{2}=\frac{3}{4}$。</p></div></details></article><article class="formal-exercise" id="ex-three-spin-03"><div class="formal-card-top"><span>习题</span><code>ex-three-spin-03</code></div><div class="formal-prose"><p>对哪个符号的 $J$，双重态是较低扇区？相反符号会怎样？</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>对 $J&gt;0$，双重态能量 $-\frac{3J}{4}$ 更低。对 $J&lt;0$，四重态能量 $\frac{3J}{4}$ 更低。</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>常见误解</h2><div class="formal-prose"><ul>
+<li><strong>三个自旋不会只给出一个总自旋扇区。</strong> 乘积空间分成一个四重态和两个双重态。</li>
+<li><strong>能隙不是 $J$。</strong> 对称三角形的四重态-双重态能隙是 $\frac{3J}{2}$，不是 dimer 的 $J$。</li>
+<li><strong>Lean 中的向量未归一化。</strong> 归一化会改变向量，但不改变本征值。</li>
+<li><strong>形式证明不是实验确认。</strong> 它验证的是矩阵模型，不是某种材料。</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>参考文献</h2><div class="formal-prose"><p>本章使用的参考条目如下（书目信息保留原文）：</p>
+<ul>
+<li><code>auerbach-1994</code> — A. Auerbach, <em>Interacting Electrons and Quantum Magnetism</em>, Springer, 1994, Ch. 2.</li>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020, Ch. 3.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>本章把 spin 与 dimer 两章从两体交换推广到三体三角形。它是形式库中第一个多边相互作用图。</p></div></section>
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/cm-three-spin-heisenberg/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
