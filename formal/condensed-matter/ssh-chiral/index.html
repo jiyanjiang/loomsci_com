@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SSH many-body chiral and particle-hole symmetry · LoomSci Formal</title>
+<meta name="description" content="Fock-space involutions, spectral pairing, and antiunitary conjugation">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 09 · Many-body foundations</div>
+  <h1>SSH many-body chiral and particle-hole symmetry</h1>
+  <p class="formal-lead">Fock-space involutions, spectral pairing, and antiunitary conjugation</p>
+  <div class="formal-meta"><span>Fock-space involutions, spectral pairing, and antiunitary conjugation</span><span>5 theorem IDs</span><span>8 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh-chiral.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>How does the single-particle chiral symmetry of the SSH chain lift to the finite Fock space? What operator implements it? What happens to the spectrum? And how does complex conjugation turn the unitary chiral symmetry into an antiunitary particle-hole transformation?</p>
+<p>This chapter constructs both operators explicitly and proves their algebraic relations with the second-quantized SSH Hamiltonian.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>define the Fock-space chiral involution <code>U</code>;</li>
+<li>explain why <code>U c_i U = Γ_ii c_i</code>;</li>
+<li>state <code>U H_F U = -H_F</code>;</li>
+<li>derive the spectral pairing <code>E ↔ -E</code>;</li>
+<li>define the antiunitary particle-hole map <code>C = U · conj</code>;</li>
+<li>state <code>C(H_F ψ) = -H_F(Cψ)</code> for real hoppings.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>the second-quantized SSH Hamiltonian from <code>cm-ssh-second-quantized</code>;</li>
+<li>particle-number conservation and Hermiticity from <code>cm-ssh-many-body</code>;</li>
+<li>the single-particle chiral operator <code>Γ = diag(1,-1,1,-1)</code>.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>The single-particle SSH chain has a chiral symmetry: conjugation by</p>
+<p><code>Γ = diag(1, -1, 1, -1)</code></p>
+<p>changes the sign of the Hamiltonian,</p>
+<p><code>Γ H Γ = -H</code>.</p>
+<p>On the Fock space, the correct lift is not the diagonal operator <code>∑ Γ_ii n_i</code>. It is the <strong>involution</strong></p>
+<p><code>U |S&gt; = (∏_{i∈S} Γ_ii) |S&gt;</code>.</p>
+<p>Its eigenvalue is <code>+1</code> or <code>-1</code>, depending on how many occupied modes lie on the negative-parity sublattice. It implements the mode transformation</p>
+<p><code>U c_i U = Γ_ii c_i</code>,</p>
+<p>and therefore sends every bilinear to</p>
+<p><code>c_i† c_j ↦ Γ_ii Γ_jj c_i† c_j</code>.</p>
+<p>Since the SSH matrix only connects sites of opposite parity, every nonzero hopping changes sign:</p>
+<p><code>U H_F(v,w) U = -H_F(v,w)</code>.</p>
+<p>Equivalently,</p>
+<p><code>H_F U = -U H_F</code>.</p>
+<p>Thus <code>U</code> anticommutes with the Hamiltonian. If <code>H_F ψ = E ψ</code>, then</p>
+<p><code>H_F (Uψ) = -E (Uψ)</code>,</p>
+<p>so the many-body spectrum is symmetric about zero.</p>
+<p>For real <code>v</code> and <code>w</code>, the Fock-space Hamiltonian also has real matrix entries. Complex conjugation <code>K</code> therefore commutes with <code>H_F</code>. The composition</p>
+<p><code>C = U · K</code></p>
+<p>is antiunitary and satisfies</p>
+<p><code>C(H_F ψ) = -H_F(Cψ)</code>.</p>
+<p>This is the particle-hole partner of the unitary chiral symmetry.</p>
+<p>This chapter does not diagonalize the many-body Hamiltonian and does not introduce interactions or a thermodynamic limit.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-ssh-fock-chiral-operator">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-fock-chiral-operator</code></div>
+  <div class="formal-prose"><p>The Fock-space chiral involution is the diagonal operator</p>
+<p><code>U |S&gt; = (∏_{i∈S} Γ_ii) |S&gt;</code>,</p>
+<p>where <code>Γ = diag(1,-1,1,-1)</code>. Equivalently,</p>
+<p><code>U = ∏_{i: Γ_ii = -1} (-1)^{n_i}</code>.</p>
+<p>It is unitary and satisfies <code>U^2 = 1</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChiral.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-fock-particle-hole">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-fock-particle-hole</code></div>
+  <div class="formal-prose"><p>For a Fock state <code>ψ</code>, componentwise complex conjugation is</p>
+<p><code>(Kψ)(S) = overline{ψ(S)}</code>.</p>
+<p>The particle-hole map is</p>
+<p><code>Cψ = U (Kψ)</code>.</p>
+<p>For real hoppings, <code>C</code> is antiunitary and reverses the sign of the second-quantized Hamiltonian.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHParticleHole.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-ssh-fock-chiral-square">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-fock-chiral-square</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The many-body chiral operator is an involution:</p>
+<p><code>U^2 = 1</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_fock_chiral_square</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChiral.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has four modes.</li><li>The chiral signs are the diagonal entries of diag(1,-1,1,-1).</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-fock-chiral-symmetry">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-fock-chiral-symmetry</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Conjugation by <code>U</code> changes the sign of the second-quantized SSH Hamiltonian:</p>
+<p><code>U H_F(v,w) U = -H_F(v,w)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.fockChiral_secondQuantized</code><code>LoomSciPhys.ssh_fock_chiral_symmetry</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChiral.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The Fock-space chiral operator is U.</li><li>H_F is the second-quantized SSH Hamiltonian.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-fock-chiral-anticommute">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-fock-chiral-anticommute</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The chiral operator anticommutes with the Hamiltonian:</p>
+<p><code>H_F(v,w) U = -U H_F(v,w)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_fock_chiral_anticommute</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChiral.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>U is the Fock-space chiral involution.</li><li>U H_F U = -H_F and U^2 = 1.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-fock-spectrum-symmetric">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-fock-spectrum-symmetric</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> If <code>H_F ψ = E ψ</code>, then</p>
+<p><code>H_F (Uψ) = (-E)(Uψ)</code>.</p>
+<p>Thus the many-body spectrum is symmetric about zero.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_fock_spectrum_symmetric</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChiral.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>U is the Fock-space chiral involution.</li><li>H_F anticommutes with U.</li><li>H_F ψ = E ψ.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-fock-particle-hole">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-fock-particle-hole</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For real hoppings and every Fock state <code>ψ</code>,</p>
+<p><code>C(H_F(v,w) ψ) = -H_F(v,w) (Cψ)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshFockHamiltonian_real</code><code>LoomSciPhys.conjState_mulVec_of_real</code><code>LoomSciPhys.ssh_fock_particle_hole</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHParticleHole.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The hoppings v and w are real.</li><li>C is the antiunitary particle-hole map U · conj.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p><strong>The chiral involution.</strong> On an occupation state <code>|S&gt;</code>, the eigenvalue is <code>∏_{i∈S} Γ_ii</code>, which is <code>±1</code>. Squaring gives <code>1</code>.</p>
+<p><strong>Bilinear conjugation.</strong> If <code>i ∉ S</code>, then</p>
+<p><code>χ(insert i S) = Γ_ii χ(S)</code>.</p>
+<p>If <code>i ∈ S</code>, then</p>
+<p><code>χ(S \ {i}) = Γ_ii χ(S)</code>,</p>
+<p>because <code>Γ_ii^2 = 1</code>. Hence <code>U c_i U = Γ_ii c_i</code>. Applying this to both operators in <code>c_i† c_j</code> gives the factor <code>Γ_ii Γ_jj</code>.</p>
+<p><strong>Chiral symmetry.</strong> For SSH, every nonzero matrix element <code>H_ij</code> connects opposite parities, so <code>Γ_ii Γ_jj = -1</code>. Summing the bilinears gives <code>U H_F U = -H_F</code>.</p>
+<p><strong>Spectral pairing.</strong> From <code>U H_F U = -H_F</code> and <code>U^2 = 1</code>, one gets <code>H_F U = -U H_F</code>. Applying this to an eigenvector gives the energy partner.</p>
+<p><strong>Particle-hole.</strong> For real hoppings, <code>H_F</code> has real entries, so complex conjugation commutes with matrix-vector multiplication. Combining this with <code>H_F U = -U H_F</code> gives the antiunitary relation.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The generic chiral conjugation lives in <code>LoomSciPhys/ChiralSymmetry.lean</code>:</p>
+<ul>
+<li><code>chiralSign</code>, <code>fockChiral</code>;</li>
+<li><code>fockChiral_bilinear</code>;</li>
+<li><code>fockChiral_secondQuantized</code>.</li>
+</ul>
+<p>The SSH chiral instance is <code>LoomSciPhys/SSHChiral.lean</code>:</p>
+<ul>
+<li><code>sshFockChiral</code>;</li>
+<li><code>ssh_fock_chiral_square</code>;</li>
+<li><code>ssh_fock_chiral_symmetry</code>;</li>
+<li><code>ssh_fock_chiral_anticommute</code>;</li>
+<li><code>ssh_fock_spectrum_symmetric</code>.</li>
+</ul>
+<p>The particle-hole layer is <code>LoomSciPhys/SSHParticleHole.lean</code>:</p>
+<ul>
+<li>realness of the Fock-space SSH matrix for real hoppings;</li>
+<li><code>conjState</code> and <code>conjState_mulVec_of_real</code>;</li>
+<li><code>sshParticleHole</code>;</li>
+<li><code>ssh_fock_particle_hole</code>.</li>
+</ul>
+<p>The antiunitary map is formalized as a function on Fock states, not as a matrix. Its antiunitarity is expressed by the explicit complex-conjugation operation and the relation <code>C(Hψ) = -H(Cψ)</code>.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-chiral-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chiral-01</code></div><div class="formal-prose"><p>Compute the chiral eigenvalue of <code>|{1}&gt;</code> and <code>|{0,2}&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>Γ_11 = -1</code>, so <code>|{1}&gt;</code> has eigenvalue <code>-1</code>. <code>Γ_00 Γ_22 = 1</code>, so <code>|{0,2}&gt;</code> has eigenvalue <code>+1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chiral-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chiral-02</code></div><div class="formal-prose"><p>Why does <code>U^2 = 1</code> hold on every occupation state?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The eigenvalue is a product of signs <code>±1</code>. Squaring every factor gives <code>1</code>, and the product of <code>1</code>s is <code>1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chiral-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chiral-03</code></div><div class="formal-prose"><p>Show that <code>U c_i U = Γ_ii c_i</code> on <code>|S&gt;</code> for both <code>i ∈ S</code> and <code>i ∉ S</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>If <code>i ∉ S</code>, creating <code>i</code> multiplies the chiral product by <code>Γ_ii</code>. If <code>i ∈ S</code>, removing <code>i</code> also multiplies by <code>Γ_ii</code>, since <code>Γ_ii^2 = 1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chiral-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chiral-04</code></div><div class="formal-prose"><p>Explain why particle-hole conjugation uses <code>U</code> followed by complex conjugation, rather than <code>U</code> alone.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>U</code> alone is unitary and implements chiral symmetry. Particle-hole symmetry is antiunitary; it reverses the sign of the Hamiltonian and conjugates complex coefficients. For real hoppings, combining <code>U</code> with complex conjugation gives that antiunitary map.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>The chiral lift is not <code>∑ Γ_ii n_i</code>.</strong> The correct Fock-space operator is</li>
+</ul>
+<p>the product of signs over occupied modes.</p>
+<ul>
+<li><strong>Chiral symmetry is unitary; particle-hole symmetry is antiunitary.</strong> They</li>
+</ul>
+<p>are related by complex conjugation for real hoppings.</p>
+<ul>
+<li><strong>Spectral pairing is not a full many-body solution.</strong> It pairs energies but</li>
+</ul>
+<p>does not diagonalize the Hamiltonian.</p>
+<ul>
+<li><strong>The construction is finite-dimensional.</strong> No thermodynamic limit or</li>
+</ul>
+<p>interacting terms are included.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
+</ul>
+<p>“Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</p>
+<ul>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on</li>
+</ul>
+<p>Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter extends <code>cm-ssh-many-body</code> with the many-body chiral and particle-hole structures. It closes the non-interacting SSH symmetry layer at the finite Fock-space level. The next step is the many-body spectrum or an interacting/longer-chain extension.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh-chiral/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
