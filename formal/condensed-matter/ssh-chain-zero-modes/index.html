@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Exact one-particle zero-mode dimension · LoomSci Formal</title>
+<meta name="description" content="Why the v = 0 unified chain has exactly two zero modes">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 15 · Many-body foundations</div>
+  <h1>Exact one-particle zero-mode dimension</h1>
+  <p class="formal-lead">Why the v = 0 unified chain has exactly two zero modes</p>
+  <div class="formal-meta"><span>Why the v = 0 unified chain has exactly two zero modes</span><span>2 theorem IDs</span><span>2 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh-chain-zero-modes.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>At <code>v = 0</code>, the unified chain has two edge zero modes. Are there any others? What happens to the dimer sites <code>(1,2)</code>, <code>(3,4)</code>, ..., <code>(2M-1,2M)</code>? How does this lift to the one-particle sector of the Fock space?</p>
+<p>This chapter proves that every single-particle zero mode must vanish on all non-edge sites. Combined with the two edge zero modes, this gives an exact two-dimensional zero-mode space.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the dimer pairs of the <code>v = 0</code> chain;</li>
+<li>explain why each dimer pair forces both components to vanish;</li>
+<li>state that every zero mode is edge-supported;</li>
+<li>lift the statement to the Fock one-particle sector;</li>
+<li>conclude that the one-particle zero-mode space is two-dimensional.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>the unified chain from <code>cm-ssh-chain</code>;</li>
+<li>the block/zero-mode structure from <code>cm-ssh-chain-spectrum</code>;</li>
+<li>the one-particle embedding from <code>cm-ssh-second-quantized</code>.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>At <code>v = 0</code>, the unified chain has hoppings</p>
+<p><code>0, w, 0, w, ..., 0</code>.</p>
+<p>The non-edge sites form the disjoint dimers</p>
+<p><code>(1,2), (3,4), ..., (2M-1,2M)</code>.</p>
+<p>Each dimer contributes the two-by-two block</p>
+<p><code>[[0, w], [w, 0]]</code>,</p>
+<p>whose only zero vector is zero (for <code>w ≠ 0</code>). Therefore a zero mode cannot have support on any dimer site. It must be supported only on the edge sites</p>
+<p><code>0</code> and <code>2M+1</code>.</p>
+<p>The two edge states are actual zero modes, so the single-particle zero-mode space is exactly</p>
+<p><code>span {|0&gt;, |2M+1&gt;}</code>,</p>
+<p>which is two-dimensional.</p>
+<p>The same statement holds in the one-particle sector of the Fock space, whose zero modes are exactly</p>
+<p><code>span {|{0}&gt;, |{2M+1}&gt;}</code>.</p>
+<p>This chapter does not compute the nonzero dimer eigenvalues or the full many-body spectrum.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-ssh-chain-dimer-pairs">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chain-dimer-pairs</code></div>
+  <div class="formal-prose"><p>For <code>m = 0, ..., M-1</code>, the dimer pair is</p>
+<p><code>(2m+1, 2m+2)</code>.</p>
+<p>At <code>v = 0</code>, the only nonzero hoppings are the <code>w</code> bonds inside these pairs.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChainZeroModes.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-chain-one-particle-zero-mode">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chain-one-particle-zero-mode</code></div>
+  <div class="formal-prose"><p>A single-particle zero mode is a vector <code>ψ ∈ C^(2M+2)</code> satisfying</p>
+<p><code>H(0,w) ψ = 0</code>.</p>
+<p>A Fock one-particle zero mode is a vector <code>ψ</code> whose embedding <code>ι(ψ)</code> is annihilated by <code>H_F(0,w)</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChainZeroModes.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-ssh-chain-one-particle-zero-modes-are-edge">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-one-particle-zero-modes-are-edge</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Every single-particle zero mode vanishes on every dimer site:</p>
+<p><code>H(0,w) ψ = 0  →  ψ(2m+1) = ψ(2m+2) = 0</code></p>
+<p>for all <code>m &lt; M</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_one_particle_zero_modes_are_edge</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChainZeroModes.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The outer hopping v is zero.</li><li>The dimer hopping w is nonzero.</li><li>H(0,w) ψ = 0.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-one-particle-zero-modes-are-edge">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-one-particle-zero-modes-are-edge</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> In the one-particle Fock sector, every zero mode has vanishing dimer components:</p>
+<p><code>H_F(0,w) ι(ψ) = 0  →  ψ(2m+1) = ψ(2m+2) = 0</code></p>
+<p>for all <code>m &lt; M</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_one_particle_zero_modes_are_edge</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChainZeroModes.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The outer hopping v is zero.</li><li>The dimer hopping w is nonzero.</li><li>H_F(0,w) ι(ψ) = 0.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p><strong>Single-particle case.</strong> On row <code>2m+2</code>, the only nonzero hopping is the <code>w</code> bond to <code>2m+1</code>; hence</p>
+<p><code>(Hψ)(2m+2) = w ψ(2m+1)</code>.</p>
+<p>On row <code>2m+1</code>, the only nonzero hopping is the <code>w</code> bond to <code>2m+2</code>; hence</p>
+<p><code>(Hψ)(2m+1) = w ψ(2m+2)</code>.</p>
+<p>If <code>Hψ = 0</code> and <code>w ≠ 0</code>, both components vanish.</p>
+<p><strong>Fock one-particle case.</strong> The one-particle equivalence gives</p>
+<p><code>H_F(0,w) ι(ψ) = ι(H(0,w) ψ)</code>.</p>
+<p>The embedding is injective, so <code>H_F ι(ψ) = 0</code> implies <code>H ψ = 0</code>; then apply the single-particle result.</p>
+<p><strong>Exact dimension.</strong> The two edge states are zero modes (proved in <code>cm-ssh-chain-spectrum</code>), and every zero mode is supported on the edge sites. Therefore the zero-mode space is exactly two-dimensional.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean file is <code>LoomSciPhys/SSHChainZeroModes.lean</code>. It proves the row formulas for the dimer pairs, the single-particle vanishing theorem, and the Fock one-particle vanishing theorem.</p>
+<p>The proof uses <code>w ≠ 0</code> to cancel the dimer hopping. The edge zero modes themselves are imported from the earlier unified-chain construction.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-chain-zero-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-zero-01</code></div><div class="formal-prose"><p>List the dimer pairs for <code>M = 3</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>For <code>M=3</code>, the pairs are <code>(1,2)</code>, <code>(3,4)</code>, and <code>(5,6)</code>. The chain has eight sites, with edge sites <code>0</code> and <code>7</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-zero-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-zero-02</code></div><div class="formal-prose"><p>Write the two-by-two dimer block at <code>v = 0</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The block is <code>[[0, w], [w, 0]]</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-zero-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-zero-03</code></div><div class="formal-prose"><p>Why does <code>w ≠ 0</code> imply both components of a dimer vanish in a zero mode?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The two equations are <code>w ψ_odd = 0</code> and <code>w ψ_even = 0</code>. Since <code>w ≠ 0</code>, both components must vanish.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-zero-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-zero-04</code></div><div class="formal-prose"><p>Why is the one-particle zero-mode space exactly two-dimensional?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Every zero mode is supported only on the two edge sites, and both edge states are zero modes. Hence the zero-mode space is exactly their two-dimensional span.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>There are no dimer zero modes.</strong> The dimer block is invertible for</li>
+</ul>
+<p><code>w ≠ 0</code>.</p>
+<ul>
+<li><strong>The edge modes are not the whole Fock space.</strong> They span a two-dimensional</li>
+</ul>
+<p>one-particle subspace.</p>
+<ul>
+<li><strong>The statement requires <code>w ≠ 0</code>.</strong> If <code>w = 0</code>, the whole chain decouples.</li>
+<li><strong>No full many-body spectrum is computed.</strong> Only the one-particle zero-mode</li>
+</ul>
+<p>space is identified.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
+</ul>
+<p>“Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</p>
+<ul>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on</li>
+</ul>
+<p>Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.</p>
+<ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, *Quantum Many-Particle</li>
+</ul>
+<p>Systems*, Addison-Wesley, 1988, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter completes the <code>v = 0</code> zero-mode analysis of the unified chain by proving that the one-particle zero-mode space is exactly two-dimensional. The next step is the nonzero dimer spectrum or an interacting extension.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh-chain-zero-modes/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
