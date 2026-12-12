@@ -101,7 +101,7 @@ window.MathJax = {
   <div class="formal-kicker">第 13 章 · 多体基础</div>
   <h1>统一多体手征与粒子-空穴对称</h1>
   <p class="formal-lead">本章把统一偶数长度 SSH 链的手征对称提升到 Fock 空间：构造手征对合 $U$，证明 $UH_FU=-H_F$ 与统一谱配对；再用复共轭构造反幺正的粒子-空穴变换 $C=U\\cdot\\mathrm{conj}$。</p>
-  <div class="formal-meta"><span>$2M+2$ 格点的手征对合、谱配对与反幺正共轭</span><span>5 个定理编号</span><span>8 个 Lean 声明</span></div>
+  <div class="formal-meta"><span>$2M+2$ 格点的手征对合、谱配对与反幺正共轭</span><span>5 个定理编号</span><span>6 个 Lean 声明</span></div>
 </header>
 
 <main class="formal-main formal-article">
@@ -165,7 +165,7 @@ window.MathJax = {
   </div>
   <div class="formal-prose"><p><strong>陈述。</strong> 手征共轭反转 Fock Hamiltonian 的符号：\n\n$UH_F(v,w)U=-H_F(v,w)$。</p></div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.fockChiral_secondQuantized</code><code>LoomSciPhys.sshChain_fock_chiral_symmetry</code></div></div></div>
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_chiral_symmetry</code></div></div></div>
     <div><b>文件</b> <code>LoomSciPhys/SSHChainChiral.lean</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>链有 $2M+2$ 格点，开边界条件。</li><li>$U$ 是统一 Fock 手征对合。</li></ul></details>
@@ -210,7 +210,7 @@ window.MathJax = {
   </div>
   <div class="formal-prose"><p><strong>陈述。</strong> 对实 hopping 与每个 Fock 态 $\\psi$，\n\n$C(H_F(v,w)\\psi)=-H_F(v,w)(C\\psi)$。</p></div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChainFockHamiltonian_real</code><code>LoomSciPhys.conjState_mulVec_of_real</code><code>LoomSciPhys.sshChain_fock_particle_hole</code></div></div></div>
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChainFockHamiltonian_real</code><code>LoomSciPhys.sshChain_fock_particle_hole</code></div></div></div>
     <div><b>文件</b> <code>LoomSciPhys/SSHChainChiral.lean</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>链有 $2M+2$ 格点，开边界条件。</li><li>跃迁 $v,w$ 为实数。</li><li>$C$ 是反幺正映射 $U\\cdot\\mathrm{conj}$。</li></ul></details>

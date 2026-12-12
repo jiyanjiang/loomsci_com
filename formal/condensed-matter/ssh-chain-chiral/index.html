@@ -101,7 +101,7 @@ window.MathJax = {
   <div class="formal-kicker">CHAPTER 13 · Many-body foundations</div>
   <h1>Unified many-body chiral and particle-hole symmetry</h1>
   <p class="formal-lead">Chiral involution, spectral pairing, and antiunitary conjugation for 2M+2 sites</p>
-  <div class="formal-meta"><span>Chiral involution, spectral pairing, and antiunitary conjugation for 2M+2 sites</span><span>5 theorem IDs</span><span>8 Lean declarations</span></div>
+  <div class="formal-meta"><span>Chiral involution, spectral pairing, and antiunitary conjugation for 2M+2 sites</span><span>5 theorem IDs</span><span>6 Lean declarations</span></div>
 </header>
 
 <main class="formal-main formal-article">
@@ -195,7 +195,7 @@ window.MathJax = {
   <div class="formal-prose"><p><strong>Statement.</strong> Chiral conjugation reverses the Fock Hamiltonian:</p>
 <p><code>U H_F(v,w) U = -H_F(v,w)</code>.</p></div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.fockChiral_secondQuantized</code><code>LoomSciPhys.sshChain_fock_chiral_symmetry</code></div></div></div>
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_chiral_symmetry</code></div></div></div>
     <div><b>File</b> <code>LoomSciPhys/SSHChainChiral.lean</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>U is the unified Fock chiral involution.</li></ul></details>
@@ -253,7 +253,7 @@ window.MathJax = {
   <div class="formal-prose"><p><strong>Statement.</strong> For real hoppings and every Fock state <code>ψ</code>,</p>
 <p><code>C(H_F(v,w) ψ) = -H_F(v,w)(Cψ)</code>.</p></div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChainFockHamiltonian_real</code><code>LoomSciPhys.conjState_mulVec_of_real</code><code>LoomSciPhys.sshChain_fock_particle_hole</code></div></div></div>
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChainFockHamiltonian_real</code><code>LoomSciPhys.sshChain_fock_particle_hole</code></div></div></div>
     <div><b>File</b> <code>LoomSciPhys/SSHChainChiral.lean</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The hoppings v and w are real.</li><li>C is the antiunitary map U · conj.</li></ul></details>
