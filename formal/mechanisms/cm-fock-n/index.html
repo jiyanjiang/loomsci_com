@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>cm-fock-n · LoomSci Formal</title>
+<meta name="description" content="LoomSci Formal mechanism card.">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">MECHANISM · cm-fock-n</div>
+  <h1>N-mode Fock space and CAR</h1>
+  <p class="formal-lead">对象、参数、条件、定律和 Lean 声明共同构成一个可检查的机制接口。</p>
+  <div class="formal-meta"><span>finite_dimensional_fermionic_fock_space_arbitrary_N</span><span>6 laws</span><span>4 objects</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/mechanisms/">← 机制卡列表</a>
+    <a href="/formal/condensed-matter/fock-n/">章节页 →</a>
+    <a href="/formal/data/en/mechanisms/cm-fock-n.json">agent JSON</a>
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>状态</h2><span>separate axes</span></div>
+    <div class="formal-pills">
+      <span class="formal-pill warn">待完成</span>
+      <span class="formal-pill neutral">未运行</span>
+      <span class="formal-pill neutral">无</span>
+      <span class="formal-pill warn">开放</span>
+    </div>
+  </section>
+  <section class="formal-section">
+    <h2>Objects</h2>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>id</th><th>domain</th><th>fields</th></tr></thead><tbody><tr><td><code>FockSpaceN</code></td><td>N spinless fermionic modes.</td><td><code>state</code>: vector in C^(2^N)<br><code>basis</code>: |S&gt;, S a finite subset of Fin N</td></tr><tr><td><code>CreationAnnihilationN</code></td><td>Occupation basis with the fermionic sign rule.</td><td><code>ai</code>: annihilate mode i<br><code>aidag</code>: create mode i<br><code>sign</code>: (-1)^(number of occupied modes below i)</td></tr><tr><td><code>FockVacuumN</code></td><td>Empty N-mode Fock state.</td><td><code>vacuum</code>: |empty set&gt;</td></tr><tr><td><code>NumberOperatorsN</code></td><td>Diagonal occupation-number operators.</td><td><code>ni</code>: aidag ai</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section"><h2>Conditions</h2><ul class="formal-list"><li>The Fock space is finite-dimensional with N modes.</li><li>The operators use the standard fermionic sign rule.</li><li>No thermodynamic limit or continuum field is included.</li></ul></section>
+  <section class="formal-section"><h2>Laws</h2><article class="formal-theorem" id="thm-fock-n-dimension"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-dimension</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> The <code>N</code>-mode Fock space has dimension</p>
+<p><code>dim F_N = 2^N</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.fock_dimension_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The occupation basis is indexed by Finset (Fin N).</li></ul></details></article><article class="formal-theorem" id="thm-fock-n-car-creation-annihilation"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-car-creation-annihilation</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i, a_j^dagger} = δ_{ij} 1</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_annihilation_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The Fock space has N modes with occupation basis indexed by Finset (Fin N).</li><li>Creation and annihilation operators use the fermionic sign rule.</li></ul></details></article><article class="formal-theorem" id="thm-fock-n-car-creation-creation"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-car-creation-creation</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i^dagger, a_j^dagger} = 0</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_creation_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The Fock space has N modes with the standard occupation basis.</li><li>Creation operators use the fermionic sign rule.</li></ul></details></article><article class="formal-theorem" id="thm-fock-n-car-annihilation-annihilation"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-car-annihilation-annihilation</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i, a_j} = 0</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_annihilation_annihilation_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The Fock space has N modes with the standard occupation basis.</li><li>Annihilation operators use the fermionic sign rule.</li></ul></details></article><article class="formal-theorem" id="thm-fock-n-vacuum"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-vacuum</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> Every annihilation operator annihilates the vacuum:</p>
+<p><code>a_i |∅&gt; = 0</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.vacuum_annihilated_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The Fock vacuum is the empty occupation state.</li><li>Annihilation operators use the fermionic sign rule.</li></ul></details></article><article class="formal-theorem" id="thm-fock-n-number"><div class="formal-card-top"><span>LAW</span><code>thm-fock-n-number</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> For every mode <code>i</code>,</p>
+<p><code>n_i = a_i^dagger a_i</code></p>
+<p>is diagonal in the occupation basis, with eigenvalue <code>1</code> when <code>i</code> is occupied and <code>0</code> when it is empty.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.number_operators_n</code></div></div></div><div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The occupation basis is indexed by Finset (Fin N).</li><li>Number operators are n_i = a_i^dagger a_i.</li></ul></details></article></section>
+  <section class="formal-section"><h2>Composition</h2><p class="formal-muted">本机制卡没有 outgoing composition edge。</p></section>
+  <section class="formal-section">
+    <h2>Parameters</h2>
+    <pre class="formal-json">{
+  &quot;modes&quot;: &quot;N&quot;,
+  &quot;statistics&quot;: &quot;fermionic&quot;,
+  &quot;occupation&quot;: &quot;0 or 1&quot;,
+  &quot;dimension&quot;: &quot;2^N&quot;
+}</pre>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

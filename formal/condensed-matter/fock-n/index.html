@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>N-mode Fock space and CAR · LoomSci Formal</title>
+<meta name="description" content="Occupation bases, fermionic signs, and canonical anticommutation for arbitrary finite N">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 06 · Many-body foundations</div>
+  <h1>N-mode Fock space and CAR</h1>
+  <p class="formal-lead">Occupation bases, fermionic signs, and canonical anticommutation for arbitrary finite N</p>
+  <div class="formal-meta"><span>Occupation bases, fermionic signs, and canonical anticommutation for arbitrary finite N</span><span>6 theorem IDs</span><span>6 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/fock-n.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>How do we build a Fock space for an arbitrary finite number of fermionic modes? How are creation and annihilation operators written on the occupation basis? And why do the canonical anticommutation relations hold for every <code>N</code>?</p>
+<p>The previous chapter checked the two-mode case by explicit four-by-four matrices. This chapter removes the fixed dimension: the occupation basis is indexed by finite subsets of <code>Fin N</code>, and the CAR are proved for arbitrary <code>N</code>.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the <code>N</code>-mode occupation basis;</li>
+<li>state the fermionic sign rule;</li>
+<li>write creation and annihilation operators as finite matrices;</li>
+<li>state all three CAR families for arbitrary <code>N</code>;</li>
+<li>explain why the Fock-space dimension is <code>2^N</code>;</li>
+<li>read the number operator from the occupation basis.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>finite sets and cardinality;</li>
+<li>finite-dimensional complex matrices;</li>
+<li>the two-mode example from <code>cm-fock-car</code>;</li>
+<li>no prior CAR algebra or second quantization is assumed.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>For <code>N</code> spinless fermionic modes, an occupation state is a finite subset</p>
+<p><code>S ⊆ {0, ..., N-1}</code></p>
+<p>of occupied modes. The corresponding basis vector is <code>|S&gt;</code>. There are <code>2^N</code> such states.</p>
+<p>Creating a fermion in mode <code>i</code> adds <code>i</code> to <code>S</code>, provided <code>i</code> is empty. The fermionic sign is</p>
+<p><code>(-1)^{# { j in S : j &lt; i }}</code>,</p>
+<p>the parity of the number of occupied modes below <code>i</code>. Annihilating mode <code>i</code> removes <code>i</code> from <code>S</code> and uses the same sign rule.</p>
+<p>The sign is the whole content of Fermi statistics. It forces creation and annihilation operators to anticommute, and it makes the number operators diagonal in the occupation basis.</p>
+<p>This chapter is still finite-dimensional. It does not introduce a thermodynamic limit, a continuum field, or a CAR C*-algebra.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-fock-n-space">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-fock-n-space</code></div>
+  <div class="formal-prose"><p>The <code>N</code>-mode Fock space is</p>
+<p><code>F_N = C^{2^N}</code>,</p>
+<p>with occupation basis</p>
+<p><code>|S&gt;</code>, <code>S ⊆ {0, ..., N-1}</code>.</p>
+<p>Equivalently, the basis is indexed by <code>Finset (Fin N)</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockN.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-fock-n-operators">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-fock-n-operators</code></div>
+  <div class="formal-prose"><p>The creation operator <code>a_i^dagger</code> acts by</p>
+<p><code>a_i^dagger |S&gt; = 0</code> if <code>i ∈ S</code>,</p>
+<p>and otherwise</p>
+<p><code>a_i^dagger |S&gt; = (-1)^{# { j in S : j &lt; i }} |S ∪ {i}&gt;</code>.</p>
+<p>The annihilation operator <code>a_i</code> acts by</p>
+<p><code>a_i |S&gt; = 0</code> if <code>i ∉ S</code>,</p>
+<p>and otherwise</p>
+<p><code>a_i |S&gt; = (-1)^{# { j in S : j &lt; i }} |S \ {i}&gt;</code>.</p>
+<p>These are finite matrices indexed by <code>Finset (Fin N)</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockN.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-fock-n-vacuum-number">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-fock-n-vacuum-number</code></div>
+  <div class="formal-prose"><p>The Fock vacuum is the empty occupation state <code>|∅&gt;</code>. The number operator for mode <code>i</code> is</p>
+<p><code>n_i = a_i^dagger a_i</code>.</p>
+<p>It is diagonal in the occupation basis, with eigenvalue <code>1</code> on states where <code>i</code> is occupied and <code>0</code> otherwise.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockN.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-fock-n-dimension">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-dimension</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The <code>N</code>-mode Fock space has dimension</p>
+<p><code>dim F_N = 2^N</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.fock_dimension_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The occupation basis is indexed by Finset (Fin N).</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-n-car-creation-annihilation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-car-creation-annihilation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i, a_j^dagger} = δ_{ij} 1</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_annihilation_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has N modes with occupation basis indexed by Finset (Fin N).</li><li>Creation and annihilation operators use the fermionic sign rule.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-n-car-creation-creation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-car-creation-creation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i^dagger, a_j^dagger} = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_creation_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has N modes with the standard occupation basis.</li><li>Creation operators use the fermionic sign rule.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-n-car-annihilation-annihilation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-car-annihilation-annihilation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For arbitrary <code>N</code> and modes <code>i, j</code>,</p>
+<p><code>{a_i, a_j} = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_annihilation_annihilation_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has N modes with the standard occupation basis.</li><li>Annihilation operators use the fermionic sign rule.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-n-vacuum">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-vacuum</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Every annihilation operator annihilates the vacuum:</p>
+<p><code>a_i |∅&gt; = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.vacuum_annihilated_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock vacuum is the empty occupation state.</li><li>Annihilation operators use the fermionic sign rule.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-n-number">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-n-number</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For every mode <code>i</code>,</p>
+<p><code>n_i = a_i^dagger a_i</code></p>
+<p>is diagonal in the occupation basis, with eigenvalue <code>1</code> when <code>i</code> is occupied and <code>0</code> when it is empty.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.number_operators_n</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockN.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The occupation basis is indexed by Finset (Fin N).</li><li>Number operators are n_i = a_i^dagger a_i.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p>The proofs are finite-dimensional but basis-independent. The key point is that matrix multiplication against a basis vector <code>|S&gt;</code> has only one nonzero term: the column <code>S</code>. Therefore an operator equality can be checked on every occupation state <code>|S&gt;</code>.</p>
+<p>For <code>{a_i, a_j^dagger}</code>, there are two cases.</p>
+<p>If <code>i = j</code>, creating and then annihilating mode <code>i</code> returns <code>|S&gt;</code> with sign squared. The sign is <code>±1</code>, so its square is <code>1</code>.</p>
+<p>If <code>i ≠ j</code>, both terms are nonzero only when <code>i</code> is occupied and <code>j</code> is empty. The two terms produce the same state. Their signs differ by exactly one fermionic crossing, so they cancel.</p>
+<p>The creation–creation and annihilation–annihilation cases are similar: two insertions or two removals either vanish because the same mode is repeated, or differ by one crossing and cancel.</p>
+<p>The dimension statement is the standard count of subsets of an <code>N</code>-element set.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/FockN.lean</code>. It defines:</p>
+<ul>
+<li><code>NModeState N := Finset (Fin N) → ℂ</code>;</li>
+<li><code>fockBasis S</code>, the occupation basis vector;</li>
+<li><code>fockCreate i</code> and <code>fockAnnihilate i</code>, with the fermionic sign;</li>
+<li><code>fockVacuumN</code>, the empty occupation state;</li>
+<li><code>fockNumber i</code>, the diagonal number operator.</li>
+</ul>
+<p>All six statements are kernel-checked for arbitrary <code>N</code>. The sign lemmas are proved using finite-set cardinalities and parity; no case enumeration over <code>N</code> is used.</p>
+<p>This chapter does not yet define a many-body Hamiltonian. It supplies the finite Fock-space and CAR layer needed for second quantization.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-fock-n-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-01</code></div><div class="formal-prose"><p>Write the occupation basis for <code>N = 3</code> and count its states.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The basis is <code>|∅&gt;</code>, <code>|{0}&gt;</code>, <code>|{1}&gt;</code>, <code>|{2}&gt;</code>, <code>|{0,1}&gt;</code>, <code>|{0,2}&gt;</code>, <code>|{1,2}&gt;</code>, <code>|{0,1,2}&gt;</code>. There are <code>2^3 = 8</code> states.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-02</code></div><div class="formal-prose"><p>Compute <code>a_1^dagger |{0}&gt;</code> and <code>a_1 |{0,1}&gt;</code> with the sign rule.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>a_1^dagger |{0}&gt; = -|{0,1}&gt;</code>, because mode <code>0</code> is occupied below mode <code>1</code>. <code>a_1 |{0,1}&gt; = -|{0}&gt;</code>, by the same sign rule.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-03</code></div><div class="formal-prose"><p>Explain why <code>a_i^dagger a_i^dagger = 0</code> for every mode <code>i</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>After the first creation, mode <code>i</code> is occupied, so the second creation is zero. Equivalently, <code>{a_i^dagger, a_i^dagger} = 2 (a_i^dagger)^2 = 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-04</code></div><div class="formal-prose"><p>Show that the number operator <code>n_i</code> has eigenvalues <code>0</code> and <code>1</code> on the occupation basis.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On <code>|S&gt;</code>, <code>n_i</code> returns <code>|S&gt;</code> when <code>i ∈ S</code> and <code>0</code> otherwise. Hence the only eigenvalues are <code>1</code> and <code>0</code>.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>The Fock space is not the <code>N</code>-site spin chain.</strong> It is an occupation-number</li>
+</ul>
+<p>space of dimension <code>2^N</code>.</p>
+<ul>
+<li><strong>The sign is not optional.</strong> Without it, the operators would be bosonic.</li>
+<li><strong>The vacuum is not the zero vector.</strong> It is the empty occupation state.</li>
+<li><strong>CAR does not require a thermodynamic limit.</strong> The finite <code>N</code> statement is</li>
+</ul>
+<p>already exact.</p>
+<ul>
+<li><strong>This chapter does not second-quantize SSH yet.</strong> It only supplies the Fock</li>
+</ul>
+<p>and CAR infrastructure.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, *Quantum Many-Particle</li>
+</ul>
+<p>Systems*, Addison-Wesley, 1988, Ch. 1.</p>
+<ul>
+<li><code>fetter-walecka-2003</code> — A. L. Fetter and J. D. Walecka, *Quantum Theory of</li>
+</ul>
+<p>Many-Particle Systems*, Dover, 2003, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter generalizes <code>cm-fock-car</code> from two modes to arbitrary finite <code>N</code>. It is the direct prerequisite for second-quantizing the four-site SSH chain.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-fock-n/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
