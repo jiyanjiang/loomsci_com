@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Unified even-length SSH open chain · LoomSci Formal</title>
+<meta name="description" content="A single construction for 2M+2 sites, Fock lift, and edge modes">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 12 · Many-body foundations</div>
+  <h1>Unified even-length SSH open chain</h1>
+  <p class="formal-lead">A single construction for 2M+2 sites, Fock lift, and edge modes</p>
+  <div class="formal-meta"><span>A single construction for 2M+2 sites, Fock lift, and edge modes</span><span>8 theorem IDs</span><span>8 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh-chain.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>Can the four-site and six-site SSH constructions be written as one family? What is the Hamiltonian for an open chain with <code>2M+2</code> sites and alternating hoppings <code>v,w,v,w,...,v</code>? Does the chiral symmetry hold uniformly? Do the edge zero modes survive for every <code>M</code>?</p>
+<p>This chapter gives a single finite-chain definition and proves the structural properties uniformly in <code>M</code>.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the unified even-length SSH Hamiltonian;</li>
+<li>identify the alternating chiral operator;</li>
+<li>state the uniform chiral symmetry;</li>
+<li>identify the two edge zero modes at <code>v = 0</code>;</li>
+<li>lift the chain to the <code>2^(2M+2)</code>-dimensional Fock space;</li>
+<li>state the one-particle-sector equivalence and Fock zero modes;</li>
+<li>state number conservation, Fock Hermiticity, and the sector dimensions.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>the six-site extension from <code>cm-ssh-six</code>;</li>
+<li>the second-quantized SSH construction from <code>cm-ssh-second-quantized</code>;</li>
+<li>the number-sector structure from <code>cm-ssh-spectrum</code>.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>The unified open chain has</p>
+<p><code>N = 2M + 2</code></p>
+<p>sites, indexed by <code>Fin (2M+2)</code>. Its hopping pattern is</p>
+<p><code>v, w, v, w, ..., v</code>.</p>
+<p>The first and last bonds are <code>v</code>, so at <code>v = 0</code> the two edge sites decouple from the rest of the chain. The chiral operator is the alternating diagonal matrix</p>
+<p><code>Γ = diag(1, -1, 1, -1, ...)</code>.</p>
+<p>Every bond connects an even site to an odd site, so</p>
+<p><code>Γ H Γ = -H</code>.</p>
+<p>The second-quantized Hamiltonian is</p>
+<p><code>H_F = ∑_{i,j} H_ij c_i† c_j</code></p>
+<p>on the <code>2^(2M+2)</code>-dimensional Fock space. The one-particle sector is exactly the single-particle chain. At <code>v = 0</code>, the edge one-particle states lift to exact Fock-space zero modes.</p>
+<p>The total number operator commutes with <code>H_F</code>, and the Fock Hamiltonian is Hermitian for real hoppings. The <code>k</code>-particle sector has dimension <code>Nat.choose (2M+2) k</code>.</p>
+<p>This chapter does not compute the full many-body spectrum and does not take a thermodynamic limit.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-ssh-chain-hamiltonian">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chain-hamiltonian</code></div>
+  <div class="formal-prose"><p>The unified even-length open SSH Hamiltonian on <code>Fin (2M+2)</code> is defined by nearest-neighbor hoppings</p>
+<p><code>v, w, v, w, ..., v</code>.</p>
+<p>Equivalently, <code>H_ij</code> is nonzero only when <code>|i-j| = 1</code>, and the bond from an even site is <code>v</code> while the bond from an odd site is <code>w</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChain.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-chain-chiral">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chain-chiral</code></div>
+  <div class="formal-prose"><p>The unified chiral operator is</p>
+<p><code>Γ = diag(1, -1, 1, -1, ...)</code>,</p>
+<p>with entries <code>(-1)^i</code> on site <code>i</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChain.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-chain-fock-hamiltonian">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chain-fock-hamiltonian</code></div>
+  <div class="formal-prose"><p>The unified Fock lift is</p>
+<p><code>H_F(v,w) = ∑_{i,j} H(v,w)_ij c_i† c_j</code></p>
+<p>on the <code>2M+2</code>-mode Fock space.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSHChain.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-ssh-chain-hamiltonian-hermitian">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-hamiltonian-hermitian</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For real <code>v</code> and <code>w</code>, the unified SSH Hamiltonian is Hermitian.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_hamiltonian_hermitian</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The hopping amplitudes v and w are real.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-chiral-symmetry">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-chiral-symmetry</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The unified chiral operator satisfies</p>
+<p><code>Γ H(v,w) Γ = -H(v,w)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_chiral_symmetry</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The chiral operator is the alternating diagonal sign matrix.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-zero-modes">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-zero-modes</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> At <code>v = 0</code>, the left and right edge one-particle states are exact zero modes:</p>
+<p><code>H(0,w) |0&gt; = 0</code>, <code>H(0,w) |2M+1&gt; = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_zero_modes</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The outer hopping v is zero.</li><li>The edge sites are 0 and 2M+1.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-one-particle">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-one-particle</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> On the one-particle sector,</p>
+<p><code>H_F(v,w) ι(ψ) = ι(H(v,w) ψ)</code></p>
+<p>for every <code>ψ ∈ C^(2M+2)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_one_particle</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock Hamiltonian is H_F = sum H_ij c_i† c_j.</li><li>The one-particle embedding is ψ ↦ sum ψ_i |{i}&gt;.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-zero-modes">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-zero-modes</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> At <code>v = 0</code>, the edge one-particle Fock states are exact zero modes:</p>
+<p><code>H_F(0,w) |{0}&gt; = 0</code>, <code>H_F(0,w) |{2M+1}&gt; = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_zero_modes</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has 2M+2 sites with open boundary conditions.</li><li>The outer hopping v is zero.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-number-conservation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-number-conservation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The total number operator commutes with <code>H_F</code>:</p>
+<p><code>N H_F(v,w) = H_F(v,w) N</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_number_conservation</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock Hamiltonian is the non-interacting lift of H.</li><li>N is the total occupation number operator.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-hermitian">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-hermitian</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For real <code>v</code> and <code>w</code>, the unified Fock Hamiltonian is Hermitian.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_hermitian</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock Hamiltonian is the non-interacting lift of H.</li><li>The hoppings v and w are real.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chain-fock-sector-dimensions">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chain-fock-sector-dimensions</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The <code>k</code>-particle sector has dimension</p>
+<p><code>dim F_(2M+2)^(k) = Nat.choose (2M+2) k</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_sector_dimensions</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSHChain.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has 2M+2 modes.</li><li>The k-particle sector is indexed by Finset (Fin (2M+2)) with cardinality k.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p><strong>Hermiticity.</strong> The matrix is real symmetric for real <code>v,w</code>. The proof checks the two adjacency cases and uses the reality of the coefficients.</p>
+<p><strong>Chiral symmetry.</strong> If <code>i</code> and <code>j</code> are adjacent, one is even and the other is odd, so the product of their chiral signs is <code>-1</code>. If they are not adjacent, the Hamiltonian entry is zero. Hence <code>Γ H Γ = -H</code> entrywise.</p>
+<p><strong>Edge zero modes.</strong> At <code>v = 0</code>, the only possible coupling from site <code>0</code> is the bond <code>0–1</code>, whose hopping is <code>v = 0</code>. Similarly, the only possible coupling from site <code>2M+1</code> is the bond <code>(2M)–(2M+1)</code>, also of strength <code>v = 0</code>. Hence both edge vectors are zero modes.</p>
+<p><strong>Fock lift.</strong> The generic second-quantization theorem applies: on the one-particle sector, <code>c_i† c_j |{j}&gt; = |{i}&gt;</code>. The edge zero modes lift through the one-particle embedding.</p>
+<p><strong>Number conservation and Hermiticity.</strong> These are inherited from the generic finite second-quantization properties.</p>
+<p><strong>Sector dimensions.</strong> The <code>k</code>-particle sector is the set of subsets of size <code>k</code> in a <code>2M+2</code>-element set, so its cardinality is <code>Nat.choose (2M+2) k</code>.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean file is <code>LoomSciPhys/SSHChain.lean</code>. It defines the unified chain Hamiltonian, the chiral operator, the edge zero modes, and the Fock lift. It proves the eight statements displayed above.</p>
+<p>The single-particle matrix is indexed by <code>Fin (2M+2)</code>. The chain length is <code>2M+2</code> to ensure two nonempty edges. The Fock lift uses the generic <code>secondQuantized</code> construction.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-chain-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-01</code></div><div class="formal-prose"><p>How many sites and bonds does the unified chain have?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>There are <code>2M+2</code> sites and <code>2M+1</code> nearest-neighbor bonds.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-02</code></div><div class="formal-prose"><p>Write the chiral operator for <code>M = 2</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>For <code>M=2</code>, there are six sites and <code>Γ = diag(1,-1,1,-1,1,-1)</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-03</code></div><div class="formal-prose"><p>Why does the product of chiral signs on an adjacent pair equal <code>-1</code>?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Adjacent indices have opposite parity, so one chiral sign is <code>+1</code> and the other is <code>-1</code>; their product is <code>-1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-04</code></div><div class="formal-prose"><p>What are the edge site indices at <code>v = 0</code>?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The edge sites are <code>0</code> and <code>2M+1</code>.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>The unified chain is not periodic.</strong> It is an open chain.</li>
+<li><strong>The chain length is even by construction.</strong> We use <code>2M+2</code> sites so both</li>
+</ul>
+<p>edges are present.</p>
+<ul>
+<li><strong>The edge zero modes are one-particle states.</strong> They do not by themselves</li>
+</ul>
+<p>determine the full many-body spectrum.</p>
+<ul>
+<li><strong>No thermodynamic limit is taken.</strong> <code>M</code> is a finite parameter.</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
+</ul>
+<p>“Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</p>
+<ul>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on</li>
+</ul>
+<p>Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.</p>
+<ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, *Quantum Many-Particle</li>
+</ul>
+<p>Systems*, Addison-Wesley, 1988, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter unifies the four-site and six-site constructions in <code>cm-ssh</code> and <code>cm-ssh-six</code>. It gives a single finite-chain family with uniform chiral symmetry, edge zero modes, and Fock structure.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh-chain/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
