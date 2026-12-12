@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>开边界 Heisenberg 链的基态能量 · LoomSci Formal</title>
+<meta name="description" content="对于各向同性最近邻交换 $J=1$ 的开边界自旋-1/2 Heisenberg 链，有限系统 DMRG 在 bond dimension $\chi=16$ 与 $32$ 下，对 $N=6,8,10$ 的基态能量与精确对角化在 $10^{-8}$ 内一致；$N=10$ 的结果在提高 bond dimension 后保持稳定。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">数值模块 · 证据</div>
+  <h1>开边界 Heisenberg 链的基态能量</h1>
+  <p class="formal-lead">Open spin-1/2 Heisenberg chain · 基态能量与 bond-dimension 收敛</p>
+  <div class="formal-meta"><span>claim-heisenberg-chain-ground-energy</span><span>1 次运行</span><span>1 个复现记录</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/numerics/">← 数值模块</a>
+    <a href="/formal/numerics/heisenberg-dmrg/">英文 canonical 页</a>
+    <a href="/formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill neutral">形式: unstated</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill warn">来源审阅: pending</span><span class="formal-pill warn">证据: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>主张</h2><span>N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions</span></div>
+    <div class="formal-prose"><p>对于各向同性最近邻交换 $J=1$ 的开边界自旋-1/2 Heisenberg 链，有限系统 DMRG 在 bond dimension $\chi=16$ 与 $32$ 下，对 $N=6,8,10$ 的基态能量与精确对角化在 $10^{-8}$ 内一致；$N=10$ 的结果在提高 bond dimension 后保持稳定。</p></div>
+    <p class="formal-small">形式定理：</p>
+    <p class="formal-small">来源：<code>heisenberg-1928</code>, <code>white-1992-dmrg</code>, <code>schollwock-2011-dmrg</code>。来源审阅仍为 pending。</p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>自由度</th><td>spin-1/2 local moments on N sites</td></tr>
+      <tr><th>边界</th><td>open</td></tr>
+      <tr><th>区域</th><td>finite, isotropic, nearest-neighbor, zero field</td></tr>
+      <tr><th>近似</th><td>spin-1/2 local Hilbert space; nearest-neighbor exchange only; no disorder, anisotropy, or external field</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>符号</th><th>类型</th><th>单位</th><th>说明</th></tr></thead><tbody><tr><td><code>N</code></td><td>integer</td><td>1</td><td>number of sites; the pilot uses even N</td></tr><tr><td><code>J</code></td><td>real</td><td>energy</td><td>isotropic nearest-neighbor exchange coupling</td></tr><tr><td><code>chi</code></td><td>integer</td><td>1</td><td>maximum MPS bond dimension used by DMRG</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>方法与运行</h2><span>可复现</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody><tr><td><code>heisenberg-dmrg-6abe2b5b6c45</code></td><td>55dc14afd8e543ece0aaa83a5be949db98873d1f</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/heisenberg-dmrg-6abe2b5b6c45.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; python3 -m heisenberg_dmrg.run --config heisenberg_dmrg/configs/heisenberg_dmrg.json</code></p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N</th><th>chi</th><th>E_DMRG</th><th>E_ED</th><th>|ΔE|</th><th>max chi</th><th>status</th></tr></thead><tbody><tr><td>6</td><td>16</td><td>-2.494e+00</td><td>-2.494e+00</td><td>1.776e-15</td><td>8</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>8</td><td>16</td><td>-3.375e+00</td><td>-3.375e+00</td><td>2.665e-15</td><td>16</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>16</td><td>-4.258e+00</td><td>-4.258e+00</td><td>2.646e-09</td><td>16</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>32</td><td>-4.258e+00</td><td>-4.258e+00</td><td>1.599e-14</td><td>32</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>验证</h2><span>分离状态轴</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>对照</th><th>指标</th><th>值</th><th>容差</th><th>状态</th></tr></thead><tbody><tr><td><code>heisenberg-dmrg-6abe2b5b6c45</code></td><td>N=6, chi=16</td><td>abs_energy_error</td><td>1.776e-15</td><td>1e-08</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>heisenberg-dmrg-6abe2b5b6c45</code></td><td>N=8, chi=16</td><td>abs_energy_error</td><td>2.665e-15</td><td>1e-08</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>heisenberg-dmrg-6abe2b5b6c45</code></td><td>N=10, chi=16</td><td>abs_energy_error</td><td>2.646e-09</td><td>1e-08</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>heisenberg-dmrg-6abe2b5b6c45</code></td><td>N=10, chi=32</td><td>abs_energy_error</td><td>1.599e-14</td><td>1e-08</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>复现</h2><span>解析 / 形式比较</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>开边界 Heisenberg 链的 DMRG 基态能量</h3><p><b>目标：</b>基态能量和 bond-dimension 收敛，与精确对角化对照。</p><p><b>比较：</b><code>independent_method</code> · abs_energy_error · 容差 <code>1e-08</code></p><ul class="formal-list"><li>不是特定论文图的数字化复现</li><li>只覆盖有限尺寸</li><li>来源审阅仍为 pending</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/heisenberg_dmrg/runs/heisenberg-dmrg-6abe2b5b6c45/dmrg.csv</code></td><td><code>1a6ad76917aed801…</code></td></tr><tr><td><code>numerics/heisenberg_dmrg/runs/heisenberg-dmrg-6abe2b5b6c45/cases.json</code></td><td><code>98b069d1f99be47b…</code></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>限制</h2>
+      <ul class="formal-list"><li>只覆盖有限尺寸，不声称热力学极限。</li><li>只覆盖各向同性最近邻模型。</li><li>DMRG 一致是数值证据，不是 Lean 证明。</li><li>对照对象是精确对角化，不是论文图的数字化比较。</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>本页不声称什么</b>
+      <p>数值一致不是 Lean 证明；来源审阅尚未完成；不声称热力学极限或实验确认。</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>形式化链接</h2><span>独立层</span></div>
+    <ul class="formal-list"></ul>
+    <p><a class="formal-button" href="/formal/zh/status/">形式化状态 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

@@ -1,12 +1,16 @@
-# LoomSci Formal Lean artifact
+# LoomSci Formal artifacts
 
-Version: `v0.22.0`
+Version: `v0.23.0`
 
-This archive contains the Lean source needed to inspect the current formal
-statements and proofs. It does not contain the Mathlib cache or `.lake`
-artifacts.
+Two archives are published:
 
-Build from the archive root:
+- `loomsciformal-lean-v0.23.0.tar.gz` — Lean source and formal
+  statement/proof material. It does not contain the Mathlib cache or `.lake`
+  artifacts.
+- `loomsciformal-numerics-v0.23.0.tar.gz` — numerical schemas,
+  `library` records, executable numerical code, and run outputs.
+
+Build the Lean archive from its root:
 
 ```bash
 cd lean
@@ -19,4 +23,12 @@ Axiom audit target:
 propext
 Classical.choice
 Quot.sound
+```
+
+Run the numerical archive from its root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r numerics/requirements.txt
+PYTHON=.venv/bin/python scripts/verify_numerics.sh
 ```

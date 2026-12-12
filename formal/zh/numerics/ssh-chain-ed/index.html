@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>有限 SSH 链谱与边缘零模 · LoomSci Formal</title>
+<meta name="description" content="对于 $2M+2$ 个格点、跃迁模式为 $v,w,v,\ldots$ 的开边界 SSH 链，$v=0$ 时谱为多重集 $\{0,0\}\cup\{w\}^M\cup\{-w\}^M$，并有两个边缘局域零模。在抽样的非零 $v$ 情形，谱保持对称，且抽样能隙情形没有零模。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">数值模块 · 证据</div>
+  <h1>有限 SSH 链谱与边缘零模</h1>
+  <p class="formal-lead">Finite open SSH chain · 单粒子谱与零模计数</p>
+  <div class="formal-meta"><span>claim-ssh-chain-spectrum</span><span>1 次运行</span><span>1 个复现记录</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/numerics/">← 数值模块</a>
+    <a href="/formal/numerics/ssh-chain-ed/">英文 canonical 页</a>
+    <a href="/formal/data/en/library/claims/claim-ssh-chain-spectrum.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill good">形式: proved</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill warn">来源审阅: pending</span><span class="formal-pill warn">证据: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>主张</h2><span>M = 1..4; v = 0 and sampled v ≠ 0; w = 1; open boundary conditions</span></div>
+    <div class="formal-prose"><p>对于 $2M+2$ 个格点、跃迁模式为 $v,w,v,\ldots$ 的开边界 SSH 链，$v=0$ 时谱为多重集 $\{0,0\}\cup\{w\}^M\cup\{-w\}^M$，并有两个边缘局域零模。在抽样的非零 $v$ 情形，谱保持对称，且抽样能隙情形没有零模。</p></div>
+    <p class="formal-small">形式定理：<code>thm-ssh-chain-hamiltonian-hermitian</code>, <code>thm-ssh-chain-chiral-symmetry</code>, <code>thm-ssh-chain-zero-modes</code></p>
+    <p class="formal-small">来源：<code>su-schrieffer-heeger-1979</code>, <code>asboth-2016</code>。来源审阅仍为 pending。</p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>自由度</th><td>single-particle tight-binding on 2M+2 sites</td></tr>
+      <tr><th>边界</th><td>open</td></tr>
+      <tr><th>区域</th><td>finite, non-interacting, nearest-neighbor, real hoppings</td></tr>
+      <tr><th>近似</th><td>single-particle tight-binding; nearest-neighbor hopping only; no disorder, interaction, or external field</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>符号</th><th>类型</th><th>单位</th><th>说明</th></tr></thead><tbody><tr><td><code>M</code></td><td>integer</td><td>1</td><td>number of dimers; the chain has 2M+2 sites</td></tr><tr><td><code>v</code></td><td>real</td><td>energy</td><td>outer alternating hopping amplitude</td></tr><tr><td><code>w</code></td><td>real</td><td>energy</td><td>inner alternating hopping amplitude</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>方法与运行</h2><span>可复现</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>183c89bce49b702bf8a7271c4563331ca4165b93</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/ssh-chain-ed-731e674d7adc.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json</code></p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>M</th><th>v</th><th>w</th><th>zero modes</th><th>min |E|</th><th>edge weight</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>2</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>3</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>4</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>4</td><td>0.3</td><td>1</td><td>0</td><td>2.211e-03</td><td>0</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>验证</h2><span>分离状态轴</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>对照</th><th>指标</th><th>值</th><th>容差</th><th>状态</th></tr></thead><tbody><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>M=1, v=0.0, w=1.0</td><td>max_abs_hermiticity_chiral_spectrum_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>M=2, v=0.0, w=1.0</td><td>max_abs_hermiticity_chiral_spectrum_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>M=3, v=0.0, w=1.0</td><td>max_abs_hermiticity_chiral_spectrum_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>M=4, v=0.0, w=1.0</td><td>max_abs_hermiticity_chiral_spectrum_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>M=4, v=0.3, w=1.0</td><td>max_abs_hermiticity_chiral_spectrum_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>复现</h2><span>解析 / 形式比较</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>有限 SSH 链谱与零模</h3><p><b>目标：</b>$v=0$ 二聚体谱、两个边缘零模，以及抽样非零 $v$ 的手征对称性。</p><p><b>比较：</b><code>analytic</code> · max_abs_error · 容差 <code>1e-10</code></p><ul class="formal-list"><li>不是特定论文图的数字化复现</li><li>只覆盖有限尺寸</li><li>来源审阅仍为 pending</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/ssh_chain_ed/runs/ssh-chain-ed-731e674d7adc/spectrum.csv</code></td><td><code>222f90b8bfd9124e…</code></td></tr><tr><td><code>numerics/ssh_chain_ed/runs/ssh-chain-ed-731e674d7adc/cases.json</code></td><td><code>381492de24951f3b…</code></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>限制</h2>
+      <ul class="formal-list"><li>只覆盖有限尺寸，不声称热力学极限。</li><li>没有无序、相互作用或外场。</li><li>一般非零 $v$ 的能隙由数值检查，不是 Lean 证明。</li><li>复现对象是解析/形式比较，不是论文图的数字化比较。</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>本页不声称什么</b>
+      <p>数值一致不是 Lean 证明；来源审阅尚未完成；不声称热力学极限或实验确认。</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>形式化链接</h2><span>独立层</span></div>
+    <ul class="formal-list"><li><code>thm-ssh-chain-hamiltonian-hermitian</code></li><li><code>thm-ssh-chain-chiral-symmetry</code></li><li><code>thm-ssh-chain-zero-modes</code></li></ul>
+    <p><a class="formal-button" href="/formal/zh/status/">形式化状态 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
