@@ -1,6 +1,6 @@
 # LoomSci Formal Lean artifact
 
-Version: `v0.19.0`
+Version: `v0.20.0`
 
 This archive contains the Lean source needed to inspect the current formal
 statements and proofs. It does not contain the Mathlib cache or `.lake`
