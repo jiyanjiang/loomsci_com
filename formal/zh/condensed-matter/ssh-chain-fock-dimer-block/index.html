@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>两粒子二聚体零模与局域 Fock 块 · LoomSci Formal</title>
+<meta name="description" content="补全 $v=0$ 时四态二聚体块">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site formal-reading">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">第 18 章 · 多体基础</div>
+  <h1>两粒子二聚体零模与局域 Fock 块</h1>
+  <p class="formal-lead">本章证明全占据二聚体态是精确零模，从而补全局部二聚体 Fock 块的本征值 $0,w,-w,0$。</p>
+  <div class="formal-meta"><span>补全 $v=0$ 时四态二聚体块</span><span>1 个定理编号</span><span>1 个 Lean 声明</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh-chain-fock-dimer-block.json">agent JSON</a>
+  </div>
+  
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>本章要回答什么</h2><div class="formal-prose"><p>局部二聚体 Fock 块的第四个态是什么？全占据二聚体态是否是零模？这是否补全了局域本征值 $0,w,-w,0$？</p>
+<p>本章证明在 $v=0$ 时，统一链的全占据二聚体态是精确零模。</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>学习目标</h2><div class="formal-prose"><p>读完本章，读者应能：</p>
+<ol>
+<li>写出全占据二聚体态；</li>
+<li>解释为什么它被 $w$ hopping 湮灭；</li>
+<li>陈述局部 Fock 块本征值 $0,w,-w,0$；</li>
+<li>解释该块如何进入张量积结构。</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>预备知识</h2><div class="formal-prose"><ul>
+<li><code>cm-ssh-chain-fock-dimer</code> 的 Fock 一粒子二聚体态；</li>
+<li><code>cm-ssh-chain-zero-modes</code> 的精确零模分析。</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>当 $v=0$ 时，每个二聚体块有四个态：</p>
+<p>$|0\rangle$，$|2m+1\rangle$，$|2m+2\rangle$，$|2m+1,2m+2\rangle$。</p>
+<p>一粒子对称/反对称组合的能量为</p>
+<p>$w$，$-w$。</p>
+<p>真空能量为 $0$。全占据二聚体态也是零模：hopping 试图把一个粒子从二聚体一侧移到另一侧，但目标格点已经占据，因此被费米统计阻塞。</p>
+<p>于是局部二聚体 Fock 块本征值为</p>
+<p>$0,w,-w,0$。</p>
+<p>这补全了局部张量积因子。$v=0$ 的完整多体谱由这些因子在所有二聚体以及边缘零模上组合而成。</p></div></section><section class="formal-section" id="sec-definitions"><h2>定义</h2>
+<article class="formal-def" id="def-ssh-chain-fock-dimer-full">
+  <div class="formal-card-top"><span>定义</span><code>def-ssh-chain-fock-dimer-full</code></div>
+  <div class="formal-prose"><p>全占据二聚体态为</p>
+<p>$|2m+1,2m+2\rangle$。</p>
+<p>它是二聚体块的两粒子基态。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSHChainFockDimer.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>定理</h2>
+<article class="formal-theorem" id="thm-ssh-chain-fock-dimer-full-zero">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-chain-fock-dimer-full-zero</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 全占据二聚体态是精确零模：</p>
+<p>$H_F(0,w)|2m+1,2m+2\rangle=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_dimer_full_zero</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSHChainFockDimer.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有 $2M+2$ 格点，开边界条件。</li><li>外部跃迁 $v=0$。</li><li>$m&lt;M$。</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p>在两个二聚体格点上，唯一非零项是</p>
+<p>$c_{2m+1}^\dagger c_{2m+2}$ 与 $c_{2m+2}^\dagger c_{2m+1}$。</p>
+<p>在全占据态 $|2m+1,2m+2\rangle$ 上，湮灭算符移除一个粒子后，目标格点仍被占据，所以产生算符被阻塞。两项都为零。其余项在 $v=0$ 时系数为零。</p>
+<p>因此该态是零模。</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>形式化说明</h2><div class="formal-prose"><p>Lean 文件为 <code>LoomSciPhys/SSHChainFockDimer.lean</code>。它通过展开二次量子化 Hamiltonian 并检查两个可能的非零 hopping 项，证明全占据二聚体零模定理。</p>
+<p>结合此前的一粒子二聚体本征态，即得局部 Fock 块谱 $0,w,-w,0$。</p></div></section><section class="formal-section" id="sec-exercises"><h2>习题</h2><article class="formal-exercise" id="ex-ssh-chain-block-01"><div class="formal-card-top"><span>习题</span><code>ex-ssh-chain-block-01</code></div><div class="formal-prose"><p>列出一个二聚体 Fock 块的四个态。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$|0\rangle$，$|2m+1\rangle$，$|2m+2\rangle$，$|2m+1,2m+2\rangle$。</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-02"><div class="formal-card-top"><span>习题</span><code>ex-ssh-chain-block-02</code></div><div class="formal-prose"><p>为什么全占据二聚体态是零模？</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>hopping 会把一个粒子移到已占据格点，因此两个 hopping 项都被阻塞。</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-03"><div class="formal-card-top"><span>习题</span><code>ex-ssh-chain-block-03</code></div><div class="formal-prose"><p>局部二聚体 Fock 块的本征值是什么？</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$0,w,-w,0$。</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-04"><div class="formal-card-top"><span>习题</span><code>ex-ssh-chain-block-04</code></div><div class="formal-prose"><p>局部二聚体块如何组合成完整的 $v=0$ 多体谱？</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>取四态二聚体块的张量积，再乘以边缘零模选择，并把局部能量相加。</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>常见误解</h2><div class="formal-prose"><ul>
+<li><strong>全占据二聚体态不是一粒子态。</strong> 它是二聚体块的两粒子态。</li>
+<li><strong>局部块不是四重简并。</strong> 本征值为 $0,w,-w,0$。</li>
+<li><strong>张量积陈述尚未完全形式化。</strong> 本章只补上缺失的局部零模；全局张量分解仍是后续工作。</li>
+<li><strong>没有取热力学极限。</strong></li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>参考文献</h2><div class="formal-prose"><p>本章使用的参考条目如下（书目信息保留原文）：</p>
+<ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</li>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Lecture Notes in Physics 919, Springer, 2016.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>本章补全 <code>cm-ssh-chain-fock-dimer</code> 的局部二聚体 Fock 块。下一步是全局张量积分解或相互作用扩展。</p></div></section>
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/cm-ssh-chain-fock-dimer-block/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
