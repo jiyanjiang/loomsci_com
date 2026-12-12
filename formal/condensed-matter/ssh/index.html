@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SSH open chain · LoomSci Formal</title>
+<meta name="description" content="Four-site dimerized hopping, chiral symmetry, and finite-chain zero modes">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 04 · Topology and finite chains</div>
+  <h1>SSH open chain</h1>
+  <p class="formal-lead">Four-site dimerized hopping, chiral symmetry, and finite-chain zero modes</p>
+  <div class="formal-meta"><span>Four-site dimerized hopping, chiral symmetry, and finite-chain zero modes</span><span>5 theorem IDs</span><span>6 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What is the simplest finite SSH chain? How does alternating hopping produce a chiral symmetry? When does an open chain have an exact zero mode, and when is the zero mode absent?</p>
+<p>This chapter stays at the single-particle matrix layer. It does not introduce Fock space, second quantization, a winding number, or a thermodynamic limit.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the four-site open SSH Hamiltonian;</li>
+<li>identify the chiral operator;</li>
+<li>show that the spectrum is symmetric about zero;</li>
+<li>identify the edge zero modes at <code>v = 0</code>;</li>
+<li>explain why <code>v != 0</code> removes the zero mode.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>finite-dimensional complex matrices;</li>
+<li>eigenvalues and eigenvectors;</li>
+<li>the idea of a single-particle tight-binding chain;</li>
+<li>no prior knowledge of topological band theory is required.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>The SSH chain has two sites per unit cell in the infinite limit. On a finite open chain, the simplest non-trivial example has four sites and alternating hoppings <code>v, w, v</code>.</p>
+<p>When the outer bonds vanish (<code>v = 0</code>), the end sites decouple and become exact zero modes. When <code>v</code> is nonzero, the zero modes disappear. This is the finite-chain precursor of the SSH edge phenomenon; the present chapter does not yet formulate bulk-boundary correspondence.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-ssh-state-space">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-state-space</code></div>
+  <div class="formal-prose"><p>The four-site single-particle state space is</p>
+<p><code>H_SSH = C^4</code>,</p>
+<p>with site basis <code>|0&gt;, |1&gt;, |2&gt;, |3&gt;</code>.</p>
+<p>The Hamiltonian acts by matrix-vector multiplication on this space.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSH.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-hamiltonian">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-hamiltonian</code></div>
+  <div class="formal-prose"><p>The four-site open SSH Hamiltonian is</p>
+<p><code>H(v,w) = v (|0&gt;&lt;1| + |1&gt;&lt;0|) + w (|1&gt;&lt;2| + |2&gt;&lt;1|) + v (|2&gt;&lt;3| + |3&gt;&lt;2|)</code>.</p>
+<p>In the site basis it is the matrix</p>
+<p><code>[[0, v, 0, 0], [v, 0, w, 0], [0, w, 0, v], [0, 0, v, 0]]</code>.</p>
+<p>All parameters are single-particle hopping amplitudes. There is no on-site potential, interaction, or spin label.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSH.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-chiral-operator">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-ssh-chiral-operator</code></div>
+  <div class="formal-prose"><p>The chiral operator is</p>
+<p><code>Gamma = diag(1, -1, 1, -1)</code>.</p>
+<p>It satisfies <code>Gamma^2 = I</code> and anticommutes with the Hamiltonian in the sense <code>Gamma H Gamma = -H</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/SSH.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-ssh-hamiltonian-hermitian">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-hamiltonian-hermitian</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> For real <code>v</code> and <code>w</code>, the four-site open SSH Hamiltonian is Hermitian.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_hamiltonian_hermitian</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The hopping amplitudes v and w are real.</li><li>The Hamiltonian has no on-site potential.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chiral-symmetry">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-chiral-symmetry</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The chiral operator satisfies <code>Gamma H Gamma = -H</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_chiral_symmetry</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The chiral operator is diag(1, -1, 1, -1).</li><li>The Hamiltonian is the four-site SSH matrix.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-spectrum-symmetric">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-spectrum-symmetric</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> If <code>H psi = E psi</code>, then <code>H (Gamma psi) = -E (Gamma psi)</code>. Thus the spectrum is symmetric about zero.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_spectrum_symmetric</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>H is the four-site SSH Hamiltonian.</li><li>Gamma H Gamma = -H.</li><li>Gamma squared is the identity.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-zero-modes">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-zero-modes</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> At <code>v = 0</code>, the left edge state <code>|0&gt;</code> and the right edge state <code>|3&gt;</code> are exact zero modes of <code>H(0,w)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_zero_mode_left</code><code>LoomSciPhys.ssh_zero_mode_right</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The outer hopping v is zero.</li><li>The left and right edge states are site 0 and site 3.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-no-zero-modes">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-ssh-no-zero-modes</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> If <code>v != 0</code> and <code>w != 0</code>, the only zero mode of the four-site open SSH Hamiltonian is the zero vector.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_no_zero_mode</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The outer hopping v is nonzero.</li><li>The middle hopping w is also nonzero.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p><strong>Chiral symmetry.</strong> The matrix has nonzero entries only between sites of opposite parity. Conjugating by <code>diag(1, -1, 1, -1)</code> changes the sign of every hopping term.</p>
+<p><strong>Symmetric spectrum.</strong> From <code>Gamma H Gamma = -H</code> and <code>Gamma^2 = I</code>, the Hamiltonian anticommutes with <code>Gamma</code>. If <code>H psi = E psi</code>, then <code>H (Gamma psi) = -E (Gamma psi)</code>.</p>
+<p><strong>Zero modes at <code>v = 0</code>.</strong> The Hamiltonian decouples into isolated sites <code>0</code> and <code>3</code> and a dimer on sites <code>1</code> and <code>2</code>. Both edge states are annihilated.</p>
+<p><strong>No zero mode for <code>v != 0</code>.</strong> Write <code>H psi = 0</code> in components. The first and last rows give <code>v psi_1 = 0</code> and <code>v psi_2 = 0</code>, so <code>psi_1 = psi_2 = 0</code> when <code>v != 0</code>. The middle rows then give <code>v psi_0 = 0</code> and <code>v psi_3 = 0</code>, hence <code>psi_0 = psi_3 = 0</code>. Thus <code>psi = 0</code>.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/SSH.lean</code>. It defines the four-site matrix, the chiral operator, explicit edge states, and kernel-checked proofs of Hermiticity, chiral symmetry, spectral pairing, zero modes, and absence of zero modes.</p>
+<p>The formalization does not define a winding number, a bulk Hamiltonian, or a thermodynamic limit. Those belong to a later layer.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-01</code></div><div class="formal-prose"><p>Write the four-site SSH matrix for <code>v = 1</code>, <code>w = 2</code> and compute its action on the edge state <code>|0&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The matrix is</p>
+<p><code>[[0, 1, 0, 0], [1, 0, 2, 0], [0, 2, 0, 1], [0, 0, 1, 0]]</code>.</p>
+<p>It maps <code>|0&gt;</code> to <code>|1&gt;</code>, so <code>|0&gt;</code> is not a zero mode when <code>v = 1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-02</code></div><div class="formal-prose"><p>Verify that <code>Gamma H Gamma = -H</code> by checking one <code>v</code> bond and one <code>w</code> bond.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On a <code>v</code> bond, the two sites have opposite chirality, so conjugation gives a minus sign. The same happens on a <code>w</code> bond. Since every nonzero entry is a hopping between opposite chiralities, the whole matrix changes sign.</p></div></details></article><article class="formal-exercise" id="ex-ssh-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-03</code></div><div class="formal-prose"><p>Explain why setting <code>v = 0</code> produces zero modes but setting <code>w = 0</code> does not for this four-site open chain.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>At <code>v = 0</code>, sites <code>0</code> and <code>3</code> are isolated and give zero modes. At <code>w = 0</code>, sites <code>0,1</code> and <code>2,3</code> form two dimers; each dimer has eigenvalues <code>±v</code>, so no zero mode remains.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>The finite open chain is not the infinite SSH model.</strong> There is no</li>
+</ul>
+<p>Brillouin zone or winding number in this chapter.</p>
+<ul>
+<li><strong>The zero mode is not topologically protected in this formalization.</strong> The</li>
+</ul>
+<p>chapter proves a finite matrix statement, not bulk-boundary correspondence.</p>
+<ul>
+<li><strong><code>v = 0</code> and <code>w = 0</code> are not symmetric for this chain.</strong> The chosen open</li>
+</ul>
+<p>chain has outer bonds <code>v</code>, so only <code>v = 0</code> produces edge zero modes.</p>
+<ul>
+<li><strong>A Lean proof is not an experimental confirmation.</strong></li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
+</ul>
+<p><em>Solitons in Polyacetylene</em>, Phys. Rev. Lett. 42, 1698 (1979).</p>
+<ul>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi,</li>
+</ul>
+<p><em>A Short Course on Topological Insulators</em>, Springer, 2016, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter starts the finite-chain/topology part of the library. It uses the same single-particle matrix layer as <code>cm-spin</code> and <code>cm-heisenberg-dimer</code>, but it does not yet introduce many-body or bulk-boundary structure.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

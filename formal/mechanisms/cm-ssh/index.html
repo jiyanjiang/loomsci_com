@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>cm-ssh · LoomSci Formal</title>
+<meta name="description" content="LoomSci Formal mechanism card.">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">MECHANISM · cm-ssh</div>
+  <h1>Four-site open SSH chain</h1>
+  <p class="formal-lead">对象、参数、条件、定律和 Lean 声明共同构成一个可检查的机制接口。</p>
+  <div class="formal-meta"><span>finite_dimensional_single_particle_hamiltonian</span><span>5 laws</span><span>4 objects</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/mechanisms/">← 机制卡列表</a>
+    <a href="/formal/condensed-matter/ssh/">章节页 →</a>
+    <a href="/formal/data/en/mechanisms/cm-ssh.json">agent JSON</a>
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>状态</h2><span>separate axes</span></div>
+    <div class="formal-pills">
+      <span class="formal-pill warn">待完成</span>
+      <span class="formal-pill neutral">未运行</span>
+      <span class="formal-pill neutral">无</span>
+      <span class="formal-pill warn">开放</span>
+    </div>
+  </section>
+  <section class="formal-section">
+    <h2>Objects</h2>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>id</th><th>domain</th><th>fields</th></tr></thead><tbody><tr><td><code>SSHState</code></td><td>Four-site single-particle open chain.</td><td><code>state</code>: vector in C^4<br><code>basis</code>: |0&gt;, |1&gt;, |2&gt;, |3&gt;</td></tr><tr><td><code>SSHHamiltonian</code></td><td>Four-site open SSH chain with no on-site potential.</td><td><code>H</code>: v outer bonds + w middle bond<br><code>v</code>: outer hopping<br><code>w</code>: middle hopping</td></tr><tr><td><code>SSHChiral</code></td><td>Chiral grading of the four-site chain.</td><td><code>Gamma</code>: diag(1, -1, 1, -1)</td></tr><tr><td><code>SSHZeroModes</code></td><td>Finite open-chain edge states.</td><td><code>left</code>: site 0 at v = 0<br><code>right</code>: site 3 at v = 0</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section"><h2>Conditions</h2><ul class="formal-list"><li>The chain is finite and has four sites.</li><li>The boundary is open.</li><li>There is no on-site potential.</li><li>There is no interaction, spin, or many-body Fock space.</li></ul></section>
+  <section class="formal-section"><h2>Laws</h2><article class="formal-theorem" id="thm-ssh-hamiltonian-hermitian"><div class="formal-card-top"><span>LAW</span><code>thm-ssh-hamiltonian-hermitian</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> For real <code>v</code> and <code>w</code>, the four-site open SSH Hamiltonian is Hermitian.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_hamiltonian_hermitian</code></div></div></div><div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The hopping amplitudes v and w are real.</li><li>The Hamiltonian has no on-site potential.</li></ul></details></article><article class="formal-theorem" id="thm-ssh-chiral-symmetry"><div class="formal-card-top"><span>LAW</span><code>thm-ssh-chiral-symmetry</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> The chiral operator satisfies <code>Gamma H Gamma = -H</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_chiral_symmetry</code></div></div></div><div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The chiral operator is diag(1, -1, 1, -1).</li><li>The Hamiltonian is the four-site SSH matrix.</li></ul></details></article><article class="formal-theorem" id="thm-ssh-spectrum-symmetric"><div class="formal-card-top"><span>LAW</span><code>thm-ssh-spectrum-symmetric</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> If <code>H psi = E psi</code>, then <code>H (Gamma psi) = -E (Gamma psi)</code>. Thus the spectrum is symmetric about zero.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_spectrum_symmetric</code></div></div></div><div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>H is the four-site SSH Hamiltonian.</li><li>Gamma H Gamma = -H.</li><li>Gamma squared is the identity.</li></ul></details></article><article class="formal-theorem" id="thm-ssh-zero-modes"><div class="formal-card-top"><span>LAW</span><code>thm-ssh-zero-modes</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> At <code>v = 0</code>, the left edge state <code>|0&gt;</code> and the right edge state <code>|3&gt;</code> are exact zero modes of <code>H(0,w)</code>.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_zero_mode_left</code><code>LoomSciPhys.ssh_zero_mode_right</code></div></div></div><div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The outer hopping v is zero.</li><li>The left and right edge states are site 0 and site 3.</li></ul></details></article><article class="formal-theorem" id="thm-ssh-no-zero-modes"><div class="formal-card-top"><span>LAW</span><code>thm-ssh-no-zero-modes</code></div><div class="formal-pills"><span class="formal-pill good">已证明</span><span class="formal-pill good">已通过</span></div><div class="formal-prose"><p><strong>Statement.</strong> If <code>v != 0</code> and <code>w != 0</code>, the only zero mode of the four-site open SSH Hamiltonian is the zero vector.</p></div><div class="formal-card-foot"><div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_no_zero_mode</code></div></div></div><div><b>File</b> <code>LoomSciPhys/SSH.lean</code></div></div><details class="formal-details"><summary>假设与依赖</summary><ul><li>The chain has four sites with open boundary conditions.</li><li>The outer hopping v is nonzero.</li><li>The middle hopping w is also nonzero.</li></ul></details></article></section>
+  <section class="formal-section"><h2>Composition</h2><p class="formal-muted">本机制卡没有 outgoing composition edge。</p></section>
+  <section class="formal-section">
+    <h2>Parameters</h2>
+    <pre class="formal-json">{
+  &quot;sites&quot;: &quot;4&quot;,
+  &quot;boundary&quot;: &quot;open&quot;,
+  &quot;v&quot;: &quot;outer hopping&quot;,
+  &quot;w&quot;: &quot;middle hopping&quot;,
+  &quot;onsite_potential&quot;: &quot;0&quot;
+}</pre>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

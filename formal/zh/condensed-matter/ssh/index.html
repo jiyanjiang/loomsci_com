@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SSH 开链 · LoomSci Formal</title>
+<meta name="description" content="四格点二聚化跃迁、手征对称性与有限链零模">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site formal-reading">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">第 04 章 · 拓扑与有限链</div>
+  <h1>SSH 开链</h1>
+  <p class="formal-lead">本章建立最简单的有限 SSH 开链：四个格点，跃迁为 $v,w,v$。当外侧跃迁 $v=0$ 时，两端出现精确零模；当 $v\neq0$ 时，零模消失。本章只做单粒子矩阵层。</p>
+  <div class="formal-meta"><span>四格点二聚化跃迁、手征对称性与有限链零模</span><span>5 个定理编号</span><span>6 个 Lean 声明</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/ssh.json">agent JSON</a>
+  </div>
+  
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>本章要回答什么</h2><div class="formal-prose"><p>最简单的有限 SSH 链是什么？交替跃迁如何产生手征对称性？开链什么时候有精确零模，什么时候没有？</p>
+<p>本章停留在单粒子矩阵层，不引入 Fock 空间、二次量子化、绕数或热力学极限。</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>学习目标</h2><div class="formal-prose"><p>读完本章，读者应能：</p>
+<ol>
+<li>写出四格点 SSH 开链 Hamiltonian；</li>
+<li>识别手征算符；</li>
+<li>证明谱关于零对称；</li>
+<li>在 $v=0$ 时识别边缘零模；</li>
+<li>解释为什么 $v\neq0$ 会移除零模。</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>预备知识</h2><div class="formal-prose"><ul>
+<li>有限维复矩阵；</li>
+<li>本征值与本征向量；</li>
+<li>单粒子紧束缚链的直观概念；</li>
+<li>不要求预先学过拓扑能带理论。</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>SSH 链在无限极限下每个原胞有两个格点。有限开链的最简单非平凡例子有四个格点，跃迁交替为 $v,w,v$。</p>
+<p>当外侧跃迁为零（$v=0$）时，两端格点解耦，成为精确零模。当 $v$ 非零时，零模消失。这是 SSH 边缘现象的有限链前身；本章还没有表述 bulk-boundary correspondence。</p></div></section><section class="formal-section" id="sec-definitions"><h2>定义</h2>
+<article class="formal-def" id="def-ssh-state-space">
+  <div class="formal-card-top"><span>定义</span><code>def-ssh-state-space</code></div>
+  <div class="formal-prose"><p>四格点单粒子状态空间为</p>
+<p>$\mathcal{H}_{\mathrm{SSH}}=\mathbb{C}^4$，</p>
+<p>格点基为 $|0\rangle,|1\rangle,|2\rangle,|3\rangle$。</p>
+<p>Hamiltonian 通过矩阵-向量乘法作用在这个空间上。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSH.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-hamiltonian">
+  <div class="formal-card-top"><span>定义</span><code>def-ssh-hamiltonian</code></div>
+  <div class="formal-prose"><p>四格点 SSH 开链 Hamiltonian 为</p>
+<p>$H(v,w)=v(|0\rangle\langle1|+|1\rangle\langle0|)+w(|1\rangle\langle2|+|2\rangle\langle1|)+v(|2\rangle\langle3|+|3\rangle\langle2|)$。</p>
+<p>在格点基中，它是矩阵</p>
+<p>$\begin{pmatrix}0&amp;v&amp;0&amp;0\\v&amp;0&amp;w&amp;0\\0&amp;w&amp;0&amp;v\\0&amp;0&amp;v&amp;0\end{pmatrix}$。</p>
+<p>所有参数都是单粒子跃迁振幅；没有 on-site 势、相互作用或自旋标签。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSH.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-ssh-chiral-operator">
+  <div class="formal-card-top"><span>定义</span><code>def-ssh-chiral-operator</code></div>
+  <div class="formal-prose"><p>手征算符为</p>
+<p>$\Gamma=\operatorname{diag}(1,-1,1,-1)$。</p>
+<p>它满足 $\Gamma^2=I$，并与 Hamiltonian 反交换：$\Gamma H\Gamma=-H$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSH.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>定理</h2>
+<article class="formal-theorem" id="thm-ssh-hamiltonian-hermitian">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-hamiltonian-hermitian</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 对实 $v,w$，四格点 SSH 开链 Hamiltonian 是 Hermitian 的。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_hamiltonian_hermitian</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四个格点，采用开边界。</li><li>跃迁振幅 $v,w$ 是实数。</li><li>Hamiltonian 不含 on-site 势。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-chiral-symmetry">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-chiral-symmetry</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 手征算符满足 $\Gamma H\Gamma=-H$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_chiral_symmetry</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四个格点，采用开边界。</li><li>手征算符为 $\operatorname{diag}(1,-1,1,-1)$。</li><li>Hamiltonian 是四格点 SSH 矩阵。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-spectrum-symmetric">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-spectrum-symmetric</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 若 $H\psi=E\psi$，则 $H(\Gamma\psi)=-E(\Gamma\psi)$。因此谱关于零对称。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_spectrum_symmetric</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>$H$ 是四格点 SSH Hamiltonian。</li><li>$\Gamma H\Gamma=-H$。</li><li>$\Gamma^2=I$。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-zero-modes">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-zero-modes</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 当 $v=0$ 时，左边缘态 $|0\rangle$ 与右边缘态 $|3\rangle$ 都是 $H(0,w)$ 的精确零模。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_zero_mode_left</code><code>LoomSciPhys.ssh_zero_mode_right</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四个格点，采用开边界。</li><li>外侧跃迁 $v=0$。</li><li>左右边缘态分别是格点 0 和格点 3。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-ssh-no-zero-modes">
+  <div class="formal-card-top"><span>定理</span><code>thm-ssh-no-zero-modes</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 若 $v\neq0$ 且 $w\neq0$，四格点 SSH 开链的唯一零模是零向量。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.ssh_no_zero_mode</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/SSH.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四个格点，采用开边界。</li><li>外侧跃迁 $v\neq0$。</li><li>中间跃迁 $w\neq0$。</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>手征对称性。</strong> 矩阵的非零项只连接宇称相反的格点。用 $\operatorname{diag}(1,-1,1,-1)$ 共轭，会改变每个跃迁项的符号。</p>
+<p><strong>谱对称。</strong> 由 $\Gamma H\Gamma=-H$ 与 $\Gamma^2=I$，Hamiltonian 与 $\Gamma$ 反交换。若 $H\psi=E\psi$，则 $H(\Gamma\psi)=-E(\Gamma\psi)$。</p>
+<p><strong>$v=0$ 时的零模。</strong> Hamiltonian 解耦为孤立格点 0、3 和格点 1、2 上的一个 dimer。两个边缘态都被湮灭。</p>
+<p><strong>$v\neq0$ 时无零模。</strong> 把 $H\psi=0$ 写成四个分量。第一行和最后一行给出 $v\psi_1=0$ 与 $v\psi_2=0$，所以 $v\neq0$ 时 $\psi_1=\psi_2=0$。中间两行再给出 $v\psi_0=0$ 与 $v\psi_3=0$，于是 $\psi_0=\psi_3=0$。因此 $\psi=0$。</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>形式化说明</h2><div class="formal-prose"><p>Lean 目标文件是 <code>LoomSciPhys/SSH.lean</code>。它定义四格点矩阵、手征算符、显式边缘态，并给出 Hermiticity、手征对称性、谱配对、零模和无零模的 kernel-checked 证明。</p>
+<p>形式化没有定义绕数、体 Hamiltonian 或热力学极限；这些属于后续层。</p></div></section><section class="formal-section" id="sec-exercises"><h2>习题</h2><article class="formal-exercise" id="ex-ssh-01"><div class="formal-card-top"><span>习题</span><code>ex-ssh-01</code></div><div class="formal-prose"><p>写出 $v=1,w=2$ 时的四格点 SSH 矩阵，并计算它作用在边缘态 $|0\rangle$ 上的结果。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>矩阵为</p>
+<p>$\begin{pmatrix}0&amp;1&amp;0&amp;0\\1&amp;0&amp;2&amp;0\\0&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{pmatrix}$。</p>
+<p>它把 $|0\rangle$ 映到 $|1\rangle$，所以当 $v=1$ 时 $|0\rangle$ 不是零模。</p></div></details></article><article class="formal-exercise" id="ex-ssh-02"><div class="formal-card-top"><span>习题</span><code>ex-ssh-02</code></div><div class="formal-prose"><p>通过检查一条 $v$ 键和一条 $w$ 键，验证 $\Gamma H\Gamma=-H$。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>在一条 $v$ 键上，两个格点的手征性相反，共轭后给出负号；$w$ 键同理。由于所有非零项都连接相反手征性的格点，整个矩阵改变符号。</p></div></details></article><article class="formal-exercise" id="ex-ssh-03"><div class="formal-card-top"><span>习题</span><code>ex-ssh-03</code></div><div class="formal-prose"><p>解释为什么对这条四格点开链，令 $v=0$ 会产生零模，而令 $w=0$ 不会。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>当 $v=0$ 时，格点 0 和 3 孤立，给出零模。当 $w=0$ 时，格点 0、1 和 2、3 分别形成 dimer；每个 dimer 的本征值为 $\pm v$，所以没有零模。</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>常见误解</h2><div class="formal-prose"><ul>
+<li><strong>有限开链不是无限 SSH 模型。</strong> 本章没有布里渊区或绕数。</li>
+<li><strong>零模不是本章意义下的拓扑保护。</strong> 本章证明的是有限矩阵陈述，不是 bulk-boundary correspondence。</li>
+<li><strong>对这条链，$v=0$ 与 $w=0$ 不对称。</strong> 所选开链的外侧跃迁是 $v$，所以只有 $v=0$ 产生边缘零模。</li>
+<li><strong>Lean 证明不是实验确认。</strong></li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>参考文献</h2><div class="formal-prose"><p>本章使用的参考条目如下（书目信息保留原文）：</p>
+<ul>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger, <em>Solitons in Polyacetylene</em>, Phys. Rev. Lett. 42, 1698 (1979).</li>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Springer, 2016, Ch. 1.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>本章开启形式库中的有限链/拓扑部分。它与 <code>cm-spin</code>、<code>cm-heisenberg-dimer</code> 使用同一单粒子矩阵层，但尚未引入多体或 bulk-boundary 结构。</p></div></section>
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/cm-ssh/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
