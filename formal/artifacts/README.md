@@ -10,6 +10,11 @@ Two archives are published:
 - `loomsciformal-numerics-v0.23.0.tar.gz` — numerical schemas,
   `library` records, executable numerical code, and run outputs.
 
+Canonical downloads are GitHub Release assets:
+
+https://github.com/jiyanjiang/loomsciformal/releases/tag/v0.23.0
+
+
 Build the Lean archive from its root:
 
 ```bash

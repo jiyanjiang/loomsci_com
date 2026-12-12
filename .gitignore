@@ -7,3 +7,6 @@ Thumbs.db
 **/api-key.txt
 sys/
 backup_*/
+
+# Artifacts are published on GitHub Releases; do not commit tarballs here.
+formal/artifacts/*.tar.gz

@@ -17,5 +17,7 @@
   ],
   "source_review_status": "pending",
   "artifact": "loomsciformal-lean-v0.23.0.tar.gz",
-  "numerical_artifact": "loomsciformal-numerics-v0.23.0.tar.gz"
+  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.23.0/loomsciformal-lean-v0.23.0.tar.gz",
+  "numerical_artifact": "loomsciformal-numerics-v0.23.0.tar.gz",
+  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.23.0/loomsciformal-numerics-v0.23.0.tar.gz"
 }
