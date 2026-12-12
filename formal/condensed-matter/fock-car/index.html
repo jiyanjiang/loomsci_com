@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Two-mode Fock space and CAR · LoomSci Formal</title>
+<meta name="description" content="Finite occupation basis, creation/annihilation operators, and canonical anticommutation">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">CHAPTER 05 · Many-body foundations</div>
+  <h1>Two-mode Fock space and CAR</h1>
+  <p class="formal-lead">Finite occupation basis, creation/annihilation operators, and canonical anticommutation</p>
+  <div class="formal-meta"><span>Finite occupation basis, creation/annihilation operators, and canonical anticommutation</span><span>5 theorem IDs</span><span>5 Lean declarations</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/condensed-matter/">← 章节列表</a>
+    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/fock-car.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What is the smallest Fock space for fermions? How are creation and annihilation operators represented on an occupation basis? And what exactly are the canonical anticommutation relations?</p>
+<p>This chapter builds a two-mode finite-dimensional infrastructure layer. It is the first step toward second quantization of the SSH chain.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
+<ol>
+<li>write the two-mode occupation basis;</li>
+<li>write creation and annihilation matrices;</li>
+<li>state the three CAR families;</li>
+<li>verify that the vacuum is annihilated;</li>
+<li>read the number operators from the occupation basis.</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>Prerequisites</h2><div class="formal-prose"><ul>
+<li>finite-dimensional complex matrices;</li>
+<li>matrix-vector multiplication;</li>
+<li>the idea of an occupation number;</li>
+<li>no prior Fock-space formalism is assumed.</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>Physical picture</h2><div class="formal-prose"><p>For spinless fermions, each mode can be empty or occupied. With two modes there are four states:</p>
+<p><code>|00&gt;, |10&gt;, |01&gt;, |11&gt;</code>.</p>
+<p>Creation adds a particle with the correct fermionic sign; annihilation removes one. The sign is essential: swapping two fermions changes the state by <code>-1</code>. The canonical anticommutation relations encode this sign rule algebraically.</p>
+<p>The model is deliberately finite. It does not introduce a thermodynamic limit, a continuum field, or a CAR C*-algebra.</p></div></section><section class="formal-section" id="sec-definitions"><h2>Definitions</h2>
+<article class="formal-def" id="def-fock-state-space">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-fock-state-space</code></div>
+  <div class="formal-prose"><p>The two-mode Fock space is</p>
+<p><code>F_2 = C^4</code>,</p>
+<p>with occupation basis ordered as</p>
+<p><code>|00&gt;, |10&gt;, |01&gt;, |11&gt;</code>.</p>
+<p>Here the first entry is mode 0 and the second is mode 1. The state is a single-particle Fock state, not a spin chain.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-creation-annihilation">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-creation-annihilation</code></div>
+  <div class="formal-prose"><p>The annihilation operators <code>a_0</code>, <code>a_1</code> and creation operators <code>a_0^dagger</code>, <code>a_1^dagger</code> act on the occupation basis by the usual fermionic sign rule.</p>
+<p>For mode 1, creating or annihilating when mode 0 is occupied contributes a minus sign. This is the finite-dimensional origin of the CAR.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-fock-vacuum-number">
+  <div class="formal-card-top"><span>DEFINITION</span><code>def-fock-vacuum-number</code></div>
+  <div class="formal-prose"><p>The Fock vacuum is <code>|00&gt;</code>. The number operators are</p>
+<p><code>n_0 = a_0^dagger a_0</code>, <code>n_1 = a_1^dagger a_1</code>.</p>
+<p>In the occupation basis they are diagonal with eigenvalues <code>0</code> or <code>1</code>.</p></div>
+  <div class="formal-card-foot">Lean file: <code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>Theorems</h2>
+<article class="formal-theorem" id="thm-fock-car-creation-annihilation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-car-creation-annihilation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The creation–annihilation anticommutators hold:</p>
+<p><code>{a_0, a_0^dagger} = 1</code>, <code>{a_1, a_1^dagger} = 1</code>,</p>
+<p><code>{a_0, a_1^dagger} = 0</code>, <code>{a_1, a_0^dagger} = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_annihilation</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has two modes and basis |00&gt;, |10&gt;, |01&gt;, |11&gt;.</li><li>Creation and annihilation matrices use the fermionic sign convention.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-car-creation-creation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-car-creation-creation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Creation operators anticommute:</p>
+<p><code>{a_0^dagger, a_1^dagger} = 0</code>,</p>
+<p>and <code>{a_i^dagger, a_i^dagger} = 0</code> for each mode.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_creation</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has two modes and the standard occupation basis.</li><li>Creation operators use the fermionic sign convention.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-car-annihilation-annihilation">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-car-annihilation-annihilation</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Annihilation operators anticommute:</p>
+<p><code>{a_0, a_1} = 0</code>,</p>
+<p>and <code>{a_i, a_i} = 0</code> for each mode.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_annihilation_annihilation</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock space has two modes and the standard occupation basis.</li><li>Annihilation operators use the fermionic sign convention.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-vacuum">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-vacuum</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> Both annihilation operators annihilate the vacuum:</p>
+<p><code>a_0 |00&gt; = 0</code>, <code>a_1 |00&gt; = 0</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.vacuum_annihilated</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The Fock vacuum is |00&gt;.</li><li>Annihilation operators use the fermionic sign convention.</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-number">
+  <div class="formal-card-top">
+    <span>THEOREM</span>
+    <code>thm-fock-number</code>
+  </div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>Statement.</strong> The number operators are diagonal in the occupation basis:</p>
+<p><code>n_0 = diag(0,1,0,1)</code>, <code>n_1 = diag(0,0,1,1)</code>.</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.number_operators</code></div></div></div>
+    <div><b>File</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>The occupation basis is |00&gt;, |10&gt;, |01&gt;, |11&gt;.</li><li>Number operators are n_i = a_i^dagger a_i.</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>Proof sketches</h2><div class="formal-prose"><p>The creation and annihilation matrices are sparse. Every CAR identity is a finite matrix equality; checking the four-by-four entries proves it.</p>
+<p>For mode 0, the only nonzero actions are</p>
+<p><code>a_0 |10&gt; = |00&gt;</code>, <code>a_0 |11&gt; = |01&gt;</code>,</p>
+<p><code>a_0^dagger |00&gt; = |10&gt;</code>, <code>a_0^dagger |01&gt; = |11&gt;</code>.</p>
+<p>For mode 1, the signs are reversed when mode 0 is occupied:</p>
+<p><code>a_1 |01&gt; = |00&gt;</code>, <code>a_1 |11&gt; = -|10&gt;</code>,</p>
+<p><code>a_1^dagger |00&gt; = |01&gt;</code>, <code>a_1^dagger |10&gt; = -|11&gt;</code>.</p>
+<p>The anticommutators then follow by direct multiplication.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/FockCAR.lean</code>. It defines the four-dimensional occupation space, creation/annihilation matrices, the vacuum, and number operators. All CAR identities are kernel-checked matrix identities.</p>
+<p>This chapter does not represent an infinite CAR algebra and does not yet second-quantize the SSH Hamiltonian.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-fock-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-01</code></div><div class="formal-prose"><p>Write the four occupation states and the action of <code>a_1^dagger</code> on each.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>a_1^dagger|00&gt; = |01&gt;</code>, <code>a_1^dagger|10&gt; = -|11&gt;</code>, and <code>a_1^dagger|01&gt; = a_1^dagger|11&gt; = 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-fock-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-02</code></div><div class="formal-prose"><p>Verify <code>{a_0, a_1^dagger} = 0</code> by applying both sides to <code>|10&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>a_0 a_1^dagger|10&gt; = a_0(-|11&gt;) = -|01&gt;</code>, while <code>a_1^dagger a_0|10&gt; = a_1^dagger|00&gt; = |01&gt;</code>. The sum is zero.</p></div></details></article><article class="formal-exercise" id="ex-fock-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-03</code></div><div class="formal-prose"><p>Explain why the mode-1 creation operator has a minus sign on <code>|10&gt;</code> but not on <code>|00&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Creating mode 1 after mode 0 is occupied moves the new particle past an occupied mode, producing a fermionic minus sign. For <code>|00&gt;</code> there is no occupied mode to cross.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
+<li><strong>The Fock space is not the spin chain.</strong> It is an occupation-number space.</li>
+<li><strong>CAR is not a commutation relation.</strong> Fermionic operators anticommute.</li>
+<li><strong>The vacuum is not the zero vector.</strong> It is the empty-occupation state.</li>
+<li><strong>This finite model is not a thermodynamic-limit construction.</strong></li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, *Quantum Many-Particle</li>
+</ul>
+<p>Systems*, Addison-Wesley, 1988, Ch. 1.</p>
+<ul>
+<li><code>fetter-walecka-2003</code> — A. L. Fetter and J. D. Walecka, *Quantum Theory of</li>
+</ul>
+<p>Many-Particle Systems*, Dover, 2003, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter supplies the finite Fock-space layer needed before second-quantizing the SSH chain. It does not yet define a many-body Hamiltonian.</p></div></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-fock-car/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

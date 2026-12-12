@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>两模 Fock 空间与 CAR · LoomSci Formal</title>
+<meta name="description" content="有限占据基、产生/湮灭算符与正则反交换关系">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site formal-reading">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">第 05 章 · 多体基础</div>
+  <h1>两模 Fock 空间与 CAR</h1>
+  <p class="formal-lead">本章建立最小的费米子 Fock 空间：两个模式、四个占据态。用显式矩阵定义产生/湮灭算符，并逐条验证 CAR。它是 SSH 二次量子化之前的基础设施层。</p>
+  <div class="formal-meta"><span>有限占据基、产生/湮灭算符与正则反交换关系</span><span>5 个定理编号</span><span>5 个 Lean 声明</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/fock-car.json">agent JSON</a>
+  </div>
+  
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  <section class="formal-section" id="sec-what-this-chapter-asks"><h2>本章要回答什么</h2><div class="formal-prose"><p>费米子最小的 Fock 空间是什么？产生和湮灭算符如何在占据基上表示？正则反交换关系（CAR）具体是什么？</p>
+<p>本章建立两模式有限维基础设施层，是 SSH 链二次量子化的第一步。</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>学习目标</h2><div class="formal-prose"><p>读完本章，读者应能：</p>
+<ol>
+<li>写出两模式占据基；</li>
+<li>写出产生/湮灭矩阵；</li>
+<li>陈述三类 CAR；</li>
+<li>验证真空被湮灭；</li>
+<li>从占据基读出数算符。</li>
+</ol></div></section><section class="formal-section" id="sec-prerequisites"><h2>预备知识</h2><div class="formal-prose"><ul>
+<li>有限维复矩阵；</li>
+<li>矩阵-向量乘法；</li>
+<li>占据数的直观概念；</li>
+<li>不要求预先学过 Fock 空间形式。</li>
+</ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>对无自旋费米子，每个模式只能空着或占据。两个模式有四个态：</p>
+<p>$|00\rangle,|10\rangle,|01\rangle,|11\rangle$。</p>
+<p>产生算符加入一个粒子，湮灭算符移除一个粒子，并带上正确的费米子符号。符号很关键：交换两个费米子会使态改变 $-1$。CAR 正是把这条符号规则代数化。</p>
+<p>模型刻意有限：不引入热力学极限、连续场或 CAR C*-代数。</p></div></section><section class="formal-section" id="sec-definitions"><h2>定义</h2>
+<article class="formal-def" id="def-fock-state-space">
+  <div class="formal-card-top"><span>定义</span><code>def-fock-state-space</code></div>
+  <div class="formal-prose"><p>两模 Fock 空间为</p>
+<p>$\mathcal{F}_2=\mathbb{C}^4$，</p>
+<p>占据基按如下顺序排列：</p>
+<p>$|00\rangle,|10\rangle,|01\rangle,|11\rangle$。</p>
+<p>第一位是模式 0，第二位是模式 1。它是单粒子 Fock 态，不是自旋链。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-creation-annihilation">
+  <div class="formal-card-top"><span>定义</span><code>def-creation-annihilation</code></div>
+  <div class="formal-prose"><p>湮灭算符 $a_0,a_1$ 与产生算符 $a_0^\dagger,a_1^\dagger$ 按通常的费米子符号规则作用在占据基上。</p>
+<p>对模式 1，当模式 0 已占据时，产生或湮灭会贡献一个负号。这是 CAR 在有限维中的来源。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+
+<article class="formal-def" id="def-fock-vacuum-number">
+  <div class="formal-card-top"><span>定义</span><code>def-fock-vacuum-number</code></div>
+  <div class="formal-prose"><p>Fock 真空为 $|00\rangle$。数算符为</p>
+<p>$n_0=a_0^\dagger a_0$，$n_1=a_1^\dagger a_1$。</p>
+<p>在占据基中它们是对角的，本征值为 $0$ 或 $1$。</p></div>
+  <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/FockCAR.lean</code></div>
+</article>
+</section><section class="formal-section" id="sec-theorems"><h2>定理</h2>
+<article class="formal-theorem" id="thm-fock-car-creation-annihilation">
+  <div class="formal-card-top"><span>定理</span><code>thm-fock-car-creation-annihilation</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 产生-湮灭反交换子成立：</p>
+<p>$\{a_0,a_0^\dagger\}=1$，$\{a_1,a_1^\dagger\}=1$，</p>
+<p>$\{a_0,a_1^\dagger\}=0$，$\{a_1,a_0^\dagger\}=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_annihilation</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Fock 空间有两个模式，基为 $|00\rangle,|10\rangle,|01\rangle,|11\rangle$。</li><li>产生/湮灭矩阵使用费米子符号约定。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-car-creation-creation">
+  <div class="formal-card-top"><span>定理</span><code>thm-fock-car-creation-creation</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 产生算符反交换：</p>
+<p>$\{a_0^\dagger,a_1^\dagger\}=0$，</p>
+<p>且每个模式满足 $\{a_i^\dagger,a_i^\dagger\}=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_creation_creation</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Fock 空间有两个模式，使用标准占据基。</li><li>产生算符使用费米子符号约定。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-car-annihilation-annihilation">
+  <div class="formal-card-top"><span>定理</span><code>thm-fock-car-annihilation-annihilation</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 湮灭算符反交换：</p>
+<p>$\{a_0,a_1\}=0$，</p>
+<p>且每个模式满足 $\{a_i,a_i\}=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.car_annihilation_annihilation</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Fock 空间有两个模式，使用标准占据基。</li><li>湮灭算符使用费米子符号约定。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-vacuum">
+  <div class="formal-card-top"><span>定理</span><code>thm-fock-vacuum</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 两个湮灭算符都湮灭真空：</p>
+<p>$a_0|00\rangle=0$，$a_1|00\rangle=0$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.vacuum_annihilated</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>Fock 真空为 $|00\rangle$。</li><li>湮灭算符使用费米子符号约定。</li></ul></details>
+</article>
+
+<article class="formal-theorem" id="thm-fock-number">
+  <div class="formal-card-top"><span>定理</span><code>thm-fock-number</code></div>
+  <div class="formal-pills">
+    <span class="formal-pill good">已证明</span>
+    <span class="formal-pill good">已通过</span>
+    <span class="formal-pill warn">待完成</span>
+  </div>
+  <div class="formal-prose"><p><strong>陈述。</strong> 数算符在占据基中是对角的：</p>
+<p>$n_0=\operatorname{diag}(0,1,0,1)$，$n_1=\operatorname{diag}(0,0,1,1)$。</p></div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.number_operators</code></div></div></div>
+    <div><b>文件</b> <code>LoomSciPhys/FockCAR.lean</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>占据基为 $|00\rangle,|10\rangle,|01\rangle,|11\rangle$。</li><li>数算符为 $n_i=a_i^\dagger a_i$。</li></ul></details>
+</article>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p>产生/湮灭矩阵是稀疏的。每个 CAR 恒等式都是有限矩阵等式；逐项检查四乘四矩阵即可。</p>
+<p>对模式 0，非零作用只有</p>
+<p>$a_0|10\rangle=|00\rangle$，$a_0|11\rangle=|01\rangle$，</p>
+<p>$a_0^\dagger|00\rangle=|10\rangle$，$a_0^\dagger|01\rangle=|11\rangle$。</p>
+<p>对模式 1，当模式 0 已占据时符号反转：</p>
+<p>$a_1|01\rangle=|00\rangle$，$a_1|11\rangle=-|10\rangle$，</p>
+<p>$a_1^\dagger|00\rangle=|01\rangle$，$a_1^\dagger|10\rangle=-|11\rangle$。</p>
+<p>直接相乘即可得到反交换子。</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>形式化说明</h2><div class="formal-prose"><p>Lean 目标文件是 <code>LoomSciPhys/FockCAR.lean</code>。它定义四维占据空间、产生/湮灭矩阵、真空和数算符；所有 CAR 恒等式都是 kernel-checked 矩阵恒等式。</p>
+<p>本章不表示无限 CAR 代数，也还没有把 SSH Hamiltonian 二次量子化。</p></div></section><section class="formal-section" id="sec-exercises"><h2>习题</h2><article class="formal-exercise" id="ex-fock-01"><div class="formal-card-top"><span>习题</span><code>ex-fock-01</code></div><div class="formal-prose"><p>写出四个占据态以及 $a_1^\dagger$ 对每个态的作用。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$a_1^\dagger|00\rangle=|01\rangle$，$a_1^\dagger|10\rangle=-|11\rangle$，而 $a_1^\dagger|01\rangle=a_1^\dagger|11\rangle=0$。</p></div></details></article><article class="formal-exercise" id="ex-fock-02"><div class="formal-card-top"><span>习题</span><code>ex-fock-02</code></div><div class="formal-prose"><p>通过把两边作用在 $|10\rangle$ 上，验证 $\{a_0,a_1^\dagger\}=0$。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>$a_0 a_1^\dagger|10\rangle=a_0(-|11\rangle)=-|01\rangle$，而 $a_1^\dagger a_0|10\rangle=a_1^\dagger|00\rangle=|01\rangle$。两者相加为零。</p></div></details></article><article class="formal-exercise" id="ex-fock-03"><div class="formal-card-top"><span>习题</span><code>ex-fock-03</code></div><div class="formal-prose"><p>解释为什么模式 1 的产生算符在 $|10\rangle$ 上有负号，而在 $|00\rangle$ 上没有。</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>在模式 0 已占据时产生模式 1，新粒子要越过一个已占据模式，产生费米子负号；对 $|00\rangle$ 没有已占据模式需要越过。</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>常见误解</h2><div class="formal-prose"><ul>
+<li><strong>Fock 空间不是自旋链。</strong> 它是占据数空间。</li>
+<li><strong>CAR 不是对易关系。</strong> 费米子算符反交换。</li>
+<li><strong>真空不是零向量。</strong> 它是无占据态。</li>
+<li><strong>这个有限模型不是热力学极限构造。</strong></li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>参考文献</h2><div class="formal-prose"><p>本章使用的参考条目如下（书目信息保留原文）：</p>
+<ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, <em>Quantum Many-Particle Systems</em>, Addison-Wesley, 1988, Ch. 1.</li>
+<li><code>fetter-walecka-2003</code> — A. L. Fetter and J. D. Walecka, <em>Quantum Theory of Many-Particle Systems</em>, Dover, 2003, Ch. 1.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>相关节点</h2><div class="formal-prose"><p>本章提供 SSH 链二次量子化之前所需的有限 Fock 空间层，但还没有定义多体 Hamiltonian。</p></div></section>
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/cm-fock-car/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
