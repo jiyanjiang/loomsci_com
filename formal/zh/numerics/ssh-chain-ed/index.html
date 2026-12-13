@@ -117,6 +117,28 @@ window.MathJax = {
     <p class="formal-small">形式定理：<code>thm-ssh-chain-hamiltonian-hermitian</code>, <code>thm-ssh-chain-chiral-symmetry</code>, <code>thm-ssh-chain-zero-modes</code></p>
     <p class="formal-small">来源：<code>su-schrieffer-heeger-1979</code>, <code>asboth-2016</code>。来源审阅仍为 pending。</p>
   </section>
+  <section class="formal-section"><div class="formal-section-head"><h2>说明</h2><span>算什么、为什么</span></div><div class="formal-prose"><h2>我们计算了什么</h2>
+<p>对 <code>M = 1, 2, 3, 4</code> 的有限开边界 SSH 链，在 <code>v = 0</code> 时做精确对角化；另外加入 <code>M = 4, v = 0.3, w = 1</code> 的抽样非零 <code>v</code> 情形。这个计算刻意很小：它是证据流水线的测试，不是生产级模拟。</p>
+<h2>为什么重要</h2>
+<p>当 <code>v = 0</code> 时，链分裂成 <code>M</code> 个孤立二聚体和两个边缘格点。单粒子谱因此是解析已知的：</p>
+<pre><code>{0, 0} ∪ {w}^M ∪ {-w}^M</code></pre>
+<p>两个零本征值是边缘模。数值结果如果漏掉它们，或者给出错误的二聚体重数，不是绘图小问题，而是模型或对角化出了问题。</p>
+<h2>怎么看图</h2>
+<p>图中每个列对应一个链长，纵轴是本征值。零附近的点是边缘模；上下对称的点是二聚体模。数值点应当与解析多重集完全重合。</p>
+<h2>检查了什么</h2>
+<ul>
+<li>Hamiltonian 是 Hermitian；</li>
+<li><code>v = 0</code> 谱与解析多重集一致；</li>
+<li><code>v = 0</code> 时恰好两个零模；</li>
+<li>零模本征向量的边缘权重为 <code>1</code>；</li>
+<li>抽样非零 <code>v</code> 的手征对称性残差为零；</li>
+<li>抽样能隙情形没有零模。</li>
+</ul>
+<h2>本页不声称什么</h2>
+<p>这是有限尺寸、非相互作用计算。它不建立热力学极限、体边对应、无序稳定性或任何实验确认，也不替代 Lean 定理；它只是同一有限模型的数值检查。</p>
+<h2>代码与复现</h2>
+<p>代码在 <code>numerics/ssh_chain_ed/</code>。run manifest 记录代码 commit、环境、参数、验证和输出哈希。页面给出精确命令。numerical artifact 包含代码、配置、run 输出和本说明。</p></div></section>
+  <section class="formal-section"><div class="formal-section-head"><h2>图</h2><span>由 run 数据生成</span></div><figure class="formal-figure"><svg viewBox="0 0 680 300" role="img" aria-labelledby="ssh-spectrum-title ssh-spectrum-desc"><title id="ssh-spectrum-title">SSH chain v=0 spectrum</title><desc id="ssh-spectrum-desc">Sorted single-particle eigenvalues for M=1 to 4 at v=0; zero modes and dimer modes are shown.</desc><rect x="0" y="0" width="680" height="300" fill="#ffffff"/><line x1="64" y1="28" x2="64" y2="246" stroke="#8a96a3"/><line x1="64" y1="246" x2="656" y2="246" stroke="#8a96a3"/><line x1="64" y1="137.00" x2="656" y2="137.00" stroke="#c8d2dc" stroke-dasharray="4 4"/><text x="52" y="251.00" text-anchor="end" font-size="12" fill="#5b6b78">-1</text><text x="52" y="142.00" text-anchor="end" font-size="12" fill="#5b6b78">0</text><text x="52" y="33.00" text-anchor="end" font-size="12" fill="#5b6b78">1</text><text x="64.00" y="278" text-anchor="middle" font-size="12" fill="#5b6b78">M=1</text><circle cx="64.00" cy="246.00" r="5" fill="#155eef"/><circle cx="64.00" cy="137.00" r="5" fill="#a51d2d"/><circle cx="64.00" cy="137.00" r="5" fill="#a51d2d"/><circle cx="64.00" cy="28.00" r="5" fill="#155eef"/><text x="261.33" y="278" text-anchor="middle" font-size="12" fill="#5b6b78">M=2</text><circle cx="261.33" cy="246.00" r="5" fill="#155eef"/><circle cx="261.33" cy="246.00" r="5" fill="#155eef"/><circle cx="261.33" cy="137.00" r="5" fill="#a51d2d"/><circle cx="261.33" cy="137.00" r="5" fill="#a51d2d"/><circle cx="261.33" cy="28.00" r="5" fill="#155eef"/><circle cx="261.33" cy="28.00" r="5" fill="#155eef"/><text x="458.67" y="278" text-anchor="middle" font-size="12" fill="#5b6b78">M=3</text><circle cx="458.67" cy="246.00" r="5" fill="#155eef"/><circle cx="458.67" cy="246.00" r="5" fill="#155eef"/><circle cx="458.67" cy="246.00" r="5" fill="#155eef"/><circle cx="458.67" cy="137.00" r="5" fill="#a51d2d"/><circle cx="458.67" cy="137.00" r="5" fill="#a51d2d"/><circle cx="458.67" cy="28.00" r="5" fill="#155eef"/><circle cx="458.67" cy="28.00" r="5" fill="#155eef"/><circle cx="458.67" cy="28.00" r="5" fill="#155eef"/><text x="656.00" y="278" text-anchor="middle" font-size="12" fill="#5b6b78">M=4</text><circle cx="656.00" cy="246.00" r="5" fill="#155eef"/><circle cx="656.00" cy="246.00" r="5" fill="#155eef"/><circle cx="656.00" cy="246.00" r="5" fill="#155eef"/><circle cx="656.00" cy="246.00" r="5" fill="#155eef"/><circle cx="656.00" cy="137.00" r="5" fill="#a51d2d"/><circle cx="656.00" cy="137.00" r="5" fill="#a51d2d"/><circle cx="656.00" cy="28.00" r="5" fill="#155eef"/><circle cx="656.00" cy="28.00" r="5" fill="#155eef"/><circle cx="656.00" cy="28.00" r="5" fill="#155eef"/><circle cx="656.00" cy="28.00" r="5" fill="#155eef"/><text x="64" y="18" font-size="12" fill="#17212b">SSH chain: v = 0 spectrum</text><circle cx="520" cy="16" r="4" fill="#a51d2d"/><text x="530" y="20" font-size="11" fill="#5b6b78">zero mode</text><circle cx="600" cy="16" r="4" fill="#155eef"/><text x="610" y="20" font-size="11" fill="#5b6b78">dimer</text></svg><figcaption>$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。</figcaption></figure></section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><tbody>
@@ -132,6 +154,51 @@ window.MathJax = {
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody><tr><td><code>ssh-chain-ed-731e674d7adc</code></td><td>183c89bce49b702bf8a7271c4563331ca4165b93</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/ssh-chain-ed-731e674d7adc.json">JSON</a></td></tr></tbody></table></div>
     <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json</code></p>
   </section>
+  
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/model.py" target="_blank" rel="noopener">model.py</a> ·
+  <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/ed.py" target="_blank" rel="noopener">ed.py</a> ·
+  <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View model.py excerpt</summary>
+  <pre class="formal-code"><code>&quot;&quot;&quot;Finite open SSH chain used by the first numerical vertical slice.
+
+The hopping pattern matches LoomSciPhys.sshChainHamiltonian:
+
+    sites: 0, 1, 2, ..., 2M+1
+    bonds: v, w, v, w, ..., v
+
+At v = 0 the two edge sites are isolated and the M dimers contribute the
+single-particle eigenvalues +w and -w.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import numpy as np
+
+
+def ssh_chain_hamiltonian(M: int, v: float, w: float) -&gt; np.ndarray:
+    &quot;&quot;&quot;Return the real symmetric single-particle SSH Hamiltonian.&quot;&quot;&quot;
+    if M &lt; 0:
+        raise ValueError(&quot;M must be non-negative&quot;)
+    n_sites = 2 * M + 2
+    hamiltonian = np.zeros((n_sites, n_sites), dtype=float)
+    for i in range(n_sites - 1):
+        hopping = v if i % 2 == 0 else w
+        hamiltonian[i, i + 1] = hopping
+        hamiltonian[i + 1, i] = hopping
+    return hamiltonian
+
+
+def chiral_operator(M: int) -&gt; np.ndarray:
+    &quot;&quot;&quot;Return diag(1, -1, 1, -1, ...) on the 2M+2 sites.&quot;&quot;&quot;
+    n_sites = 2 * M + 2
+    return np.diag([1.0 if i % 2 == 0 else -1.0 for i in range(n_sites)])
+
+
+def expected_v0_spectrum(M: int, w: float) -&gt; list[float]:</code></pre></details>
+</section>
+
   <section class="formal-section">
     <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>M</th><th>v</th><th>w</th><th>zero modes</th><th>min |E|</th><th>edge weight</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>2</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>3</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>4</td><td>0</td><td>1</td><td>2</td><td>0.000e+00</td><td>1</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>4</td><td>0.3</td><td>1</td><td>0</td><td>2.211e-03</td><td>0</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
@@ -148,6 +215,14 @@ window.MathJax = {
     <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/ssh_chain_ed/runs/ssh-chain-ed-731e674d7adc/spectrum.csv</code></td><td><code>222f90b8bfd9124e…</code></td></tr><tr><td><code>numerics/ssh_chain_ed/runs/ssh-chain-ed-731e674d7adc/cases.json</code></td><td><code>381492de24951f3b…</code></td></tr></tbody></table></div>
   </section>
+  
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>反馈</h2><span>claim-ssh-chain-spectrum</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-ssh-chain-spectrum%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fssh-chain-ed%2F%0AVersion%3A+v0.24.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-ssh-chain-spectrum%0AClaim%3A+claim-ssh-chain-spectrum%0ARuns%3A+ssh-chain-ed-731e674d7adc%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
+</section>
+
   <section class="formal-section formal-two-col">
     <div>
       <h2>限制</h2>
