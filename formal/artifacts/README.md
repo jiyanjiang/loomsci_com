@@ -1,18 +1,18 @@
 # LoomSci Formal artifacts
 
-Version: `v0.26.2`
+Version: `v0.26.3`
 
 Two archives are published:
 
-- `loomsciformal-lean-v0.26.2.tar.gz` — Lean source and formal
+- `loomsciformal-lean-v0.26.3.tar.gz` — Lean source and formal
   statement/proof material. It does not contain the Mathlib cache or `.lake`
   artifacts.
-- `loomsciformal-numerics-v0.26.2.tar.gz` — numerical schemas,
+- `loomsciformal-numerics-v0.26.3.tar.gz` — numerical schemas,
   `library` records, executable numerical code, and run outputs.
 
 Canonical downloads are GitHub Release assets:
 
-https://github.com/jiyanjiang/loomsciformal/releases/tag/v0.26.2
+https://github.com/jiyanjiang/loomsciformal/releases/tag/v0.26.3
 
 
 Build the Lean archive from its root:
