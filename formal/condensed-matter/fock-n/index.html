@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/fock-n.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>How do we build a Fock space for an arbitrary finite number of fermionic modes? How are creation and annihilation operators written on the occupation basis? And why do the canonical anticommutation relations hold for every <code>N</code>?</p>
 <p>The previous chapter checked the two-mode case by explicit four-by-four matrices. This chapter removes the fixed dimension: the occupation basis is indexed by finite subsets of <code>Fin N</code>, and the CAR are proved for arbitrary <code>N</code>.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
@@ -297,31 +309,53 @@ window.MathJax = {
 </ul>
 <p>All six statements are kernel-checked for arbitrary <code>N</code>. The sign lemmas are proved using finite-set cardinalities and parity; no case enumeration over <code>N</code> is used.</p>
 <p>This chapter does not yet define a many-body Hamiltonian. It supplies the finite Fock-space and CAR layer needed for second quantization.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-fock-n-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-01</code></div><div class="formal-prose"><p>Write the occupation basis for <code>N = 3</code> and count its states.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The basis is <code>|∅&gt;</code>, <code>|{0}&gt;</code>, <code>|{1}&gt;</code>, <code>|{2}&gt;</code>, <code>|{0,1}&gt;</code>, <code>|{0,2}&gt;</code>, <code>|{1,2}&gt;</code>, <code>|{0,1,2}&gt;</code>. There are <code>2^3 = 8</code> states.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-02</code></div><div class="formal-prose"><p>Compute <code>a_1^dagger |{0}&gt;</code> and <code>a_1 |{0,1}&gt;</code> with the sign rule.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>a_1^dagger |{0}&gt; = -|{0,1}&gt;</code>, because mode <code>0</code> is occupied below mode <code>1</code>. <code>a_1 |{0,1}&gt; = -|{0}&gt;</code>, by the same sign rule.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-03</code></div><div class="formal-prose"><p>Explain why <code>a_i^dagger a_i^dagger = 0</code> for every mode <code>i</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>After the first creation, mode <code>i</code> is occupied, so the second creation is zero. Equivalently, <code>{a_i^dagger, a_i^dagger} = 2 (a_i^dagger)^2 = 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-fock-n-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-fock-n-04</code></div><div class="formal-prose"><p>Show that the number operator <code>n_i</code> has eigenvalues <code>0</code> and <code>1</code> on the occupation basis.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On <code>|S&gt;</code>, <code>n_i</code> returns <code>|S&gt;</code> when <code>i ∈ S</code> and <code>0</code> otherwise. Hence the only eigenvalues are <code>1</code> and <code>0</code>.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>The Fock space is not the <code>N</code>-site spin chain.</strong> It is an occupation-number</li>
-</ul>
-<p>space of dimension <code>2^N</code>.</p>
-<ul>
+<li><strong>The Fock space is not the <code>N</code>-site spin chain.</strong> It is an occupation-number space of dimension <code>2^N</code>.</li>
 <li><strong>The sign is not optional.</strong> Without it, the operators would be bosonic.</li>
 <li><strong>The vacuum is not the zero vector.</strong> It is the empty occupation state.</li>
-<li><strong>CAR does not require a thermodynamic limit.</strong> The finite <code>N</code> statement is</li>
-</ul>
-<p>already exact.</p>
-<ul>
-<li><strong>This chapter does not second-quantize SSH yet.</strong> It only supplies the Fock</li>
-</ul>
-<p>and CAR infrastructure.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, *Quantum Many-Particle</li>
-</ul>
-<p>Systems*, Addison-Wesley, 1988, Ch. 1.</p>
-<ul>
-<li><code>fetter-walecka-2003</code> — A. L. Fetter and J. D. Walecka, *Quantum Theory of</li>
-</ul>
-<p>Many-Particle Systems*, Dover, 2003, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter generalizes <code>cm-fock-car</code> from two modes to arbitrary finite <code>N</code>. It is the direct prerequisite for second-quantizing the four-site SSH chain.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-fock-n/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><strong>CAR does not require a thermodynamic limit.</strong> The finite <code>N</code> statement is already exact.</li>
+<li><strong>This chapter does not second-quantize SSH yet.</strong> It only supplies the Fock and CAR infrastructure.</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>negele-ormsby-1988</code> — J. W. Negele and H. Orland, <em>Quantum Many-Particle Systems</em>, Addison-Wesley, 1988, Ch. 1.</li>
+<li><code>fetter-walecka-2003</code> — A. L. Fetter and J. D. Walecka, <em>Quantum Theory of Many-Particle Systems</em>, Dover, 2003, Ch. 1.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter generalizes <code>cm-fock-car</code> from two modes to arbitrary finite <code>N</code>. It is the direct prerequisite for second-quantizing the four-site SSH chain.</p></div></section>
+  
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-fock-n/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">

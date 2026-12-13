@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/three-spin-heisenberg.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What happens when three spin-1/2 objects are coupled pairwise on a triangle? Why does the eight-dimensional product space split into a four-dimensional quartet and two doublets? And which sector is lower for an antiferromagnetic coupling?</p>
 <p>This chapter extends the dimer composition edge to a three-body interaction graph. It keeps the same finite-dimensional matrix language.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
@@ -258,33 +270,60 @@ window.MathJax = {
 <p><code>3J/4 - (-3J/4) = 3J/2</code>.</p>
 <p><strong>Antiferromagnetic preference.</strong> For <code>J &gt; 0</code>, <code>-3J/4 &lt; 3J/4</code>, so the doublet is lower.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/ThreeSpinHeisenberg.lean</code>. The file defines the eight-dimensional product basis, the symmetric triangle Hamiltonian, explicit quartet/doublet vectors, and kernel-checked eigenvalue equations.</p>
 <p>The formal exchange constant is complex in the matrix eigenvalue statements. The real-coupling Hermiticity theorem and the <code>J &gt; 0</code> comparison are stated separately. This separates matrix algebra from the physical sign convention.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-three-spin-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-01</code></div><div class="formal-prose"><p>Use angular-momentum addition to explain why three spin-1/2 objects give one quartet and two doublets.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Combine two spins first: <code>1/2 tensor 1/2 = 1 + 0</code>. Adding the third spin gives <code>(1 tensor 1/2) = 3/2 + 1/2</code> and <code>(0 tensor 1/2) = 1/2</code>. Thus one quartet and two doublets.</p></div></details></article><article class="formal-exercise" id="ex-three-spin-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-02</code></div><div class="formal-prose"><p>Compute <code>S_total^2</code> on the quartet and on a doublet.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The quartet has <code>S_total^2 = (3/2)(5/2) = 15/4</code>. Each doublet has <code>S_total^2 = (1/2)(3/2) = 3/4</code>.</p></div></details></article><article class="formal-exercise" id="ex-three-spin-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-three-spin-03</code></div><div class="formal-prose"><p>For which sign of <code>J</code> is the doublet the lower sector? What happens for the opposite sign?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>For <code>J &gt; 0</code>, the doublet energy <code>-3J/4</code> is lower. For <code>J &lt; 0</code>, the quartet energy <code>3J/4</code> is lower.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>Three spins do not give a single total-spin sector.</strong> The product space</li>
-</ul>
-<p>splits into one quartet and two doublets.</p>
-<ul>
-<li><strong>The gap is not <code>J</code>.</strong> In the symmetric triangle the quartet-doublet gap is</li>
-</ul>
-<p><code>3J/2</code>, not the dimer gap <code>J</code>.</p>
-<ul>
-<li><strong>The vectors in Lean are unnormalized.</strong> Normalization changes the vector,</li>
-</ul>
-<p>not the eigenvalue.</p>
-<ul>
-<li><strong>A formal proof is not an experimental confirmation.</strong> It verifies the</li>
-</ul>
-<p>matrix model, not a material.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>auerbach-1994</code> — A. Auerbach, <em>Interacting Electrons and Quantum Magnetism</em>,</li>
-</ul>
-<p>Springer, 1994, Ch. 2.</p>
-<ul>
-<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>,</li>
-</ul>
-<p>3rd ed., Cambridge University Press, 2020, Ch. 3.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter extends the spin and dimer chapters from two-body exchange to a three-body triangle. It is the first multi-edge interaction graph in the formal library.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-three-spin-heisenberg/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><strong>Three spins do not give a single total-spin sector.</strong> The product space splits into one quartet and two doublets.</li>
+<li><strong>The gap is not <code>J</code>.</strong> In the symmetric triangle the quartet-doublet gap is <code>3J/2</code>, not the dimer gap <code>J</code>.</li>
+<li><strong>The vectors in Lean are unnormalized.</strong> Normalization changes the vector, not the eigenvalue.</li>
+<li><strong>A formal proof is not an experimental confirmation.</strong> It verifies the matrix model, not a material.</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>auerbach-1994</code> — A. Auerbach, <em>Interacting Electrons and Quantum Magnetism</em>, Springer, 1994, Ch. 2.</li>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020, Ch. 3.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter extends the spin and dimer chapters from two-body exchange to a three-body triangle. It is the first multi-edge interaction graph in the formal library.</p></div></section>
+  
+<section class="formal-section formal-book-nav">
+  <div class="formal-section-head"><h2>Part I reader</h2><span>E1 pilot</span></div>
+  <p>This chapter belongs to the first English reading-edition pilot. The part overview, problem set, and teaching lab share the same chapter IDs.</p>
+  <p><a class="formal-button" href="/formal/book/">Part I overview →</a>
+  <a class="formal-button" href="/formal/book/problem-set-1/">Problem Set 1 →</a>
+  <a class="formal-button" href="/formal/book/lab-1/">Lab 1 →</a></p>
+</section>
+
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-three-spin-heisenberg/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">

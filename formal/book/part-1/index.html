@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Part I — Spins and finite systems · LoomSci Formal</title>
+<meta name="description" content="Three small models that make the rest of the book checkable.">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">E1 READING EDITION · PART I</div>
+  <h1>Part I — Spins and finite systems</h1>
+  <p class="formal-lead">Three small models that make the rest of the book checkable.</p>
+  <div class="formal-meta"><span>E1 Part I pilot</span><span>English canonical</span><span>source review pending</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/book/">← Part I reader</a>
+    <a href="/formal/condensed-matter/">all chapters</a>
+    <a href="/formal/status/">formal status →</a>
+  </div>
+  <div class="formal-prose formal-book-prose"><h2>Why start here</h2>
+<p>The first three chapters use the smallest non-trivial Hilbert spaces in the book. A single spin-1/2 is a two-dimensional complex space. Two spins give four states. Three spins give eight. Every operator can be written as an explicit matrix, and every spectrum can be checked by hand or by a short exact diagonalization.</p>
+<p>That is the point. Before adding topology, Fock space, or micromagnetics, we want a reader to see the full evidence chain on a model that is small enough to hold in working memory:</p>
+<pre><code>definition -&gt; operator -&gt; spectrum -&gt; Lean statement -&gt; numerical check</code></pre>
+<h2>Reading order</h2>
+<ol>
+<li><strong><a href="/formal/condensed-matter/spin/">Spin algebra</a></strong> — Pauli matrices, commutators, <code>S^2</code>, <code>S_z</code>, and the two-spin singlet/triplet basis.</li>
+<li><strong><a href="/formal/condensed-matter/heisenberg-dimer/">Heisenberg dimer</a></strong> — the exchange term <code>H = J S_1 dot S_2</code>, the singlet/triplet splitting, and the first composition edge.</li>
+<li><strong><a href="/formal/condensed-matter/three-spin-heisenberg/">Three-spin Heisenberg triangle</a></strong> — a quartet, two doublets, and the first frustrated finite spectrum.</li>
+</ol>
+<p>The chapters are not a sequence of definitions to memorize. Each one asks a question, fixes a model, states what is proved, and shows where a numerical check enters.</p>
+<h2>What you should be able to do</h2>
+<p>After Part I, you should be able to:</p>
+<ul>
+<li>write the spin-1/2 operators as Pauli matrices and compute their commutators;</li>
+<li>construct the two-spin product basis and the singlet/triplet states;</li>
+<li>derive the dimer energies from <code>S^2</code>;</li>
+<li>explain why the symmetric triangle has one quartet and two doublets;</li>
+<li>run a small exact diagonalization and compare it with the analytic spectrum;</li>
+<li>say precisely what <code>formal_status: proved</code> and <code>statement_audit: passed</code> mean, and what they do <strong>not</strong> mean.</li>
+</ul>
+<h2>Practice and code</h2>
+<ul>
+<li><strong><a href="/formal/book/problem-set-1/">Problem Set 1</a></strong> — analytic, numerical, formal, and source-boundary exercises.</li>
+<li><strong><a href="/formal/book/lab-1/">Lab 1</a></strong> — exact diagonalization of the dimer and triangle with <code>numerics/spin_finite/ed.py</code>.</li>
+</ul>
+<p>The lab is a teaching lab, not a numerical claim. It prints spectra and helps you check the algebra; it does not create a run manifest or change a status axis.</p>
+<h2>Where this leads</h2>
+<p>Part II moves from spins to fermions. The two-spin singlet/triplet basis becomes the local building block for the Heisenberg dimer, while the Fock-space chapters introduce the occupation-number language needed for the SSH chain.</p>
+<h2>Boundary</h2>
+<p>This part is finite-dimensional and source-review pending. The Lean statements are kernel-checked, but the physical interpretation is not a confirmation claim. A numerical spectrum matching an analytic formula is evidence about the model, not evidence that the model describes a particular material.</p></div>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

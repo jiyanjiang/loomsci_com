@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -100,8 +100,8 @@ window.MathJax = {
 <header class="formal-header">
   <div class="formal-kicker">LOOMSCI · FORMAL</div>
   <h1>LoomSci Formal</h1>
-  <p class="formal-lead">选择阅读语言。中文为 C1 人类完整版；英文页面保留 canonical 正文与 E0 agent 数据入口。</p>
-  <div class="formal-meta"><span>C1 中文版</span><span>E0 agent data</span><span>Lean verified</span></div>
+  <p class="formal-lead">选择阅读语言。中文为 C1 人类完整版；英文提供 E1 Part I 阅读试点与 E0 全量预览。</p>
+  <div class="formal-meta"><span>C1 中文版</span><span>E1 Part I pilot</span><span>E0 agent data</span><span>Lean verified</span></div>
 </header>
 
 <main class="formal-main">
@@ -112,17 +112,23 @@ window.MathJax = {
       <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
       <div class="formal-card-stats"><span>21 章</span><span>80 个定理</span><span>104 个 Lean 声明</span></div>
     </a>
+    <a class="formal-chapter-card" href="/formal/book/">
+      <div class="formal-card-top"><span>English</span><span>E1 Part I pilot</span></div>
+      <h3>Spins and finite systems</h3>
+      <p>Three reading chapters with Problem Set 1 and a teaching lab. The first English reading-edition pilot.</p>
+      <div class="formal-card-stats"><span>3 chapters</span><span>Problem Set 1</span><span>Lab 1</span></div>
+    </a>
     <a class="formal-chapter-card" href="/formal/preview/">
-      <div class="formal-card-top"><span>English</span><span>E0 human preview</span></div>
+      <div class="formal-card-top"><span>English</span><span>E0 full preview</span></div>
       <h3>Formal Condensed Matter and Magnetism</h3>
-      <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
-      <div class="formal-card-stats"><span>21 chapters</span><span>80 theorem IDs</span><span>104 Lean declarations</span></div>
+      <p>All English canonical chapter bodies with theorem status and Lean mapping.</p>
+      <div class="formal-card-stats"><span>21 chapters</span><span>80 theorem IDs</span><span>agent data</span></div>
     </a>
     <a class="formal-chapter-card" href="/formal/numerics/">
-      <div class="formal-card-top"><span>NUMERICAL</span><span>N1 evidence</span></div>
+      <div class="formal-card-top"><span>NUMERICAL</span><span>N1–N3 evidence</span></div>
       <h3>Numerical companion</h3>
       <p>Executable evidence for selected formal claims: run manifests, validation, and reproduction status.</p>
-      <div class="formal-card-stats"><span>SSH exact diagonalization</span><span>run manifest</span><span>agent JSON</span></div>
+      <div class="formal-card-stats"><span>4 models</span><span>run manifests</span><span>agent JSON</span></div>
     </a>
   </div>
   <section class="formal-section">

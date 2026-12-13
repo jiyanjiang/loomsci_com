@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/ssh-chain-fock-dimer-block.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What is the fourth state in the local dimer Fock block? Is the fully occupied dimer state a zero mode? Does this complete the local eigenvalue list <code>0, w, -w, 0</code>?</p>
 <p>This chapter proves that the fully occupied dimer state is an exact zero mode of the unified chain at <code>v = 0</code>.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
@@ -164,32 +176,52 @@ window.MathJax = {
 <p>Therefore the state is a zero mode.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean file is <code>LoomSciPhys/SSHChainFockDimer.lean</code>. It proves the full dimer zero-mode theorem by expanding the second-quantized Hamiltonian and checking the two possible nonzero hopping terms.</p>
 <p>Combined with the earlier one-particle dimer eigenstates, this gives the local Fock block spectrum</p>
 <p><code>0, w, -w, 0</code>.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-chain-block-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-block-01</code></div><div class="formal-prose"><p>List the four states of one dimer Fock block.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>|0&gt;</code>, <code>|2m+1&gt;</code>, <code>|2m+2&gt;</code>, <code>|2m+1,2m+2&gt;</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-block-02</code></div><div class="formal-prose"><p>Why is the fully occupied dimer state a zero mode?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The hopping would move one particle to an already occupied site, so both hopping terms are blocked.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-block-03</code></div><div class="formal-prose"><p>What are the eigenvalues of the local dimer Fock block?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>0, w, -w, 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-chain-block-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-chain-block-04</code></div><div class="formal-prose"><p>How do the local dimer blocks combine to give the full <code>v = 0</code> many-body spectrum?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>Take tensor products of the four-state dimer blocks, multiply by the edge zero-mode choices, and add the local energies.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>The full dimer state is not a one-particle state.</strong> It is the two-particle</li>
-</ul>
-<p>state of the dimer block.</p>
-<ul>
-<li><strong>The local block is not fourfold degenerate.</strong> Its eigenvalues are</li>
-</ul>
-<p><code>0, w, -w, 0</code>.</p>
-<ul>
-<li><strong>The tensor-product statement is not fully formalized.</strong> This chapter</li>
-</ul>
-<p>proves the missing local zero mode; the global tensor decomposition remains future work.</p>
-<ul>
+<li><strong>The full dimer state is not a one-particle state.</strong> It is the two-particle state of the dimer block.</li>
+<li><strong>The local block is not fourfold degenerate.</strong> Its eigenvalues are <code>0, w, -w, 0</code>.</li>
+<li><strong>The tensor-product statement is not fully formalized.</strong> This chapter proves the missing local zero mode; the global tensor decomposition remains future work.</li>
 <li><strong>No thermodynamic limit is taken.</strong></li>
 </ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
-</ul>
-<p>“Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</p>
-<ul>
-<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on</li>
-</ul>
-<p>Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter completes the local dimer Fock block of <code>cm-ssh-chain-fock-dimer</code>. The next step is the global tensor-product decomposition or an interacting extension.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-ssh-chain-fock-dimer-block/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” <em>Physical Review Letters</em> 42, 1698 (1979).</li>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Lecture Notes in Physics 919, Springer, 2016.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter completes the local dimer Fock block of <code>cm-ssh-chain-fock-dimer</code>. The next step is the global tensor-product decomposition or an interacting extension.</p></div></section>
+  
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh-chain-fock-dimer-block/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">

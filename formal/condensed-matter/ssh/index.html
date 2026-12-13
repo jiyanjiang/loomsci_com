@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/ssh.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What is the simplest finite SSH chain? How does alternating hopping produce a chiral symmetry? When does an open chain have an exact zero mode, and when is the zero mode absent?</p>
 <p>This chapter stays at the single-particle matrix layer. It does not introduce Fock space, second quantization, a winding number, or a thermodynamic limit.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
@@ -252,32 +264,52 @@ window.MathJax = {
 <p>The formalization does not define a winding number, a bulk Hamiltonian, or a thermodynamic limit. Those belong to a later layer.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-ssh-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-01</code></div><div class="formal-prose"><p>Write the four-site SSH matrix for <code>v = 1</code>, <code>w = 2</code> and compute its action on the edge state <code>|0&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The matrix is</p>
 <p><code>[[0, 1, 0, 0], [1, 0, 2, 0], [0, 2, 0, 1], [0, 0, 1, 0]]</code>.</p>
 <p>It maps <code>|0&gt;</code> to <code>|1&gt;</code>, so <code>|0&gt;</code> is not a zero mode when <code>v = 1</code>.</p></div></details></article><article class="formal-exercise" id="ex-ssh-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-02</code></div><div class="formal-prose"><p>Verify that <code>Gamma H Gamma = -H</code> by checking one <code>v</code> bond and one <code>w</code> bond.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On a <code>v</code> bond, the two sites have opposite chirality, so conjugation gives a minus sign. The same happens on a <code>w</code> bond. Since every nonzero entry is a hopping between opposite chiralities, the whole matrix changes sign.</p></div></details></article><article class="formal-exercise" id="ex-ssh-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-ssh-03</code></div><div class="formal-prose"><p>Explain why setting <code>v = 0</code> produces zero modes but setting <code>w = 0</code> does not for this four-site open chain.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>At <code>v = 0</code>, sites <code>0</code> and <code>3</code> are isolated and give zero modes. At <code>w = 0</code>, sites <code>0,1</code> and <code>2,3</code> form two dimers; each dimer has eigenvalues <code>±v</code>, so no zero mode remains.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>The finite open chain is not the infinite SSH model.</strong> There is no</li>
-</ul>
-<p>Brillouin zone or winding number in this chapter.</p>
-<ul>
-<li><strong>The zero mode is not topologically protected in this formalization.</strong> The</li>
-</ul>
-<p>chapter proves a finite matrix statement, not bulk-boundary correspondence.</p>
-<ul>
-<li><strong><code>v = 0</code> and <code>w = 0</code> are not symmetric for this chain.</strong> The chosen open</li>
-</ul>
-<p>chain has outer bonds <code>v</code>, so only <code>v = 0</code> produces edge zero modes.</p>
-<ul>
+<li><strong>The finite open chain is not the infinite SSH model.</strong> There is no Brillouin zone or winding number in this chapter.</li>
+<li><strong>The zero mode is not topologically protected in this formalization.</strong> The chapter proves a finite matrix statement, not bulk-boundary correspondence.</li>
+<li><strong><code>v = 0</code> and <code>w = 0</code> are not symmetric for this chain.</strong> The chosen open chain has outer bonds <code>v</code>, so only <code>v = 0</code> produces edge zero modes.</li>
 <li><strong>A Lean proof is not an experimental confirmation.</strong></li>
 </ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger,</li>
-</ul>
-<p><em>Solitons in Polyacetylene</em>, Phys. Rev. Lett. 42, 1698 (1979).</p>
-<ul>
-<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi,</li>
-</ul>
-<p><em>A Short Course on Topological Insulators</em>, Springer, 2016, Ch. 1.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter starts the finite-chain/topology part of the library. It uses the same single-particle matrix layer as <code>cm-spin</code> and <code>cm-heisenberg-dimer</code>, but it does not yet introduce many-body or bulk-boundary structure.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-ssh/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><code>su-schrieffer-heeger-1979</code> — W. P. Su, J. R. Schrieffer, and A. J. Heeger, <em>Solitons in Polyacetylene</em>, Phys. Rev. Lett. 42, 1698 (1979).</li>
+<li><code>asboth-2016</code> — J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Springer, 2016, Ch. 1.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter starts the finite-chain/topology part of the library. It uses the same single-particle matrix layer as <code>cm-spin</code> and <code>cm-heisenberg-dimer</code>, but it does not yet introduce many-body or bulk-boundary structure.</p></div></section>
+  
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-ssh/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">

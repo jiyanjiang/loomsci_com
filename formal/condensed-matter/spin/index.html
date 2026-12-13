@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/spin.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>How can a two-level quantum system carry angular momentum? What are the operators, commutation relations, and eigenstates of a spin-1/2 object? And what happens when two spin-1/2 objects are combined?</p>
 <p>This chapter builds the smallest non-trivial model in magnetism. It is small enough to write down with explicit matrices, but rich enough to contain the singlet/triplet structure that reappears in exchange interactions, the Heisenberg dimer, and many later models.</p>
@@ -324,10 +336,7 @@ window.MathJax = {
 <li><code>pauliX</code>, <code>pauliY</code>, <code>pauliZ</code> as <code>Matrix (Fin 2) (Fin 2) Complex</code>;</li>
 <li><code>spinX</code>, <code>spinY</code>, <code>spinZ</code> as half the corresponding Pauli matrices;</li>
 <li><code>totalSpinSq</code> as the sum of squares;</li>
-<li><code>TwoSpin</code> as <code>Fin 4 -&gt; Complex</code>, with explicit two-spin <code>S_x</code>, <code>S_y</code>,</li>
-</ul>
-<p><code>S_z</code>, and <code>S^2</code> matrices;</p>
-<ul>
+<li><code>TwoSpin</code> as <code>Fin 4 -&gt; Complex</code>, with explicit two-spin <code>S_x</code>, <code>S_y</code>, <code>S_z</code>, and <code>S^2</code> matrices;</li>
 <li>normalized singlet and triplet vectors.</li>
 </ul>
 <p>The six theorem statements in this chapter are represented by kernel-checked Lean theorems: the Pauli algebra, spin commutators, <code>S^2 = 3/4</code>, the <code>S_z</code> spectrum, the ladder action, and the two-spin singlet/triplet spectrum.</p>
@@ -339,45 +348,63 @@ window.MathJax = {
 <p>The state <code>|up&gt;</code> is an eigenvector of <code>S^2</code> with eigenvalue <code>3/4</code>.</p></div></details></article><article class="formal-exercise" id="ex-spin-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-03</code></div><div class="formal-prose"><p>Compute <code>S_+ |down&gt;</code> and <code>S_- |up&gt;</code>. Explain why the names raising and lowering are appropriate.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>S_+ |down&gt; = |up&gt;</code> and <code>S_- |up&gt; = |down&gt;</code>. In the <code>S_z</code> basis, <code>S_+</code> raises the eigenvalue by one unit and <code>S_-</code> lowers it by one unit.</p></div></details></article><article class="formal-exercise" id="ex-spin-04"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-04</code></div><div class="formal-prose"><p>Show that the singlet vector</p>
 <p><code>|0, 0&gt; = (|up down&gt; - |down up&gt;) / sqrt(2)</code></p>
 <p>is annihilated by <code>S_z</code> and by <code>S^2</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>The singlet is a superposition of <code>|up down&gt;</code> and <code>|down up&gt;</code> with opposite signs, so the total <code>S_z</code> eigenvalue is <code>(1/2) + (-1/2) = 0</code>. Using <code>S^2 = (3/2) I + 2 S_1 dot S_2</code> and <code>S_1 dot S_2 = -3/4</code> on the singlet gives <code>S^2 = 0</code>.</p></div></details></article><article class="formal-exercise" id="ex-spin-05"><div class="formal-card-top"><span>EXERCISE</span><code>ex-spin-05</code></div><div class="formal-prose"><p>Compute the eigenvalue of <code>S_1 dot S_2</code> on <code>|1, 1&gt;</code> and on <code>|0, 0&gt;</code>.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p><code>S_1 dot S_2</code> has eigenvalue <code>+1/4</code> on the triplet state <code>|1, 1&gt;</code> and <code>-3/4</code> on the singlet state <code>|0, 0&gt;</code>. Equivalently, <code>S^2</code> is <code>2</code> on the triplet and <code>0</code> on the singlet.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>Spin is not a classical arrow.</strong> <code>|up&gt;</code> and <code>|down&gt;</code> refer to a chosen</li>
-</ul>
-<p>quantization axis, not to a literal spatial orientation.</p>
-<ul>
-<li><strong><code>S^2</code> is not <code>S_z^2</code>.</strong> For spin-1/2, <code>S^2</code> has eigenvalue <code>3/4</code>, while</li>
-</ul>
-<p><code>S_z^2</code> has eigenvalue <code>1/4</code> on both basis states.</p>
-<ul>
-<li><strong>The singlet is not a product state.</strong> It is entangled; neither spin has a</li>
-</ul>
-<p>definite <code>S_z</code> value in the singlet.</p>
-<ul>
-<li><strong>Units matter.</strong> The matrices above use <code>hbar = 1</code>. Restoring <code>hbar</code></li>
-</ul>
-<p>multiplies every spin operator by <code>hbar</code>.</p>
-<ul>
-<li><strong>A formal proof is not a physical confirmation.</strong> Lean can check a</li>
-</ul>
-<p>statement about a model; it cannot by itself confirm that the model describes a particular material.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, *Modern Quantum</li>
-</ul>
-<p>Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.</p>
-<ul>
-<li><code>cohen-tannoudji-1977</code> — C. Cohen-Tannoudji, B. Diu, and F. Laloë,</li>
-</ul>
-<p><em>Quantum Mechanics</em>, Vol. 1, Wiley, 1977, Ch. IV.</p>
-<ul>
-<li><code>nielsen-chuang-2010</code> — M. A. Nielsen and I. L. Chuang, *Quantum Computation</li>
-</ul>
-<p>and Quantum Information*, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.</p>
-<ul>
-<li><code>griffiths-2018</code> — D. J. Griffiths and D. F. Schroeter, *Introduction to</li>
-</ul>
-<p>Quantum Mechanics*, 3rd ed., Cambridge University Press, 2018, Ch. 4.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>No material node is linked in this first agent edition. Node links will be added only after the node audit, so that a formal chapter is not presented as evidence for a material claim it does not support.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-spin/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><strong>Spin is not a classical arrow.</strong> <code>|up&gt;</code> and <code>|down&gt;</code> refer to a chosen quantization axis, not to a literal spatial orientation.</li>
+<li><strong><code>S^2</code> is not <code>S_z^2</code>.</strong> For spin-1/2, <code>S^2</code> has eigenvalue <code>3/4</code>, while <code>S_z^2</code> has eigenvalue <code>1/4</code> on both basis states.</li>
+<li><strong>The singlet is not a product state.</strong> It is entangled; neither spin has a definite <code>S_z</code> value in the singlet.</li>
+<li><strong>Units matter.</strong> The matrices above use <code>hbar = 1</code>. Restoring <code>hbar</code> multiplies every spin operator by <code>hbar</code>.</li>
+<li><strong>A formal proof is not a physical confirmation.</strong> Lean can check a statement about a model; it cannot by itself confirm that the model describes a particular material.</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020, Ch. 3.</li>
+<li><code>cohen-tannoudji-1977</code> — C. Cohen-Tannoudji, B. Diu, and F. Laloë, <em>Quantum Mechanics</em>, Vol. 1, Wiley, 1977, Ch. IV.</li>
+<li><code>nielsen-chuang-2010</code> — M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.</li>
+<li><code>griffiths-2018</code> — D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018, Ch. 4.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>No material node is linked in this first agent edition. Node links will be added only after the node audit, so that a formal chapter is not presented as evidence for a material claim it does not support.</p></div></section>
+  
+<section class="formal-section formal-book-nav">
+  <div class="formal-section-head"><h2>Part I reader</h2><span>E1 pilot</span></div>
+  <p>This chapter belongs to the first English reading-edition pilot. The part overview, problem set, and teaching lab share the same chapter IDs.</p>
+  <p><a class="formal-button" href="/formal/book/">Part I overview →</a>
+  <a class="formal-button" href="/formal/book/problem-set-1/">Problem Set 1 →</a>
+  <a class="formal-button" href="/formal/book/lab-1/">Lab 1 →</a></p>
+</section>
+
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-spin/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">

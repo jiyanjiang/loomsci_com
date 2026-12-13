@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.27.1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.28.0">
 <script>
 window.MathJax = {
   tex: {
@@ -26,7 +26,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site formal-reading">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -105,14 +105,26 @@ window.MathJax = {
 </header>
 
 <main class="formal-main formal-article">
+  
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/heisenberg-dimer.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   <section class="formal-section" id="sec-what-this-chapter-asks"><h2>What this chapter asks</h2><div class="formal-prose"><p>What happens when two spin-1/2 objects are coupled by an exchange interaction? Why does the four-dimensional product space split into one singlet and three triplet states? And what is the energy gap between them?</p>
 <p>This chapter is the first composition step: it takes the two-spin sector and the singlet/triplet basis from <code>cm-spin</code> and adds a Heisenberg exchange term.</p></div></section><section class="formal-section" id="sec-learning-objectives"><h2>Learning objectives</h2><div class="formal-prose"><p>After this chapter, a reader should be able to:</p>
@@ -217,33 +229,60 @@ window.MathJax = {
 <p>Multiplying by <code>J</code> gives the stated energies.</p>
 <p><strong>Gap.</strong> Subtracting the singlet energy from the triplet energy gives <code>J/4 - (-3J/4) = J</code>.</p></div></section><section class="formal-section" id="sec-formalization-notes"><h2>Formalization notes</h2><div class="formal-prose"><p>The Lean target is <code>LoomSciPhys/HeisenbergDimer.lean</code>. It imports <code>LoomSciPhys/Spin.lean</code>, defines <code>twoSpinDot</code> and <code>dimerHamiltonian</code>, and checks the singlet, triplet, and gap statements by matrix computation over <code>Complex</code>.</p>
 <p>The formal statement uses a complex exchange constant <code>J</code>. The sign interpretation <code>J &gt; 0</code> antiferromagnetic is a physical convention, not part of the matrix algebra.</p></div></section><section class="formal-section" id="sec-exercises"><h2>Exercises</h2><article class="formal-exercise" id="ex-dimer-01"><div class="formal-card-top"><span>EXERCISE</span><code>ex-dimer-01</code></div><div class="formal-prose"><p>Starting from <code>S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2</code>, derive the singlet energy.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On the singlet <code>S^2 = 0</code> and <code>S_1^2 = S_2^2 = 3/4</code>. Therefore <code>S_1 dot S_2 = (0 - 3/2)/2 = -3/4</code>, and <code>H = J S_1 dot S_2</code> has energy <code>-3J/4</code>.</p></div></details></article><article class="formal-exercise" id="ex-dimer-02"><div class="formal-card-top"><span>EXERCISE</span><code>ex-dimer-02</code></div><div class="formal-prose"><p>Evaluate <code>S_1 dot S_2</code> on a triplet state and explain why all three triplet states have the same energy in the isotropic model.</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>On every triplet, <code>S^2 = 2</code>, so <code>S_1 dot S_2 = (2 - 3/2)/2 = 1/4</code>. Isotropic exchange depends only on total spin, so the three triplet states are degenerate.</p></div></details></article><article class="formal-exercise" id="ex-dimer-03"><div class="formal-card-top"><span>EXERCISE</span><code>ex-dimer-03</code></div><div class="formal-prose"><p>For <code>J &gt; 0</code>, identify the ground state. What changes when <code>J &lt; 0</code>?</p></div><details class="formal-details"><summary>参考答案</summary><div class="formal-prose"><p>For <code>J &gt; 0</code>, the singlet has the lower energy and is the ground state. For <code>J &lt; 0</code>, the triplet lies lower and becomes the ground-state multiplet.</p></div></details></article></section><section class="formal-section" id="sec-common-misconceptions"><h2>Common misconceptions</h2><div class="formal-prose"><ul>
-<li><strong>The gap is not <code>3J/4</code>.</strong> The energies are <code>-3J/4</code> and <code>J/4</code>; the</li>
-</ul>
-<p>difference is <code>J</code>.</p>
-<ul>
-<li><strong>The triplet is not one state.</strong> It is a three-dimensional multiplet in the</li>
-</ul>
-<p>isotropic model.</p>
-<ul>
-<li><strong>The dimer is not a thermodynamic phase.</strong> It is a two-spin model; chains</li>
-</ul>
-<p>and lattices require additional structure.</p>
-<ul>
-<li><strong>A Lean proof is not an experimental confirmation.</strong> It verifies the</li>
-</ul>
-<p>matrix model, not a material.</p></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
-<li><code>auerbach-1994</code> — A. Auerbach, *Interacting Electrons and Quantum</li>
-</ul>
-<p>Magnetism*, Springer, 1994, Ch. 2.</p>
-<ul>
-<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, *Modern Quantum</li>
-</ul>
-<p>Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.</p></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter composes after <code>cm-spin</code>. The composition edge is recorded in the <code>cm-spin</code> mechanism card and uses the two-spin state space and the singlet/triplet basis as its interface.</p></div></section>
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/cm-heisenberg-dimer/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+<li><strong>The gap is not <code>3J/4</code>.</strong> The energies are <code>-3J/4</code> and <code>J/4</code>; the difference is <code>J</code>.</li>
+<li><strong>The triplet is not one state.</strong> It is a three-dimensional multiplet in the isotropic model.</li>
+<li><strong>The dimer is not a thermodynamic phase.</strong> It is a two-spin model; chains and lattices require additional structure.</li>
+<li><strong>A Lean proof is not an experimental confirmation.</strong> It verifies the matrix model, not a material.</li>
+</ul></div></section><section class="formal-section" id="sec-references"><h2>References</h2><div class="formal-prose"><ul>
+<li><code>auerbach-1994</code> — A. Auerbach, <em>Interacting Electrons and Quantum Magnetism</em>, Springer, 1994, Ch. 2.</li>
+<li><code>sakurai-2020</code> — J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020, Ch. 3.</li>
+</ul></div></section><section class="formal-section" id="sec-related-nodes"><h2>Related nodes</h2><div class="formal-prose"><p>This chapter composes after <code>cm-spin</code>. The composition edge is recorded in the <code>cm-spin</code> mechanism card and uses the two-spin state space and the singlet/triplet basis as its interface.</p></div></section>
+  
+<section class="formal-section formal-book-nav">
+  <div class="formal-section-head"><h2>Part I reader</h2><span>E1 pilot</span></div>
+  <p>This chapter belongs to the first English reading-edition pilot. The part overview, problem set, and teaching lab share the same chapter IDs.</p>
+  <p><a class="formal-button" href="/formal/book/">Part I overview →</a>
+  <a class="formal-button" href="/formal/book/problem-set-1/">Problem Set 1 →</a>
+  <a class="formal-button" href="/formal/book/lab-1/">Lab 1 →</a></p>
+</section>
+
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/cm-heisenberg-dimer/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+
 
 
 <footer class="footer">
