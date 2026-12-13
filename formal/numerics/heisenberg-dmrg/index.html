@@ -115,7 +115,7 @@ window.MathJax = {
     <div class="formal-section-head"><h2>Claim</h2><span>N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions</span></div>
     <div class="formal-prose"><p>For the open spin-1/2 Heisenberg chain with isotropic nearest-neighbor exchange J = 1, finite-system DMRG with bond dimensions chi = 16 and 32 reproduces the exact ground-state energy for N = 6, 8, and 10 within 1e-8, and the N = 10 result is stable under a bond-dimension increase.</p></div>
     <p class="formal-small">Formal theorem refs: </p>
-    <p class="formal-small">Source refs: <code>heisenberg-1928</code>, <code>white-1992-dmrg</code>, <code>schollwock-2011-dmrg</code>. Source review remains pending.</p>
+    <p class="formal-small">Source refs: <code>heisenberg-1928</code>, <code>white-1992-dmrg</code>, <code>schollwock-2011-dmrg</code>, <code>wojtkiewicz-skolasinski-2014</code>. Source review remains pending.</p>
   </section>
   <section class="formal-section"><div class="formal-section-head"><h2>Narrative</h2><span>what and why</span></div><div class="formal-prose"><h2>What we computed</h2>
 <p>We computed the ground-state energy of the open spin-1/2 Heisenberg chain with isotropic nearest-neighbor exchange <code>J = 1</code>, using finite-system DMRG for <code>N = 6, 8, 10</code>. For <code>N = 10</code> we ran two bond dimensions, <code>chi = 16</code> and <code>32</code>, to check stability.</p>
@@ -208,7 +208,7 @@ def run_dmrg(
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Reproduction</h2><span>analytic / formal comparison</span></div>
-    <div class="formal-edge-card"><div class="formal-card-top"><span>REPRODUCTION</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>DMRG ground-state energy of the open Heisenberg chain</h3><p><b>Target:</b> ground-state energy and bond-dimension convergence against exact diagonalization</p><p><b>Comparison:</b> <code>independent_method</code> · abs_energy_error · tolerance <code>1e-08</code></p><ul class="formal-list"><li>not a digitized reproduction of a specific paper figure</li><li>finite-size only</li><li>source review remains pending</li></ul></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>REPRODUCTION</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>Open Heisenberg chain ground-state energy: Table I reproduction</h3><p><b>Source:</b> Inequalities between ground-state energies of Heisenberg models · <a href="https://arxiv.org/abs/1410.5322" target="_blank" rel="noopener">arXiv:1410.5322</a> · <a href="https://doi.org/10.1016/j.physa.2014.09.042" target="_blank" rel="noopener">DOI</a></p><p><b>Target:</b> Table I of Wojtkiewicz and Skolasiński (2014): open-chain ground-state energies for N=6, 8, 10</p><p><b>Comparison:</b> <code>paper_table</code> · abs_energy_error · tolerance <code>1e-08</code></p><div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N</th><th>paper E</th><th>this run E</th><th>|ΔE|</th><th>status</th></tr></thead><tbody><tr><td>6</td><td>-2.493577133888</td><td>-2.493577133888</td><td>7.416e-14</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>8</td><td>-3.374932598688</td><td>-3.374932598688</td><td>1.088e-13</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>-4.258035207283</td><td>-4.258035207283</td><td>1.217e-13</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div><ul class="formal-list"><li>only Table I values for N=6,8,10 are reproduced</li><li>finite-size only</li><li>source review remains pending</li><li>no full paper or figure reproduction is claimed</li></ul></div>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Outputs</h2><span>content-addressed</span></div>
@@ -218,14 +218,14 @@ def run_dmrg(
 <section class="formal-section formal-feedback">
   <div class="formal-section-head"><h2>Feedback</h2><span>claim-heisenberg-chain-ground-energy</span></div>
   <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
-  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.24.1%0ALanguage%3A+en%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">Report an issue</a>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.25.0%0ALanguage%3A+en%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">Report an issue</a>
   <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">Discuss this claim</a></p>
 </section>
 
   <section class="formal-section formal-two-col">
     <div>
       <h2>Limitations</h2>
-      <ul class="formal-list"><li>finite sizes only; no thermodynamic-limit claim</li><li>isotropic nearest-neighbor model only</li><li>DMRG agreement is numerical evidence, not a Lean proof</li><li>the comparison is against exact diagonalization, not a digitized paper figure</li></ul>
+      <ul class="formal-list"><li>finite sizes only; no thermodynamic-limit claim</li><li>isotropic nearest-neighbor model only</li><li>DMRG agreement is numerical evidence, not a Lean proof</li><li>the reproduction covers Table I values for N=6, 8, 10 only</li></ul>
     </div>
     <div class="formal-callout">
       <b>What this page does not claim</b>
