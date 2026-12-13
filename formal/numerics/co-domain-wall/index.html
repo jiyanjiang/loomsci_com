@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Co domain-wall width from SI material parameters · LoomSci Formal</title>
+<meta name="description" content="For a 1D exchange plus easy-axis anisotropy model with SI parameters A and K, relaxation from a perturbed wall profile converges to a 180-degree Bloch wall. The measured width is delta = pi sqrt(A/K). Using the three T = 0 K HCP Co parameter sets in Moreno et al. (2016), Table II, the computed widths reproduce the six tabulated values within 2%.">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.27.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">NUMERICAL MODULE · EVIDENCE</div>
+  <h1>Co domain-wall width from SI material parameters</h1>
+  <p class="formal-lead">SI-unit 1D Co domain wall (paper-table benchmark) · Bloch domain-wall width delta (nm)</p>
+  <div class="formal-meta"><span>claim-co-domain-wall</span><span>1 run(s)</span><span>1 reproduction(s)</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/numerics/">← numerical modules</a>
+    <a href="/formal/condensed-matter/">chapters</a>
+    <a href="/formal/data/en/library/claims/claim-co-domain-wall.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill neutral">formal: unstated</span><span class="formal-pill good">numerical: passed</span><span class="formal-pill good">reproduction: quantitative</span><span class="formal-pill warn">source review: pending</span><span class="formal-pill warn">evidence: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Claim</h2><span>T = 0 K; HCP Co; A from 2.95e-11 to 4.73e-11 J/m; K = 0.53e6 J/m3; N = 64, 128, 256; SI units</span></div>
+    <div class="formal-prose"><p>For a 1D exchange plus easy-axis anisotropy model with SI parameters A and K, relaxation from a perturbed wall profile converges to a 180-degree Bloch wall. The measured width is delta = pi sqrt(A/K). Using the three T = 0 K HCP Co parameter sets in Moreno et al. (2016), Table II, the computed widths reproduce the six tabulated values within 2%.</p></div>
+    <p class="formal-small">Formal theorem refs: </p>
+    <p class="formal-small">Source refs: <code>moreno-2016-co-domain-wall</code>, <code>hubert-schafer-1998</code>, <code>coey-2010</code>. Source review remains pending.</p>
+  </section>
+  <section class="formal-section"><div class="formal-section-head"><h2>Narrative</h2><span>what and why</span></div><div class="formal-prose"><h2>What we computed</h2>
+<p>We relaxed a 180-degree Bloch wall in a one-dimensional exchange plus easy-axis anisotropy model using the SI material parameters reported for HCP Co. The exchange stiffness is direction dependent. We treat the in-plane (<code>xy</code>) and c-axis (<code>z</code>) values as separate 1D cases, with the same anisotropy density <code>K = 0.53e6 J/m3</code>.</p>
+<h2>Why it matters</h2>
+<p>The reduced-unit N3.1 benchmark demonstrated that the LLG kernel can recover a wall of width <code>Delta = 1</code>. N3.2 asks whether the same kernel survives a material-specific rescaling. For a Bloch wall the analytic relations are</p>
+<p><code>Delta = sqrt(A/K)</code>, <code>delta = pi Delta</code>, <code>sigma = 4 sqrt(AK)</code>.</p>
+<p>The target is Table II of Moreno et al. (2016), which lists zero-temperature HCP Co domain-wall widths for three ab initio parameter sets. This is a paper-table reproduction of an analytic relation, not a full atomistic simulation.</p>
+<h2>How to read the figure</h2>
+<p>The red squares are the six Table II values: three parameter sets and two directions. The blue circles are the relaxed 1D LLG widths after rescaling by <code>sqrt(A/K)</code>. The dashed line is the analytic <code>pi sqrt(A/K)</code> relation. The vertical scale is in nanometres.</p>
+<h2>What was checked</h2>
+<ul>
+<li>the six Table II widths at <code>T = 0 K</code>;</li>
+<li>the analytic Bloch relation <code>delta = pi sqrt(A/K)</code>;</li>
+<li>the analytic <code>tanh</code> profile;</li>
+<li>mesh refinement at <code>N = 64, 128, 256</code> for the Turek <code>xy</code> case;</li>
+<li>time-step refinement at <code>N = 128</code>;</li>
+<li>fixed boundary spins, output hashes, and run manifest.</li>
+</ul>
+<h2>What this does not claim</h2>
+<p>This is a one-dimensional continuum model. It does not include demagnetization, saturation magnetization, finite temperature, a device geometry, or a full micromagnetic/atomistic reproduction. The paper table is used as a target through its analytic Bloch-wall relation. Numerical agreement is not a Lean proof and source review remains pending.</p>
+<h2>Code and reproduction</h2>
+<p>The code is under <code>numerics/co_domain_wall/</code>. It reuses the N3.1 RK4 kernel and applies the SI length and energy scales. The exact command and the content-addressed run outputs are shown on the page.</p></div></section>
+  <section class="formal-section"><div class="formal-section-head"><h2>Figure</h2><span>generated from run data</span></div><figure class="formal-figure"><div class="formal-figure-scroll"><svg viewBox="0 0 760 330" role="img" aria-labelledby="co-dw-title co-dw-desc"><title id="co-dw-title">Co domain-wall width: paper table versus SI LLG</title><desc id="co-dw-desc">Red squares are the six Table II zero-temperature HCP Co widths from Moreno et al. 2016; blue circles are the relaxed 1D LLG widths after SI scaling.</desc><rect x="0" y="0" width="760" height="330" fill="#ffffff"/><line x1="72" y1="54" x2="72" y2="264" stroke="#8a96a3"/><line x1="72" y1="264" x2="724" y2="264" stroke="#8a96a3"/><text x="72" y="24" font-size="12" fill="#17212b">HCP Co Bloch wall width at T = 0 K (nm)</text><line x1="72" y1="248.24" x2="724" y2="248.24" stroke="#eef2f6"/><text x="62" y="252.24" text-anchor="end" font-size="11" fill="#5b6b78">23</text><line x1="72" y1="222.71" x2="724" y2="222.71" stroke="#eef2f6"/><text x="62" y="226.71" text-anchor="end" font-size="11" fill="#5b6b78">24</text><line x1="72" y1="197.18" x2="724" y2="197.18" stroke="#eef2f6"/><text x="62" y="201.18" text-anchor="end" font-size="11" fill="#5b6b78">25</text><line x1="72" y1="171.65" x2="724" y2="171.65" stroke="#eef2f6"/><text x="62" y="175.65" text-anchor="end" font-size="11" fill="#5b6b78">26</text><line x1="72" y1="146.12" x2="724" y2="146.12" stroke="#eef2f6"/><text x="62" y="150.12" text-anchor="end" font-size="11" fill="#5b6b78">27</text><line x1="72" y1="120.59" x2="724" y2="120.59" stroke="#eef2f6"/><text x="62" y="124.59" text-anchor="end" font-size="11" fill="#5b6b78">28</text><line x1="72" y1="95.06" x2="724" y2="95.06" stroke="#eef2f6"/><text x="62" y="99.06" text-anchor="end" font-size="11" fill="#5b6b78">29</text><line x1="72" y1="69.53" x2="724" y2="69.53" stroke="#eef2f6"/><text x="62" y="73.53" text-anchor="end" font-size="11" fill="#5b6b78">30</text><line x1="126.33" y1="108.08" x2="126.33" y2="108.03" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="121.33" y="104.08" width="10" height="10" fill="#a51d2d"/><circle cx="131.33" cy="108.03" r="4" fill="#155eef"/><text x="126.33" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">Turek et al. xy</text><text x="126.33" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">28.49</text><line x1="235.00" y1="79.74" x2="235.00" y2="79.53" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="230.00" y="75.74" width="10" height="10" fill="#a51d2d"/><circle cx="240.00" cy="79.53" r="4" fill="#155eef"/><text x="235.00" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">Turek et al. z</text><text x="235.00" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">29.61</text><line x1="343.67" y1="237.52" x2="343.67" y2="238.47" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="338.67" y="233.52" width="10" height="10" fill="#a51d2d"/><circle cx="348.67" cy="238.47" r="4" fill="#155eef"/><text x="343.67" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">Kvashnin et al. xy</text><text x="343.67" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">23.38</text><line x1="452.33" y1="230.37" x2="452.33" y2="231.43" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="447.33" y="226.37" width="10" height="10" fill="#a51d2d"/><circle cx="457.33" cy="231.43" r="4" fill="#155eef"/><text x="452.33" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">Kvashnin et al. z</text><text x="452.33" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">23.66</text><line x1="561.00" y1="200.24" x2="561.00" y2="201.19" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="556.00" y="196.24" width="10" height="10" fill="#a51d2d"/><circle cx="566.00" cy="201.19" r="4" fill="#155eef"/><text x="561.00" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">This work xy</text><text x="561.00" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">24.84</text><line x1="669.67" y1="172.67" x2="669.67" y2="174.15" stroke="#c8d2dc" stroke-dasharray="3 3"/><rect x="664.67" y="168.67" width="10" height="10" fill="#a51d2d"/><circle cx="674.67" cy="174.15" r="4" fill="#155eef"/><text x="669.67" y="286" text-anchor="middle" font-size="11" fill="#5b6b78">This work z</text><text x="669.67" y="302" text-anchor="middle" font-size="10" fill="#5b6b78">25.90</text><rect x="72" y="306" width="10" height="10" fill="#a51d2d"/><text x="88" y="315" font-size="11" fill="#5b6b78">paper Table II</text><circle cx="210" cy="311" r="4" fill="#155eef"/><text x="220" y="315" font-size="11" fill="#5b6b78">SI LLG</text><line x1="292" y1="311" x2="314" y2="311" stroke="#c8d2dc" stroke-dasharray="3 3"/><text x="322" y="315" font-size="11" fill="#5b6b78">difference</text></svg></div><figcaption>Co Bloch-wall widths from SI material parameters. Red squares: Moreno et al. (2016) Table II T=0 K values; blue circles: relaxed 1D LLG; dashed connectors show the difference. The vertical scale is in nm.</figcaption><p class="formal-small">Scroll horizontally if the figure is wider than the screen.</p></figure></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Model</h2><span>continuum</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>Degrees of freedom</th><td>normalized magnetization m(x) along a 1D chain, |m| = 1</td></tr>
+      <tr><th>Boundary</th><td>fixed -z at the left edge and +z at the right edge</td></tr>
+      <tr><th>Regime</th><td>1D continuum, T = 0 K, SI units, exchange + easy-axis anisotropy only</td></tr>
+      <tr><th>Approximations</th><td>one-dimensional magnetization; no demagnetization field; no thermal noise; no saturation magnetization or finite sample geometry; the paper table is compared through its analytic Bloch-wall width relation, not through a full atomistic simulation</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Symbol</th><th>Kind</th><th>Unit</th><th>Description</th></tr></thead><tbody><tr><td><code>N</code></td><td>integer</td><td>1</td><td>number of discretization cells</td></tr><tr><td><code>dt</code></td><td>real</td><td>reduced time</td><td>explicit RK4 time step</td></tr><tr><td><code>n</code></td><td>integer</td><td>1</td><td>number of time steps</td></tr><tr><td><code>alpha</code></td><td>real</td><td>1</td><td>Gilbert damping</td></tr><tr><td><code>A</code></td><td>real</td><td>J/m</td><td>exchange stiffness; the xy-plane and c-axis values are treated as separate 1D cases</td></tr><tr><td><code>K</code></td><td>real</td><td>J/m3</td><td>uniaxial anisotropy density; K = 0.53e6 J/m3 for HCP Co</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Method and runs</h2><span>reproducible</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Commit</th><th>Status</th><th>Manifest</th></tr></thead><tbody><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>967e75160ca257b44ce1c01a602bb937913c60bc</td><td><span class="formal-pill good">passed</span></td><td><a href="/formal/data/en/library/runs/co-domain-wall-1ed62172ec35.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">Entrypoint: <code>cd numerics &amp;&amp; python3 -m co_domain_wall.run --config co_domain_wall/configs/co_domain_wall.json</code></p>
+  </section>
+  
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/967e75160ca257b44ce1c01a602bb937913c60bc/numerics/co_domain_wall/model.py" target="_blank" rel="noopener">model.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/967e75160ca257b44ce1c01a602bb937913c60bc/numerics/co_domain_wall/llg.py" target="_blank" rel="noopener">llg.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/967e75160ca257b44ce1c01a602bb937913c60bc/numerics/co_domain_wall/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View model.py excerpt</summary>
+  <pre class="formal-code"><code>&quot;&quot;&quot;SI-unit 1D Co Bloch-wall benchmark.
+
+The model is the N3.1 exchange + easy-axis anisotropy energy,
+
+    E = integral [ A (dm/dx)^2 + K (1 - m_z^2) ] dx,
+
+with a 180-degree wall and fixed -z / +z boundary spins.  For a Bloch wall,
+
+    Delta = sqrt(A/K),    delta = pi Delta,    sigma = 4 sqrt(A K).
+
+The numerical kernel works in wall-width units; this module supplies the SI
+scaling and the Table II reference values from Moreno et al. (2016).
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+ANISOTROPY_K = 0.53e6  # J/m3, HCP Co value used by Moreno et al. (2016)
+
+MATERIAL_SETS: tuple[dict[str, Any], ...] = (
+    {
+        &quot;set_id&quot;: &quot;turek&quot;,
+        &quot;parameter_set&quot;: &quot;Turek et al.&quot;,
+        &quot;A_xy&quot;: 4.38e-11,
+        &quot;A_z&quot;: 4.73e-11,
+        &quot;delta_paper_nm&quot;: {&quot;xy&quot;: 28.49, &quot;z&quot;: 29.60},
+    },
+    {
+        &quot;set_id&quot;: &quot;kvashnin&quot;,
+        &quot;parameter_set&quot;: &quot;Kvashnin et al.&quot;,
+        &quot;A_xy&quot;: 2.95e-11,
+        &quot;A_z&quot;: 3.02e-11,
+        &quot;delta_paper_nm&quot;: {&quot;xy&quot;: 23.42, &quot;z&quot;: 23.70},
+    },
+    {
+        &quot;set_id&quot;: &quot;this-work&quot;,
+        &quot;parameter_set&quot;: &quot;This work&quot;,
+        &quot;A_xy&quot;: 3.33e-11,</code></pre></details>
+</section>
+
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Results</h2><span>sampled finite sizes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>case</th><th>parameter set</th><th>direction</th><th>A (10^-11 J/m)</th><th>delta_num (nm)</th><th>delta_paper (nm)</th><th>rel. error</th><th>status</th></tr></thead><tbody><tr><td>turek-xy-N128</td><td>Turek et al.</td><td>xy</td><td>4.38</td><td>28.4917</td><td>28.49</td><td>6.119e-05</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>turek-z-N128</td><td>Turek et al.</td><td>z</td><td>4.73</td><td>29.6082</td><td>29.6</td><td>2.783e-04</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>kvashnin-xy-N128</td><td>Kvashnin et al.</td><td>xy</td><td>2.95</td><td>23.3826</td><td>23.42</td><td>1.597e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>kvashnin-z-N128</td><td>Kvashnin et al.</td><td>z</td><td>3.02</td><td>23.6584</td><td>23.7</td><td>1.755e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>this-work-xy-N128</td><td>This work</td><td>xy</td><td>3.33</td><td>24.843</td><td>24.88</td><td>1.487e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>this-work-z-N128</td><td>This work</td><td>z</td><td>3.62</td><td>25.9022</td><td>25.96</td><td>2.227e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>turek-xy-N64</td><td>Turek et al.</td><td>xy</td><td>4.38</td><td>28.2631</td><td>28.49</td><td>7.964e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>turek-xy-N256</td><td>Turek et al.</td><td>xy</td><td>4.38</td><td>28.542</td><td>28.49</td><td>1.825e-03</td><td><span class="formal-pill good">passed</span></td></tr><tr><td>turek-xy-dt0005</td><td>Turek et al.</td><td>xy</td><td>4.38</td><td>28.4917</td><td>28.49</td><td>6.119e-05</td><td><span class="formal-pill good">passed</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Validation</h2><span>independent axes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Against</th><th>Metric</th><th>Value</th><th>Tolerance</th><th>Status</th></tr></thead><tbody><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Turek et al. xy = 28.49 nm</td><td>relative_error</td><td>6.119e-05</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Turek et al. z = 29.60 nm</td><td>relative_error</td><td>2.783e-04</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Kvashnin et al. xy = 23.42 nm</td><td>relative_error</td><td>1.597e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Kvashnin et al. z = 23.70 nm</td><td>relative_error</td><td>1.755e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: This work xy = 24.88 nm</td><td>relative_error</td><td>1.487e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: This work z = 25.96 nm</td><td>relative_error</td><td>2.227e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Turek et al. xy = 28.49 nm</td><td>relative_error</td><td>7.964e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>1.037e-02</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>7.745e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Turek et al. xy = 28.49 nm</td><td>relative_error</td><td>1.825e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>6.088e-04</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>4.801e-04</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>Moreno et al. (2016) Table II: Turek et al. xy = 28.49 nm</td><td>relative_error</td><td>6.119e-05</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic Bloch width delta = pi sqrt(A/K)</td><td>relative_error_analytic</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>analytic tanh profile</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">passed</span></td></tr><tr><td><code>co-domain-wall-1ed62172ec35</code></td><td>mesh refinement (N=64,128,256) and time-step refinement at N=128</td><td>max_delta_change_nm</td><td>2.789e-01</td><td>0.5</td><td><span class="formal-pill good">passed</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Reproduction</h2><span>analytic / formal comparison</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>REPRODUCTION</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>HCP Co T=0 domain-wall widths (Moreno et al. 2016, Table II)</h3><p><b>Source:</b> Temperature-dependent exchange stiffness and domain wall width in Co · <a href="https://doi.org/10.1103/PhysRevB.94.104433" target="_blank" rel="noopener">DOI</a></p><p><b>Target:</b> Table II T = 0 K Bloch domain-wall widths for three HCP Co parameter sets: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis.</p><p><b>Comparison:</b> <code>paper_table</code> · max_relative_error · tolerance <code>0.02</code></p><ul class="formal-list"><li>1D continuum and T = 0 K only</li><li>no demagnetization, saturation magnetization, or sample geometry</li><li>paper-table reproduction of an analytic relation, not a full atomistic reproduction</li><li>source review remains pending</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Outputs</h2><span>content-addressed</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Path</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/co_domain_wall/runs/co-domain-wall-1ed62172ec35/cases.json</code></td><td><code>c4cff0e7ef8dfa45…</code></td></tr><tr><td><code>numerics/co_domain_wall/runs/co-domain-wall-1ed62172ec35/profiles.csv</code></td><td><code>833d3617e6eac8ba…</code></td></tr><tr><td><code>numerics/co_domain_wall/runs/co-domain-wall-1ed62172ec35/paper_table.csv</code></td><td><code>cca2eff08a02ba18…</code></td></tr></tbody></table></div>
+  </section>
+  
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>Feedback</h2><span>claim-co-domain-wall</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-co-domain-wall%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fnumerics%2Fco-domain-wall%2F%0AVersion%3A+v0.27.0%0ALanguage%3A+en%0AFeedback+ID%3A+claim-co-domain-wall%0AClaim%3A+claim-co-domain-wall%0ARuns%3A+co-domain-wall-1ed62172ec35%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">Report an issue</a>
+  <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">Discuss this claim</a></p>
+</section>
+
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>Limitations</h2>
+      <ul class="formal-list"><li>one-dimensional continuum model</li><li>no demagnetization field, finite temperature, or saturation magnetization</li><li>compares to an analytic paper table, not a full atomistic or finite-element reproduction</li><li>numerical agreement is not a Lean proof</li><li>source review remains pending</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>What this page does not claim</b>
+      <p>Numerical agreement is not a Lean proof, source review is not complete, and no thermodynamic-limit or experimental claim is made.</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Formal links</h2><span>separate layer</span></div>
+    <ul class="formal-list"></ul>
+    <p><a class="formal-button" href="/formal/status/">formal status →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

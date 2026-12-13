@@ -1,23 +1,23 @@
 {
   "site": "LoomSci Formal",
   "stage": "C1 Chinese human edition + E0 agent data + numerical evidence",
-  "version": "v0.26.3",
+  "version": "v0.27.0",
   "content_updated_at": "2026-12-13",
   "chapters": 21,
   "theorems": 80,
   "lean_declarations": 104,
-  "numerical_models": 3,
-  "numerical_claims": 3,
-  "numerical_runs": 3,
-  "reproductions": 3,
+  "numerical_models": 4,
+  "numerical_claims": 4,
+  "numerical_runs": 4,
+  "reproductions": 4,
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "source_review_status": "pending",
-  "artifact": "loomsciformal-lean-v0.26.3.tar.gz",
-  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.26.3/loomsciformal-lean-v0.26.3.tar.gz",
-  "numerical_artifact": "loomsciformal-numerics-v0.26.3.tar.gz",
-  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.26.3/loomsciformal-numerics-v0.26.3.tar.gz"
+  "artifact": "loomsciformal-lean-v0.27.0.tar.gz",
+  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.27.0/loomsciformal-lean-v0.27.0.tar.gz",
+  "numerical_artifact": "loomsciformal-numerics-v0.27.0.tar.gz",
+  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.27.0/loomsciformal-numerics-v0.27.0.tar.gz"
 }
