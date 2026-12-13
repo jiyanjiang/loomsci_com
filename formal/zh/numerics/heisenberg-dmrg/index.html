@@ -117,8 +117,25 @@ window.MathJax = {
     <p class="formal-small">形式定理：</p>
     <p class="formal-small">来源：<code>heisenberg-1928</code>, <code>white-1992-dmrg</code>, <code>schollwock-2011-dmrg</code>。来源审阅仍为 pending。</p>
   </section>
-  
-  
+  <section class="formal-section"><div class="formal-section-head"><h2>说明</h2><span>算什么、为什么</span></div><div class="formal-prose"><h2>我们计算了什么</h2>
+<p>对各向同性最近邻交换 $J=1$ 的开边界自旋-1/2 Heisenberg 链，用有限系统 DMRG 计算 $N=6,8,10$ 的基态能量。对 $N=10$ 使用两个 bond dimension：$\chi=16$ 和 $32$，检查稳定性。</p>
+<h2>为什么重要</h2>
+<p>Heisenberg 链是典型的相互作用量子磁体。DMRG 结果只有与独立方法对照才有意义。这些小系统可以精确对角化，因此这个试点可以直接比较 DMRG 与 ED。</p>
+<h2>怎么看图</h2>
+<p>左图比较不同 $N$ 下的 DMRG 与精确能量。右图显示 $N=10$ 时绝对能量误差随 bond dimension 的变化。误差应随 $\chi$ 增大而下降；如果不下降，说明 DMRG 设置或模型有问题。</p>
+<h2>检查了什么</h2>
+<ul>
+<li>DMRG 能量与精确对角化对照；</li>
+<li>变分下界；</li>
+<li>truncation error；</li>
+<li>$N=10$ 的 bond-dimension 稳定性；</li>
+<li>run 环境和输出哈希。</li>
+</ul>
+<h2>本页不声称什么</h2>
+<p>这是有限尺寸基准，不是热力学极限结果。它不建立相、中心荷或连续极限。DMRG 一致是数值证据，不是 Lean 证明，也不是经过来源审阅的论文图复现。</p>
+<h2>代码与复现</h2>
+<p>代码在 <code>numerics/heisenberg_dmrg/</code>。run manifest 记录 TeNPy、SciPy、NumPy 版本、代码 commit、truncation error 和输出哈希。页面给出精确命令。</p></div></section>
+  <section class="formal-section"><div class="formal-section-head"><h2>图</h2><span>由 run 数据生成</span></div><figure class="formal-figure"><svg viewBox="0 0 760 330" role="img" aria-labelledby="dmrg-title dmrg-desc"><title id="dmrg-title">Heisenberg DMRG benchmark</title><desc id="dmrg-desc">Left: DMRG and exact ground-state energy versus N. Right: absolute energy error versus bond dimension at N=10.</desc><rect x="0" y="0" width="760" height="330" fill="#ffffff"/><line x1="64" y1="48" x2="64" y2="270" stroke="#8a96a3"/><line x1="64" y1="270" x2="350" y2="270" stroke="#8a96a3"/><text x="64" y="24" font-size="12" fill="#17212b">Ground-state energy vs N</text><text x="64.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=6</text><circle cx="64.00" cy="88.15" r="5" fill="#155eef"/><line x1="59.00" y1="83.15" x2="69.00" y2="93.15" stroke="#a51d2d" stroke-width="2"/><line x1="69.00" y1="83.15" x2="59.00" y2="93.15" stroke="#a51d2d" stroke-width="2"/><text x="207.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=8</text><circle cx="207.00" cy="158.93" r="5" fill="#155eef"/><line x1="202.00" y1="153.93" x2="212.00" y2="163.93" stroke="#a51d2d" stroke-width="2"/><line x1="212.00" y1="153.93" x2="202.00" y2="163.93" stroke="#a51d2d" stroke-width="2"/><text x="350.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=10</text><circle cx="350.00" cy="229.85" r="5" fill="#155eef"/><line x1="345.00" y1="224.85" x2="355.00" y2="234.85" stroke="#a51d2d" stroke-width="2"/><line x1="355.00" y1="224.85" x2="345.00" y2="234.85" stroke="#a51d2d" stroke-width="2"/><line x1="450" y1="48" x2="450" y2="270" stroke="#8a96a3"/><line x1="450" y1="270" x2="736" y2="270" stroke="#8a96a3"/><text x="450" y="24" font-size="12" fill="#17212b">|E_DMRG - E_ED| at N=10</text><text x="450.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">chi=16</text><circle cx="450.00" cy="153.14" r="5" fill="#155eef"/><text x="450.00" y="141.14" text-anchor="middle" font-size="10" fill="#5b6b78">2.6e-09</text><text x="736.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">chi=32</text><circle cx="736.00" cy="225.55" r="5" fill="#155eef"/><text x="736.00" y="213.55" text-anchor="middle" font-size="10" fill="#5b6b78">1.6e-14</text><text x="440" y="246.25" text-anchor="end" font-size="11" fill="#5b6b78">1e-15</text><text x="440" y="176.88" text-anchor="end" font-size="11" fill="#5b6b78">1e-10</text><text x="440" y="107.50" text-anchor="end" font-size="11" fill="#5b6b78">1e-5</text><circle cx="64" cy="316" r="4" fill="#155eef"/><text x="74" y="320" font-size="11" fill="#5b6b78">DMRG</text><line x1="134" y1="312" x2="144" y2="322" stroke="#a51d2d" stroke-width="2"/><line x1="144" y1="312" x2="134" y2="322" stroke="#a51d2d" stroke-width="2"/><text x="150" y="320" font-size="11" fill="#5b6b78">exact</text></svg><figcaption>左：DMRG 与精确对角化的基态能量随 $N$ 变化；右：$N=10$ 时能量误差随 bond dimension 变化。</figcaption></figure></section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><tbody>
@@ -135,6 +152,52 @@ window.MathJax = {
     <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; python3 -m heisenberg_dmrg.run --config heisenberg_dmrg/configs/heisenberg_dmrg.json</code></p>
   </section>
   
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/55dc14afd8e543ece0aaa83a5be949db98873d1f/numerics/heisenberg_dmrg/model.py" target="_blank" rel="noopener">model.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/55dc14afd8e543ece0aaa83a5be949db98873d1f/numerics/heisenberg_dmrg/dmrg.py" target="_blank" rel="noopener">dmrg.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/55dc14afd8e543ece0aaa83a5be949db98873d1f/numerics/heisenberg_dmrg/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View dmrg.py excerpt</summary>
+  <pre class="formal-code"><code>&quot;&quot;&quot;Finite-system DMRG for the open spin-1/2 Heisenberg chain.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import warnings
+from typing import Any
+
+from tenpy.algorithms import dmrg as tenpy_dmrg
+from tenpy.models.spins import SpinChain
+from tenpy.networks.mps import MPS
+
+
+def run_dmrg(
+    n_sites: int,
+    J: float = 1.0,
+    chi_max: int = 16,
+    max_sweeps: int = 20,
+) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Run a finite DMRG calculation and return a compact evidence record.&quot;&quot;&quot;
+    if n_sites &lt; 2:
+        raise ValueError(&quot;n_sites must be at least 2&quot;)
+    if n_sites % 2 != 0:
+        raise ValueError(&quot;the pilot uses an even number of sites&quot;)
+    if chi_max &lt; 2:
+        raise ValueError(&quot;chi_max must be at least 2&quot;)
+
+    model = SpinChain(
+        dict(
+            L=n_sites,
+            S=0.5,
+            Jx=J,
+            Jy=J,
+            Jz=J,
+            bc_MPS=&quot;finite&quot;,
+            conserve=&quot;Sz&quot;,
+        )
+    )
+    product_state = [&quot;up&quot;, &quot;down&quot;] * (n_sites // 2)
+    psi = MPS.from_product_state(
+        model.lat.mps_sites(),</code></pre></details>
+</section>
+
   <section class="formal-section">
     <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N</th><th>chi</th><th>E_DMRG</th><th>E_ED</th><th>|ΔE|</th><th>max chi</th><th>status</th></tr></thead><tbody><tr><td>6</td><td>16</td><td>-2.494e+00</td><td>-2.494e+00</td><td>1.776e-15</td><td>8</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>8</td><td>16</td><td>-3.375e+00</td><td>-3.375e+00</td><td>2.665e-15</td><td>16</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>16</td><td>-4.258e+00</td><td>-4.258e+00</td><td>2.646e-09</td><td>16</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>32</td><td>-4.258e+00</td><td>-4.258e+00</td><td>1.599e-14</td><td>32</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
@@ -155,7 +218,7 @@ window.MathJax = {
 <section class="formal-section formal-feedback">
   <div class="formal-section-head"><h2>反馈</h2><span>claim-heisenberg-chain-ground-energy</span></div>
   <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
-  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.24.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.24.1%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
   <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
 </section>
 

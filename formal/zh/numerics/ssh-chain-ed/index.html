@@ -157,9 +157,7 @@ window.MathJax = {
   
 <section class="formal-section">
   <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
-  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/model.py" target="_blank" rel="noopener">model.py</a> ·
-  <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/ed.py" target="_blank" rel="noopener">ed.py</a> ·
-  <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/model.py" target="_blank" rel="noopener">model.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/ed.py" target="_blank" rel="noopener">ed.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/183c89bce49b702bf8a7271c4563331ca4165b93/numerics/ssh_chain_ed/run.py" target="_blank" rel="noopener">run.py</a></p>
   <details class="formal-details"><summary>View model.py excerpt</summary>
   <pre class="formal-code"><code>&quot;&quot;&quot;Finite open SSH chain used by the first numerical vertical slice.
 
@@ -196,7 +194,11 @@ def chiral_operator(M: int) -&gt; np.ndarray:
     return np.diag([1.0 if i % 2 == 0 else -1.0 for i in range(n_sites)])
 
 
-def expected_v0_spectrum(M: int, w: float) -&gt; list[float]:</code></pre></details>
+def expected_v0_spectrum(M: int, w: float) -&gt; list[float]:
+    &quot;&quot;&quot;Analytic v = 0 spectrum, sorted ascending.&quot;&quot;&quot;
+    values = [0.0, 0.0]
+    values.extend([w] * M)
+    values.extend([-w] * M)</code></pre></details>
 </section>
 
   <section class="formal-section">
@@ -219,7 +221,7 @@ def expected_v0_spectrum(M: int, w: float) -&gt; list[float]:</code></pre></deta
 <section class="formal-section formal-feedback">
   <div class="formal-section-head"><h2>反馈</h2><span>claim-ssh-chain-spectrum</span></div>
   <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
-  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-ssh-chain-spectrum%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fssh-chain-ed%2F%0AVersion%3A+v0.24.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-ssh-chain-spectrum%0AClaim%3A+claim-ssh-chain-spectrum%0ARuns%3A+ssh-chain-ed-731e674d7adc%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-ssh-chain-spectrum%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fssh-chain-ed%2F%0AVersion%3A+v0.24.1%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-ssh-chain-spectrum%0AClaim%3A+claim-ssh-chain-spectrum%0ARuns%3A+ssh-chain-ed-731e674d7adc%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
   <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
 </section>
 
