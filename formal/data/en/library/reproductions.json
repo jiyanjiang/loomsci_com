@@ -46,6 +46,35 @@
     },
     {
       "claim_ids": [
+        "claim-llg-domain-wall"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "abs_delta_and_energy_error",
+        "notes": "Mesh and time-step convergence are checked; no paper figure is digitized.",
+        "tolerance": 0.02
+      },
+      "limitations": [
+        "reduced-unit 1D benchmark only",
+        "no demagnetization or material-specific units",
+        "not a source-reviewed paper reproduction"
+      ],
+      "reproduction_id": "rep-llg-domain-wall",
+      "run_refs": [
+        "llg-domain-wall-ee9359c6b117"
+      ],
+      "schema": "loomsci.numerical.reproduction.v1",
+      "source_refs": [
+        "hubert-schafer-1998",
+        "coey-2010",
+        "gilbert-2004"
+      ],
+      "status": "quantitative",
+      "target": "analytic 180-degree wall: Delta = 1, sigma = 4, and tanh profile",
+      "title": "Analytic 180-degree domain wall benchmark"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {
@@ -74,5 +103,5 @@
     }
   ],
   "schema": "loomsci.numerical.reproductions.v1",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-13"
 }

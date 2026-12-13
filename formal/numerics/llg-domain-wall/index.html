@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1D LLG relaxation to an analytic domain wall · LoomSci Formal</title>
+<meta name="description" content="For the reduced-unit 1D LLG model with exchange and easy-axis anisotropy, relaxation from a perturbed wall profile converges to the analytic 180-degree wall m_z = tanh((x-x0)/Delta) with Delta = 1 and energy per area sigma = 4. The result is stable under mesh refinement and time-step refinement.">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">NUMERICAL MODULE · EVIDENCE</div>
+  <h1>1D LLG relaxation to an analytic domain wall</h1>
+  <p class="formal-lead">Reduced-unit 1D LLG domain wall · domain-wall width and energy per area</p>
+  <div class="formal-meta"><span>claim-llg-domain-wall</span><span>1 run(s)</span><span>1 reproduction(s)</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/numerics/">← numerical modules</a>
+    <a href="/formal/condensed-matter/">chapters</a>
+    <a href="/formal/data/en/library/claims/claim-llg-domain-wall.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill neutral">formal: unstated</span><span class="formal-pill good">numerical: passed</span><span class="formal-pill good">reproduction: quantitative</span><span class="formal-pill warn">source review: pending</span><span class="formal-pill warn">evidence: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Claim</h2><span>N = 64, 128, 256; dt = 0.005, 0.0025, 0.001; alpha = 0.5; reduced units</span></div>
+    <div class="formal-prose"><p>For the reduced-unit 1D LLG model with exchange and easy-axis anisotropy, relaxation from a perturbed wall profile converges to the analytic 180-degree wall m_z = tanh((x-x0)/Delta) with Delta = 1 and energy per area sigma = 4. The result is stable under mesh refinement and time-step refinement.</p></div>
+    <p class="formal-small">Formal theorem refs: </p>
+    <p class="formal-small">Source refs: <code>hubert-schafer-1998</code>, <code>coey-2010</code>, <code>gilbert-2004</code>. Source review remains pending.</p>
+  </section>
+  <section class="formal-section"><div class="formal-section-head"><h2>Narrative</h2><span>what and why</span></div><div class="formal-prose"><h2>What we computed</h2>
+<p>We relaxed a 180-degree magnetic domain wall in a one-dimensional reduced-unit Landau-Lifshitz-Gilbert model. The energy contains exchange and easy-axis anisotropy only. Demagnetization, finite temperature, and SI material parameters are excluded.</p>
+<h2>Why it matters</h2>
+<p>For this reduced model the analytic wall is known: <code>m_z = tanh((x-x0)/Delta)</code> with <code>Delta = 1</code>, and the energy per area is <code>sigma = 4</code>. A micromagnetic solver that cannot recover this wall is not ready for a real material or a paper figure. This is the smallest useful LLG calibration test.</p>
+<h2>How to read the figure</h2>
+<p>The left panel compares the relaxed <code>m_z</code> profile at <code>N = 128</code> with the analytic <code>tanh</code> wall. The right panel shows the maximum width/energy error as the mesh is refined. The error should decrease with <code>N</code>.</p>
+<h2>What was checked</h2>
+<ul>
+<li>wall width against <code>Delta = 1</code>;</li>
+<li>energy per area against <code>sigma = 4</code>;</li>
+<li>profile deviation from the analytic wall;</li>
+<li>mesh refinement at <code>N = 64, 128, 256</code>;</li>
+<li>time-step refinement at <code>N = 128</code>;</li>
+<li>fixed boundary spins and output hashes.</li>
+</ul>
+<h2>What this does not claim</h2>
+<p>This is a one-dimensional reduced-unit benchmark. It does not include demagnetization, a real material, a device geometry, thermal noise, or a paper reproduction. It is not a Lean theorem and not a physical confirmation.</p>
+<h2>Code and reproduction</h2>
+<p>The code is under <code>numerics/llg_domain_wall/</code>. The run manifest records the RK4 settings, mesh, damping, reduced units, validation, and output hashes. The exact command is shown in the page.</p></div></section>
+  <section class="formal-section"><div class="formal-section-head"><h2>Figure</h2><span>generated from run data</span></div><figure class="formal-figure"><svg viewBox="0 0 760 330" role="img" aria-labelledby="llg-title llg-desc"><title id="llg-title">LLG domain-wall profile and convergence</title><desc id="llg-desc">Left: relaxed m_z profile at N=128 compared with the analytic tanh wall. Right: width and energy error versus N.</desc><rect x="0" y="0" width="760" height="330" fill="#ffffff"/><line x1="58" y1="46" x2="58" y2="270" stroke="#8a96a3"/><line x1="58" y1="270" x2="360" y2="270" stroke="#8a96a3"/><line x1="58" y1="158.00" x2="360" y2="158.00" stroke="#c8d2dc" stroke-dasharray="4 4"/><text x="58" y="24" font-size="12" fill="#17212b">m_z(x), N=128</text><text x="48" y="274.00" text-anchor="end" font-size="11" fill="#5b6b78">-1</text><text x="48" y="162.00" text-anchor="end" font-size="11" fill="#5b6b78">0</text><text x="48" y="50.00" text-anchor="end" font-size="11" fill="#5b6b78">1</text><circle cx="58.00" cy="270.00" r="1.6" fill="#155eef"/><circle cx="60.38" cy="270.00" r="1.6" fill="#155eef"/><circle cx="62.76" cy="270.00" r="1.6" fill="#155eef"/><circle cx="65.13" cy="270.00" r="1.6" fill="#155eef"/><circle cx="67.51" cy="270.00" r="1.6" fill="#155eef"/><circle cx="69.89" cy="270.00" r="1.6" fill="#155eef"/><circle cx="72.27" cy="270.00" r="1.6" fill="#155eef"/><circle cx="74.65" cy="270.00" r="1.6" fill="#155eef"/><circle cx="77.02" cy="270.00" r="1.6" fill="#155eef"/><circle cx="79.40" cy="270.00" r="1.6" fill="#155eef"/><circle cx="81.78" cy="270.00" r="1.6" fill="#155eef"/><circle cx="84.16" cy="270.00" r="1.6" fill="#155eef"/><circle cx="86.54" cy="270.00" r="1.6" fill="#155eef"/><circle cx="88.91" cy="270.00" r="1.6" fill="#155eef"/><circle cx="91.29" cy="270.00" r="1.6" fill="#155eef"/><circle cx="93.67" cy="270.00" r="1.6" fill="#155eef"/><circle cx="96.05" cy="270.00" r="1.6" fill="#155eef"/><circle cx="98.43" cy="270.00" r="1.6" fill="#155eef"/><circle cx="100.80" cy="270.00" r="1.6" fill="#155eef"/><circle cx="103.18" cy="270.00" r="1.6" fill="#155eef"/><circle cx="105.56" cy="270.00" r="1.6" fill="#155eef"/><circle cx="107.94" cy="270.00" r="1.6" fill="#155eef"/><circle cx="110.31" cy="270.00" r="1.6" fill="#155eef"/><circle cx="112.69" cy="270.00" r="1.6" fill="#155eef"/><circle cx="115.07" cy="270.00" r="1.6" fill="#155eef"/><circle cx="117.45" cy="270.00" r="1.6" fill="#155eef"/><circle cx="119.83" cy="270.00" r="1.6" fill="#155eef"/><circle cx="122.20" cy="270.00" r="1.6" fill="#155eef"/><circle cx="124.58" cy="270.00" r="1.6" fill="#155eef"/><circle cx="126.96" cy="270.00" r="1.6" fill="#155eef"/><circle cx="129.34" cy="269.99" r="1.6" fill="#155eef"/><circle cx="131.72" cy="269.99" r="1.6" fill="#155eef"/><circle cx="134.09" cy="269.99" r="1.6" fill="#155eef"/><circle cx="136.47" cy="269.98" r="1.6" fill="#155eef"/><circle cx="138.85" cy="269.98" r="1.6" fill="#155eef"/><circle cx="141.23" cy="269.97" r="1.6" fill="#155eef"/><circle cx="143.61" cy="269.96" r="1.6" fill="#155eef"/><circle cx="145.98" cy="269.95" r="1.6" fill="#155eef"/><circle cx="148.36" cy="269.93" r="1.6" fill="#155eef"/><circle cx="150.74" cy="269.90" r="1.6" fill="#155eef"/><circle cx="153.12" cy="269.86" r="1.6" fill="#155eef"/><circle cx="155.50" cy="269.81" r="1.6" fill="#155eef"/><circle cx="157.87" cy="269.75" r="1.6" fill="#155eef"/><circle cx="160.25" cy="269.65" r="1.6" fill="#155eef"/><circle cx="162.63" cy="269.52" r="1.6" fill="#155eef"/><circle cx="165.01" cy="269.35" r="1.6" fill="#155eef"/><circle cx="167.39" cy="269.10" r="1.6" fill="#155eef"/><circle cx="169.76" cy="268.78" r="1.6" fill="#155eef"/><circle cx="172.14" cy="268.33" r="1.6" fill="#155eef"/><circle cx="174.52" cy="267.71" r="1.6" fill="#155eef"/><circle cx="176.90" cy="266.88" r="1.6" fill="#155eef"/><circle cx="179.28" cy="265.75" r="1.6" fill="#155eef"/><circle cx="181.65" cy="264.21" r="1.6" fill="#155eef"/><circle cx="184.03" cy="262.15" r="1.6" fill="#155eef"/><circle cx="186.41" cy="259.38" r="1.6" fill="#155eef"/><circle cx="188.79" cy="255.70" r="1.6" fill="#155eef"/><circle cx="191.17" cy="250.85" r="1.6" fill="#155eef"/><circle cx="193.54" cy="244.56" r="1.6" fill="#155eef"/><circle cx="195.92" cy="236.53" r="1.6" fill="#155eef"/><circle cx="198.30" cy="226.52" r="1.6" fill="#155eef"/><circle cx="200.68" cy="214.37" r="1.6" fill="#155eef"/><circle cx="203.06" cy="200.14" r="1.6" fill="#155eef"/><circle cx="205.43" cy="184.10" r="1.6" fill="#155eef"/><circle cx="207.81" cy="166.85" r="1.6" fill="#155eef"/><circle cx="210.19" cy="149.15" r="1.6" fill="#155eef"/><circle cx="212.57" cy="131.90" r="1.6" fill="#155eef"/><circle cx="214.94" cy="115.86" r="1.6" fill="#155eef"/><circle cx="217.32" cy="101.63" r="1.6" fill="#155eef"/><circle cx="219.70" cy="89.48" r="1.6" fill="#155eef"/><circle cx="222.08" cy="79.47" r="1.6" fill="#155eef"/><circle cx="224.46" cy="71.44" r="1.6" fill="#155eef"/><circle cx="226.83" cy="65.15" r="1.6" fill="#155eef"/><circle cx="229.21" cy="60.30" r="1.6" fill="#155eef"/><circle cx="231.59" cy="56.62" r="1.6" fill="#155eef"/><circle cx="233.97" cy="53.85" r="1.6" fill="#155eef"/><circle cx="236.35" cy="51.79" r="1.6" fill="#155eef"/><circle cx="238.72" cy="50.25" r="1.6" fill="#155eef"/><circle cx="241.10" cy="49.12" r="1.6" fill="#155eef"/><circle cx="243.48" cy="48.29" r="1.6" fill="#155eef"/><circle cx="245.86" cy="47.67" r="1.6" fill="#155eef"/><circle cx="248.24" cy="47.22" r="1.6" fill="#155eef"/><circle cx="250.61" cy="46.90" r="1.6" fill="#155eef"/><circle cx="252.99" cy="46.65" r="1.6" fill="#155eef"/><circle cx="255.37" cy="46.48" r="1.6" fill="#155eef"/><circle cx="257.75" cy="46.35" r="1.6" fill="#155eef"/><circle cx="260.13" cy="46.25" r="1.6" fill="#155eef"/><circle cx="262.50" cy="46.19" r="1.6" fill="#155eef"/><circle cx="264.88" cy="46.14" r="1.6" fill="#155eef"/><circle cx="267.26" cy="46.10" r="1.6" fill="#155eef"/><circle cx="269.64" cy="46.07" r="1.6" fill="#155eef"/><circle cx="272.02" cy="46.05" r="1.6" fill="#155eef"/><circle cx="274.39" cy="46.04" r="1.6" fill="#155eef"/><circle cx="276.77" cy="46.03" r="1.6" fill="#155eef"/><circle cx="279.15" cy="46.02" r="1.6" fill="#155eef"/><circle cx="281.53" cy="46.02" r="1.6" fill="#155eef"/><circle cx="283.91" cy="46.01" r="1.6" fill="#155eef"/><circle cx="286.28" cy="46.01" r="1.6" fill="#155eef"/><circle cx="288.66" cy="46.01" r="1.6" fill="#155eef"/><circle cx="291.04" cy="46.00" r="1.6" fill="#155eef"/><circle cx="293.42" cy="46.00" r="1.6" fill="#155eef"/><circle cx="295.80" cy="46.00" r="1.6" fill="#155eef"/><circle cx="298.17" cy="46.00" r="1.6" fill="#155eef"/><circle cx="300.55" cy="46.00" r="1.6" fill="#155eef"/><circle cx="302.93" cy="46.00" r="1.6" fill="#155eef"/><circle cx="305.31" cy="46.00" r="1.6" fill="#155eef"/><circle cx="307.69" cy="46.00" r="1.6" fill="#155eef"/><circle cx="310.06" cy="46.00" r="1.6" fill="#155eef"/><circle cx="312.44" cy="46.00" r="1.6" fill="#155eef"/><circle cx="314.82" cy="46.00" r="1.6" fill="#155eef"/><circle cx="317.20" cy="46.00" r="1.6" fill="#155eef"/><circle cx="319.57" cy="46.00" r="1.6" fill="#155eef"/><circle cx="321.95" cy="46.00" r="1.6" fill="#155eef"/><circle cx="324.33" cy="46.00" r="1.6" fill="#155eef"/><circle cx="326.71" cy="46.00" r="1.6" fill="#155eef"/><circle cx="329.09" cy="46.00" r="1.6" fill="#155eef"/><circle cx="331.46" cy="46.00" r="1.6" fill="#155eef"/><circle cx="333.84" cy="46.00" r="1.6" fill="#155eef"/><circle cx="336.22" cy="46.00" r="1.6" fill="#155eef"/><circle cx="338.60" cy="46.00" r="1.6" fill="#155eef"/><circle cx="340.98" cy="46.00" r="1.6" fill="#155eef"/><circle cx="343.35" cy="46.00" r="1.6" fill="#155eef"/><circle cx="345.73" cy="46.00" r="1.6" fill="#155eef"/><circle cx="348.11" cy="46.00" r="1.6" fill="#155eef"/><circle cx="350.49" cy="46.00" r="1.6" fill="#155eef"/><circle cx="352.87" cy="46.00" r="1.6" fill="#155eef"/><circle cx="355.24" cy="46.00" r="1.6" fill="#155eef"/><circle cx="357.62" cy="46.00" r="1.6" fill="#155eef"/><circle cx="360.00" cy="46.00" r="1.6" fill="#155eef"/><polyline points="58.00,270.00 60.38,270.00 62.76,270.00 65.13,270.00 67.51,270.00 69.89,270.00 72.27,270.00 74.65,270.00 77.02,270.00 79.40,270.00 81.78,270.00 84.16,270.00 86.54,270.00 88.91,270.00 91.29,270.00 93.67,270.00 96.05,270.00 98.43,270.00 100.80,270.00 103.18,270.00 105.56,270.00 107.94,270.00 110.31,270.00 112.69,270.00 115.07,270.00 117.45,270.00 119.83,270.00 122.20,270.00 124.58,270.00 126.96,270.00 129.34,269.99 131.72,269.99 134.09,269.99 136.47,269.98 138.85,269.98 141.23,269.97 143.61,269.96 145.98,269.95 148.36,269.93 150.74,269.90 153.12,269.86 155.50,269.81 157.87,269.74 160.25,269.65 162.63,269.52 165.01,269.34 167.39,269.10 169.76,268.77 172.14,268.31 174.52,267.70 176.90,266.86 179.28,265.71 181.65,264.17 184.03,262.09 186.41,259.30 188.79,255.59 191.17,250.71 193.54,244.39 195.92,236.33 198.30,226.30 200.68,214.16 203.06,199.95 205.43,183.98 207.81,166.80 210.19,149.20 212.57,132.02 214.94,116.05 217.32,101.84 219.70,89.70 222.08,79.67 224.46,71.61 226.83,65.29 229.21,60.41 231.59,56.70 233.97,53.91 236.35,51.83 238.72,50.29 241.10,49.14 243.48,48.30 245.86,47.69 248.24,47.23 250.61,46.90 252.99,46.66 255.37,46.48 257.75,46.35 260.13,46.26 262.50,46.19 264.88,46.14 267.26,46.10 269.64,46.07 272.02,46.05 274.39,46.04 276.77,46.03 279.15,46.02 281.53,46.02 283.91,46.01 286.28,46.01 288.66,46.01 291.04,46.00 293.42,46.00 295.80,46.00 298.17,46.00 300.55,46.00 302.93,46.00 305.31,46.00 307.69,46.00 310.06,46.00 312.44,46.00 314.82,46.00 317.20,46.00 319.57,46.00 321.95,46.00 324.33,46.00 326.71,46.00 329.09,46.00 331.46,46.00 333.84,46.00 336.22,46.00 338.60,46.00 340.98,46.00 343.35,46.00 345.73,46.00 348.11,46.00 350.49,46.00 352.87,46.00 355.24,46.00 357.62,46.00 360.00,46.00" fill="none" stroke="#a51d2d" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="470" y1="46" x2="470" y2="270" stroke="#8a96a3"/><line x1="470" y1="270" x2="736" y2="270" stroke="#8a96a3"/><text x="470" y="24" font-size="12" fill="#17212b">max(width, energy) error</text><text x="470.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=64</text><circle cx="470.00" cy="46.00" r="5" fill="#155eef"/><text x="470.00" y="36.00" text-anchor="middle" font-size="10" fill="#5b6b78">1.7e-02</text><text x="603.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=128</text><circle cx="603.00" cy="215.55" r="5" fill="#155eef"/><text x="603.00" y="205.55" text-anchor="middle" font-size="10" fill="#5b6b78">4.1e-03</text><text x="736.00" y="292" text-anchor="middle" font-size="12" fill="#5b6b78">N=256</text><circle cx="736.00" cy="256.53" r="5" fill="#155eef"/><text x="736.00" y="246.53" text-anchor="middle" font-size="10" fill="#5b6b78">1.0e-03</text><circle cx="58" cy="316" r="3" fill="#155eef"/><text x="66" y="320" font-size="11" fill="#5b6b78">LLG</text><line x1="106" y1="312" x2="116" y2="320" stroke="#a51d2d" stroke-width="1.5" stroke-dasharray="5 4"/><text x="122" y="320" font-size="11" fill="#5b6b78">analytic</text></svg><figcaption>Left: relaxed m_z profile at N=128 compared with the analytic tanh wall. Right: maximum width/energy error versus N.</figcaption></figure></section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Model</h2><span>continuum</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>Degrees of freedom</th><td>normalized magnetization m(x) along a 1D chain, |m| = 1</td></tr>
+      <tr><th>Boundary</th><td>fixed -z at the left edge and +z at the right edge</td></tr>
+      <tr><th>Regime</th><td>1D, reduced units, exchange + easy-axis anisotropy only</td></tr>
+      <tr><th>Approximations</th><td>one-dimensional magnetization; no demagnetization field; no thermal noise; reduced units; not SI material parameters</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Symbol</th><th>Kind</th><th>Unit</th><th>Description</th></tr></thead><tbody><tr><td><code>N</code></td><td>integer</td><td>1</td><td>number of discretization cells</td></tr><tr><td><code>dt</code></td><td>real</td><td>reduced time</td><td>explicit RK4 time step</td></tr><tr><td><code>n</code></td><td>integer</td><td>1</td><td>number of time steps</td></tr><tr><td><code>alpha</code></td><td>real</td><td>1</td><td>Gilbert damping</td></tr><tr><td><code>A</code></td><td>real</td><td>exchange stiffness</td><td>exchange stiffness in reduced units, A = 1</td></tr><tr><td><code>K</code></td><td>real</td><td>anisotropy density</td><td>easy-axis anisotropy in reduced units, K = 1</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Method and runs</h2><span>reproducible</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Commit</th><th>Status</th><th>Manifest</th></tr></thead><tbody><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>b455b5223a82b3e752f3f258f0fde5c91d6ef7a6</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/llg-domain-wall-ee9359c6b117.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">Entrypoint: <code>cd numerics &amp;&amp; python3 -m llg_domain_wall.run --config llg_domain_wall/configs/llg_domain_wall.json</code></p>
+  </section>
+  
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/b455b5223a82b3e752f3f258f0fde5c91d6ef7a6/numerics/llg_domain_wall/model.py" target="_blank" rel="noopener">model.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/b455b5223a82b3e752f3f258f0fde5c91d6ef7a6/numerics/llg_domain_wall/llg.py" target="_blank" rel="noopener">llg.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/b455b5223a82b3e752f3f258f0fde5c91d6ef7a6/numerics/llg_domain_wall/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View llg.py excerpt</summary>
+  <pre class="formal-code"><code>&quot;&quot;&quot;Explicit RK4 integration of the reduced-unit Landau-Lifshitz-Gilbert equation.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from .model import analytic_profile, energy_per_area, fit_wall_width, initial_wall, normalize
+
+
+def relax_domain_wall(
+    n_cells: int,
+    length: float = 20.0,
+    delta0: float = 1.6,
+    dt: float = 0.005,
+    steps: int = 4000,
+    alpha: float = 0.5,
+) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Relax a 180-degree wall with exchange + easy-axis anisotropy only.
+
+    This is a reduced-unit 1D LLG pilot. Demagnetization, finite temperature,
+    and material-specific SI parameters are intentionally excluded.
+    &quot;&quot;&quot;
+    x, m = initial_wall(n_cells, length, delta0)
+    dx = float(x[1] - x[0])
+
+    def effective_field(state: np.ndarray) -&gt; np.ndarray:
+        field = np.zeros_like(state)
+        for component in range(3):
+            field[1:-1, component] = (
+                2.0
+                * (state[2:, component] - 2.0 * state[1:-1, component] + state[:-2, component])
+                / dx**2
+            )
+        field[:, 2] += 2.0 * state[:, 2]
+        return field
+
+    def derivative(state: np.ndarray) -&gt; np.ndarray:
+        field = effective_field(state)</code></pre></details>
+</section>
+
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Results</h2><span>sampled finite sizes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>case</th><th>Delta_fit</th><th>sigma</th><th>|Delta-1|</th><th>|sigma-4|</th><th>status</th></tr></thead><tbody><tr><td>N64-dt0.005</td><td>0.989626</td><td>3.98293</td><td>1.037e-02</td><td>1.707e-02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>N128-dt0.005</td><td>0.997631</td><td>3.99585</td><td>2.369e-03</td><td>4.149e-03</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>N256-dt0.001</td><td>0.999391</td><td>3.99897</td><td>6.088e-04</td><td>1.026e-03</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>N128-dt0.0025</td><td>0.997631</td><td>3.99585</td><td>2.369e-03</td><td>4.149e-03</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Validation</h2><span>independent axes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Against</th><th>Metric</th><th>Value</th><th>Tolerance</th><th>Status</th></tr></thead><tbody><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall width Delta=1</td><td>abs_delta_error</td><td>1.037e-02</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall energy sigma=4</td><td>abs_energy_error</td><td>1.707e-02</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic profile tanh(x-x0)</td><td>max_profile_deviation</td><td>7.745e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall width Delta=1</td><td>abs_delta_error</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall energy sigma=4</td><td>abs_energy_error</td><td>4.149e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic profile tanh(x-x0)</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall width Delta=1</td><td>abs_delta_error</td><td>6.088e-04</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall energy sigma=4</td><td>abs_energy_error</td><td>1.026e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic profile tanh(x-x0)</td><td>max_profile_deviation</td><td>4.801e-04</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall width Delta=1</td><td>abs_delta_error</td><td>2.369e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic wall energy sigma=4</td><td>abs_energy_error</td><td>4.149e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>analytic profile tanh(x-x0)</td><td>max_profile_deviation</td><td>1.932e-03</td><td>0.02</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>llg-domain-wall-ee9359c6b117</code></td><td>time-step convergence at N=128</td><td>max_delta_and_energy_change</td><td>0.000e+00</td><td>1e-06</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Reproduction</h2><span>analytic / formal comparison</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>REPRODUCTION</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>Analytic 180-degree domain wall benchmark</h3><p><b>Source:</b> <code>hubert-schafer-1998</code></p><p><b>Source:</b> <code>coey-2010</code></p><p><b>Source:</b> <code>gilbert-2004</code></p><p><b>Target:</b> analytic 180-degree wall: Delta = 1, sigma = 4, and tanh profile</p><p><b>Comparison:</b> <code>analytic</code> · abs_delta_and_energy_error · tolerance <code>0.02</code></p><ul class="formal-list"><li>reduced-unit 1D benchmark only</li><li>no demagnetization or material-specific units</li><li>not a source-reviewed paper reproduction</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Outputs</h2><span>content-addressed</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Path</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/llg_domain_wall/runs/llg-domain-wall-ee9359c6b117/cases.json</code></td><td><code>0bc33d45368b2417…</code></td></tr><tr><td><code>numerics/llg_domain_wall/runs/llg-domain-wall-ee9359c6b117/profiles.csv</code></td><td><code>de2454776621e017…</code></td></tr></tbody></table></div>
+  </section>
+  
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>Feedback</h2><span>claim-llg-domain-wall</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-llg-domain-wall%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fnumerics%2Fllg-domain-wall%2F%0AVersion%3A+v0.26.0%0ALanguage%3A+en%0AFeedback+ID%3A+claim-llg-domain-wall%0AClaim%3A+claim-llg-domain-wall%0ARuns%3A+llg-domain-wall-ee9359c6b117%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">Report an issue</a>
+  <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">Discuss this claim</a></p>
+</section>
+
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>Limitations</h2>
+      <ul class="formal-list"><li>one-dimensional and reduced-unit model</li><li>no demagnetization field or finite temperature</li><li>no SI material parameters or device geometry</li><li>numerical agreement is not a Lean proof</li><li>source review remains pending</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>What this page does not claim</b>
+      <p>Numerical agreement is not a Lean proof, source review is not complete, and no thermodynamic-limit or experimental claim is made.</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Formal links</h2><span>separate layer</span></div>
+    <ul class="formal-list"></ul>
+    <p><a class="formal-button" href="/formal/status/">formal status →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
