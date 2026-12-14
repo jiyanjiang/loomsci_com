@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.34.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.35.0">
 <script>
 window.MathJax = {
   tex: {
@@ -149,7 +149,7 @@ window.MathJax = {
 <article class="formal-def" id="def-ssh-chain-number-sector">
   <div class="formal-card-top"><span>定义</span><code>def-ssh-chain-number-sector</code></div>
   <div class="formal-prose"><p>对 $k\in\mathbb{C}$，$k$ 粒子扇区是 $2M+2$ 模 Fock 空间上总粒子数算符的本征空间：</p>
-<p>$\{\psi: N\psi=k\psi\}$。</p></div>
+<p>$\{\psi: \hat N\psi=k\psi\}$。</p></div>
   <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSHChainSpectrum.lean</code></div>
 </article>
 
@@ -169,12 +169,12 @@ window.MathJax = {
     <span class="formal-pill warn">待完成</span>
   </div>
   <div class="formal-prose"><p><strong>陈述。</strong> 统一 Fock Hamiltonian 保持每个粒子数扇区：</p>
-<p>$N\psi=k\psi\;\Rightarrow\;N(H_F\psi)=k(H_F\psi)$。</p></div>
+<p>$\hat N\psi=k\psi\;\Rightarrow\;\hat N(H_F\psi)=k(H_F\psi)$。</p></div>
   <div class="formal-card-foot">
     <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.sshChain_fock_preserves_number_sector</code></div></div></div>
     <div><b>文件</b> <code>LoomSciPhys/SSHChainSpectrum.lean</code></div>
   </div>
-  <details class="formal-details"><summary>假设与边界</summary><ul><li>统一链有 $2M+2$ 个格点。</li><li>$N$ 是总占据数算符。</li><li>$N\psi=k\psi$。</li></ul></details>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>统一链有 $2M+2$ 个格点。</li><li>$\hat N$ 是总占据数算符。</li><li>$\hat N\psi=k\psi$。</li></ul></details>
 </article>
 
 <article class="formal-theorem" id="thm-ssh-chain-fock-vacuum-zero">
@@ -241,7 +241,7 @@ window.MathJax = {
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>链有 $2M+2$ 格点，开边界条件。</li><li>外部跃迁 $v=0$。</li></ul></details>
 </article>
-</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>粒子数扇区。</strong> 由 $NH_F=H_FN$，把两边作用在 $N$ 的本征向量上，得到 $N(H_F\psi)=k(H_F\psi)$。</p>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>粒子数扇区。</strong> 由 $\hat N H_F=H_F\hat N$，把两边作用在 $\hat N$ 的本征向量上，得到 $\hat N(H_F\psi)=k(H_F\psi)$。</p>
 <p><strong>真空。</strong> 每一项都含湮灭算符，而所有湮灭算符都杀死 $|\varnothing\rangle$。</p>
 <p><strong>全占据态。</strong> 在 $|\mathrm{full}\rangle$ 上，$i\neq j$ 时 $c_i^\dagger c_j$ 为零，因为删除 $j$ 后 $i$ 仍被占据；$i=j$ 时 $H_{ii}=0$。</p>
 <p><strong>边缘子空间。</strong> 当 $v=0$ 时，唯一非零 hopping 都在非边缘格点之间。对边缘支撑态，非边缘湮灭算符将其杀死；边缘湮灭算符的系数为零。因此整个 Hamiltonian 在边缘子空间上为零。</p>

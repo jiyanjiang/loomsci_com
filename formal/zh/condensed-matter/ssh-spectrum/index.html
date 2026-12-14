@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.34.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.35.0">
 <script>
 window.MathJax = {
   tex: {
@@ -139,8 +139,8 @@ window.MathJax = {
 <li><code>cm-ssh-many-body</code> 的粒子数守恒；</li>
 <li><code>cm-ssh-chiral</code> 的手征/粒子-空穴层。</li>
 </ul></div></section><section class="formal-section" id="sec-physical-picture"><h2>物理图像</h2><div class="formal-prose"><p>四模 Fock 空间有 16 个态。总粒子数算符是对角的：</p>
-<p>$N|S\rangle=|S||S\rangle$。</p>
-<p>由于 $H_F$ 与 $N$ 对易，它不能混合不同占据数的态。因此 16 维矩阵按粒子数 $0,1,2,3,4$ 分成维数</p>
+<p>$\hat N|S\rangle=|S||S\rangle$。</p>
+<p>由于 $H_F$ 与 $\hat N$ 对易，它不能混合不同占据数的态。因此 16 维矩阵按粒子数 $0,1,2,3,4$ 分成维数</p>
 <p>$1,4,6,4,1$</p>
 <p>的块。</p>
 <p>真空 $|\varnothing\rangle$ 被每个 $c_i^\dagger c_j$ 湮灭，因为每个湮灭算符都杀死空态。因此真空总是零模。</p>
@@ -150,7 +150,7 @@ window.MathJax = {
 <article class="formal-def" id="def-ssh-fock-number-sector">
   <div class="formal-card-top"><span>定义</span><code>def-ssh-fock-number-sector</code></div>
   <div class="formal-prose"><p>对 $k\in\mathbb{C}$，定义 $k$ 粒子扇区为四模 Fock 空间上总粒子数算符的本征空间：</p>
-<p>$\{\psi: N\psi=k\psi\}$。</p></div>
+<p>$\{\psi: \hat N\psi=k\psi\}$。</p></div>
   <div class="formal-card-foot">Lean 文件：<code>LoomSciPhys/SSHSpectrum.lean</code></div>
 </article>
 
@@ -172,12 +172,12 @@ window.MathJax = {
     <span class="formal-pill warn">待完成</span>
   </div>
   <div class="formal-prose"><p><strong>陈述。</strong> 二次量子化 SSH Hamiltonian 保持每个粒子数扇区：</p>
-<p>$N\psi=k\psi\;\Rightarrow\;N(H_F\psi)=k(H_F\psi)$。</p></div>
+<p>$\hat N\psi=k\psi\;\Rightarrow\;\hat N(H_F\psi)=k(H_F\psi)$。</p></div>
   <div class="formal-card-foot">
     <div><b>Lean</b> <div class="formal-decl-wrap"><div class="formal-decl-scroll" tabindex="0" aria-label="Lean declarations, horizontally scrollable" title="可横向滚动查看全部 Lean 声明"><code>LoomSciPhys.secondQuantized_preserves_number_sector</code><code>LoomSciPhys.ssh_fock_preserves_number_sector</code></div></div></div>
     <div><b>文件</b> <code>LoomSciPhys/SSHSpectrum.lean</code></div>
   </div>
-  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四格点，开边界条件。</li><li>$N$ 是总占据数算符。</li><li>$N\psi=k\psi$。</li></ul></details>
+  <details class="formal-details"><summary>假设与边界</summary><ul><li>链有四格点，开边界条件。</li><li>$\hat N$ 是总占据数算符。</li><li>$\hat N\psi=k\psi$。</li></ul></details>
 </article>
 
 <article class="formal-theorem" id="thm-ssh-fock-vacuum-zero">
@@ -228,8 +228,8 @@ window.MathJax = {
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul><li>Fock 空间有四个模式。</li><li>$k$ 粒子扇区由基数为 $k$ 的 <code>Finset (Fin 4)</code> 索引。</li></ul></details>
 </article>
-</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>粒子数扇区。</strong> 由 $NH_F=H_FN$，把两边作用在 $N$ 的本征向量 $\psi$ 上，本征值为 $k$，得到</p>
-<p>$N(H_F\psi)=H_F(N\psi)=k(H_F\psi)$。</p>
+</section><section class="formal-section" id="sec-proof-sketches"><h2>证明思路</h2><div class="formal-prose"><p><strong>粒子数扇区。</strong> 由 $\hat N H_F=H_F\hat N$，把两边作用在 $\hat N$ 的本征向量 $\psi$ 上，本征值为 $k$，得到</p>
+<p>$\hat N(H_F\psi)=H_F(\hat N\psi)=k(H_F\psi)$。</p>
 <p>所以 $H_F\psi$ 仍在同一本征空间。</p>
 <p><strong>真空。</strong> $H_F$ 的每一项都含湮灭算符；所有湮灭算符都杀死 $|\varnothing\rangle$，所以每项为零。</p>
 <p><strong>全占据态。</strong> 在 $|\mathrm{full}\rangle$ 上，当 $i\neq j$ 时 $c_i^\dagger c_j$ 为零，因为删除 $j$ 后 $i$ 仍被占据，产生被阻塞。当 $i=j$ 时该项为 $h_{ii}c_i^\dagger c_i$，而 SSH 的 $h_{ii}=0$。所以整个求和为零。</p>
