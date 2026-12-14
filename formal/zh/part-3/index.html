@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>第三部分 — SSH 链：对称性、零模与二聚体分解 · LoomSci Formal</title>
+<meta name="description" content="从开链到统一长度，把单粒子直觉、手征对称性、零模计数和二聚体 Fock 块接成一条有限维证据链。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.33.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">C1 中文阅读版 · 第三部分</div>
+  <h1>第三部分 — SSH 链：对称性、零模与二聚体分解</h1>
+  <p class="formal-lead">从开链到统一长度，把单粒子直觉、手征对称性、零模计数和二聚体 Fock 块接成一条有限维证据链。</p>
+  <div class="formal-meta"><span>15 章</span><span>习题集 3</span><span>实验 3</span></div>
+</header>
+
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>C1 中文优先。</strong> 本部分从 SSH 开链走到统一偶数长度链，再把手征对称性、零模计数和二聚体 Fock 块连成一条有限维阅读路径。事实层只有一套，页面与教学实验使用同一组 ID。
+  </div>
+  <div class="formal-prose formal-book-prose"><h2>为什么从这里开始</h2>
+<p>第二部分把语言换成了费米子占据数，并完成了四格点 SSH 链的二次量子化。第三部分回到 SSH 链本身：先补上单粒子开链的直觉，再沿着有限维矩阵往下走，直到对称性、零模和局域二聚体块。</p>
+<p>这一部分仍然只使用有限模型。链长是 <code>2M + 2</code>，其中 <code>M</code> 是有限的非负整数。所有谱都是有限矩阵的谱；所有“零模”都指某个明确写出的有限维哈密顿量的零本征空间。</p>
+<pre><code>开链矩阵 -&gt; 手征对称性 -&gt; 粒子数扇区 -&gt; 统一偶数长度链
+         -&gt; 零模计数 -&gt; 二聚体谱 -&gt; 局域 Fock 块 -&gt; 算子分解</code></pre>
+<h2>阅读顺序</h2>
+<h3>1. SSH 开链与多体结构</h3>
+<ol>
+<li><a href="/formal/zh/condensed-matter/ssh/">SSH 开链</a>：四格点开链、手征算符 <code>Gamma = diag(1,-1,1,-1)</code>、谱关于零对称，以及 <code>v = 0</code> 的边缘零模。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-many-body/">SSH 多体结构</a>：二次量子化后的粒子数守恒和哈密顿量厄米性。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chiral/">SSH 多体手征与粒子-空穴对称</a>：Fock 空间中的手征对合、谱配对和反幺正粒子-空穴映射。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-spectrum/">SSH 多体谱结构</a>：粒子数扇区如何分块，以及哪些零模是平凡的真空/满态零模。</li>
+</ol>
+<h3>2. 统一偶数长度链</h3>
+<ol>
+<li><a href="/formal/zh/condensed-matter/ssh-six/">六格点 SSH 开链</a>：在统一构造之前，先看一个具体的六格点例子。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain/">统一偶数长度 SSH 开链</a>：<code>2M + 2</code> 格点、交替跃迁 <code>v, w, v, w, ..., v</code>、统一手征对称性与边缘零模。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-chiral/">统一多体手征与粒子-空穴对称</a>：把 <code>Gamma</code> 提升到 Fock 空间，得到 <code>U H_F U = -H_F</code> 和 <code>C(H_F psi) = -H_F(C psi)</code>。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-spectrum/">统一块谱与零模计数</a>：粒子数块、真空/满态零模，以及 <code>v = 0</code> 时四个边缘支持的基态零模。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-zero-modes/">精确单粒子零模维数</a>：证明 <code>v = 0</code>、<code>w != 0</code> 时每个单粒子零模只能支撑在两条边缘上，因此零模空间恰好二维。</li>
+</ol>
+<h3>3. 二聚体分解、Fock 块与可加性</h3>
+<ol>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-dimer-spectrum/">非零二聚体谱</a>：<code>v = 0</code> 时每个二聚体给出本征值 <code>+w</code> 和 <code>-w</code>，连同两条边缘零模组成完整单粒子谱。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-fock-dimer/">Fock 二聚体谱与张量积构件</a>：把二聚体的单粒子本征态提升到 Fock 空间。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-fock-dimer-block/">两粒子二聚体零模与局域 Fock 块</a>：补上满占据二聚体态这个零模，得到局域四态块谱 <code>0, w, -w, 0</code>。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-global-zero/">全局张量积零模</a>：每个二聚体可以空或满，边缘占据任意，给出 <code>2^(M+2)</code> 个闭二聚体零模。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-local-block/">局域 Fock 块谱与能量可加性</a>：整理局域块的谱和能量相加。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-chain-decomposition/">局部二聚体算子分解</a>：把 <code>v = 0</code> 哈密顿量写成独立二聚体块之和，并说明二次量子化保持有限和。</li>
+</ol>
+<h2>学完后应能</h2>
+<ul>
+<li>写出四格点和统一 <code>2M + 2</code> 格点开链的 SSH 哈密顿量；</li>
+<li>验证手征算符满足 <code>Gamma H Gamma = -H</code>，并解释谱配对；</li>
+<li>区分单粒子零模、Fock 一粒子扇区零模和边缘支持的基态零模；</li>
+<li>证明 <code>v = 0</code>、<code>w != 0</code> 时单粒子零模空间恰好二维；</li>
+<li>推导二聚体本征值 <code>±w</code>，以及局域二聚体 Fock 块的谱 <code>0, w, -w, 0</code>；</li>
+<li>说明 <code>2^(M+2)</code> 全局张量积零模家族与“完整零模空间”之间的区别；</li>
+<li>准确说明 <code>proved</code>、<code>statement_audit: passed</code>、<code>source_review_status</code> 和教学实验各自意味着什么。</li>
+</ul>
+<h2>练习与代码</h2>
+<ul>
+<li><a href="/formal/zh/part-3/problem-set-3/">习题集 3</a>：手征、谱配对、零模、二聚体 Fock 块与证据边界。</li>
+<li><a href="/formal/zh/part-3/lab-3/">实验 3</a>：用 <code>numerics/ssh_chain_lab/spectrum.py</code> 检查六格点谱、手征残差、零模计数、边缘权重和局域二聚体块。</li>
+</ul>
+<p>实验 3 是教学实验，不是 numerical claim。它不产生 run manifest，也不改变 <code>formal_status</code>、<code>numerical_status</code>、<code>source_review_status</code> 或 <code>evidence_status</code>。</p>
+<h2>与前后部分的关系</h2>
+<p>第一部分给出自旋的有限维矩阵语言；第二部分给出占据数、CAR 和二次量子化；第三部分把这些工具用在一个完整的 SSH 链族上，得到手征对称性、零模计数和二聚体块的明确边界。</p>
+<p>这一部分结束时仍然没有证明所有全局乘积态的张量积分解和全局能量可加性；这些是后续形式化目标，不能把局域块和算子分解写成已经完成的全局定理。</p>
+<h2>边界</h2>
+<ul>
+<li>只讨论开边界、有限链长 <code>2M + 2</code>；不取热力学极限。</li>
+<li>手征对称性和谱配对不推出体-边对应或绕数。</li>
+<li><code>v = 0</code> 的边缘零模是有限矩阵陈述；四格点例子在 <code>v</code> 和 <code>w</code> 都非零时没有零模。</li>
+<li><code>2^(M+2)</code> 是已证明的闭二聚体零模家族大小，不是对完整 Fock 零模空间的声称。</li>
+<li>局域二聚体块谱和算子分解不等于全局乘积态定理。</li>
+<li>这些机制来源的 <code>source_review_status</code> 仍为 <code>pending</code>；<code>proved</code> 不是 <code>confirmed</code>，<code>statement_audit: passed</code> 不是物理确认。</li>
+<li>实验 3 的数值输出只检查模型内代数关系，不是材料参数或实验结论。</li>
+</ul></div>
+  <section class="formal-section" id="ssh-foundations">
+    <div class="formal-section-head"><h2>SSH 开链与多体结构</h2><span>4 章</span></div>
+    <div class="formal-chapter-grid">
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh/">
+  <div class="formal-card-top"><span>第 04 章</span><span>第三部分</span></div>
+  <h3>SSH 开链</h3>
+  <p>四格点二聚化跃迁、手征对称性与有限链零模</p>
+  <div class="formal-card-stats">
+    <span>5 个定理编号</span>
+    <span>6 个 Lean 声明</span>
+    <span>14 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-many-body/">
+  <div class="formal-card-top"><span>第 08 章</span><span>第三部分</span></div>
+  <h3>SSH 多体结构</h3>
+  <p>二次量子化链的粒子数守恒与 Hermiticity</p>
+  <div class="formal-card-stats">
+    <span>2 个定理编号</span>
+    <span>4 个 Lean 声明</span>
+    <span>13 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chiral/">
+  <div class="formal-card-top"><span>第 09 章</span><span>第三部分</span></div>
+  <h3>SSH 多体手征与粒子-空穴对称</h3>
+  <p>Fock 空间对合、谱配对与反幺正共轭</p>
+  <div class="formal-card-stats">
+    <span>5 个定理编号</span>
+    <span>8 个 Lean 声明</span>
+    <span>17 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-spectrum/">
+  <div class="formal-card-top"><span>第 10 章</span><span>第三部分</span></div>
+  <h3>SSH 多体谱结构</h3>
+  <p>粒子数扇区、扇区维数与基本零模</p>
+  <div class="formal-card-stats">
+    <span>4 个定理编号</span>
+    <span>7 个 Lean 声明</span>
+    <span>15 分钟</span>
+  </div>
+</a>
+</div>
+  </section><section class="formal-section" id="ssh-unified">
+    <div class="formal-section-head"><h2>统一偶数长度链：对称性、谱与零模</h2><span>5 章</span></div>
+    <div class="formal-chapter-grid">
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-six/">
+  <div class="formal-card-top"><span>第 11 章</span><span>第三部分</span></div>
+  <h3>六格点 SSH 开链</h3>
+  <p>有限链扩展、Fock 提升与边缘零模</p>
+  <div class="formal-card-stats">
+    <span>7 个定理编号</span>
+    <span>7 个 Lean 声明</span>
+    <span>18 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain/">
+  <div class="formal-card-top"><span>第 12 章</span><span>第三部分</span></div>
+  <h3>统一偶数长度 SSH 开链</h3>
+  <p>$2M+2$ 格点的单一构造、Fock 提升与边缘模</p>
+  <div class="formal-card-stats">
+    <span>8 个定理编号</span>
+    <span>8 个 Lean 声明</span>
+    <span>20 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-chiral/">
+  <div class="formal-card-top"><span>第 13 章</span><span>第三部分</span></div>
+  <h3>统一多体手征与粒子-空穴对称</h3>
+  <p>$2M+2$ 格点的手征对合、谱配对与反幺正共轭</p>
+  <div class="formal-card-stats">
+    <span>5 个定理编号</span>
+    <span>6 个 Lean 声明</span>
+    <span>18 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-spectrum/">
+  <div class="formal-card-top"><span>第 14 章</span><span>第三部分</span></div>
+  <h3>统一块谱与零模计数</h3>
+  <p>粒子数扇区、真空/全占据零模与 $v=0$ 边缘零子空间</p>
+  <div class="formal-card-stats">
+    <span>5 个定理编号</span>
+    <span>5 个 Lean 声明</span>
+    <span>17 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-zero-modes/">
+  <div class="formal-card-top"><span>第 15 章</span><span>第三部分</span></div>
+  <h3>精确一粒子零模维数</h3>
+  <p>为什么 $v=0$ 统一链恰好有两个零模</p>
+  <div class="formal-card-stats">
+    <span>2 个定理编号</span>
+    <span>2 个 Lean 声明</span>
+    <span>15 分钟</span>
+  </div>
+</a>
+</div>
+  </section><section class="formal-section" id="ssh-dimer">
+    <div class="formal-section-head"><h2>二聚体分解、Fock 块与可加性</h2><span>6 章</span></div>
+    <div class="formal-chapter-grid">
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-dimer-spectrum/">
+  <div class="formal-card-top"><span>第 16 章</span><span>第三部分</span></div>
+  <h3>统一链的非零二聚体谱</h3>
+  <p>$v=0$ 时精确的 $w$ 与 $-w$ 本征对</p>
+  <div class="formal-card-stats">
+    <span>2 个定理编号</span>
+    <span>2 个 Lean 声明</span>
+    <span>13 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-fock-dimer/">
+  <div class="formal-card-top"><span>第 17 章</span><span>第三部分</span></div>
+  <h3>Fock 二聚体谱与张量积构件</h3>
+  <p>能量为 $w$ 与 $-w$ 的一粒子二聚体激发</p>
+  <div class="formal-card-stats">
+    <span>2 个定理编号</span>
+    <span>2 个 Lean 声明</span>
+    <span>13 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-fock-dimer-block/">
+  <div class="formal-card-top"><span>第 18 章</span><span>第三部分</span></div>
+  <h3>两粒子二聚体零模与局域 Fock 块</h3>
+  <p>补全 $v=0$ 时四态二聚体块</p>
+  <div class="formal-card-stats">
+    <span>1 个定理编号</span>
+    <span>1 个 Lean 声明</span>
+    <span>13 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-global-zero/">
+  <div class="formal-card-top"><span>第 19 章</span><span>第三部分</span></div>
+  <h3>全局张量积零模</h3>
+  <p>二聚体封闭占据态与零能可加性</p>
+  <div class="formal-card-stats">
+    <span>1 个定理编号</span>
+    <span>1 个 Lean 声明</span>
+    <span>15 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-local-block/">
+  <div class="formal-card-top"><span>第 20 章</span><span>第三部分</span></div>
+  <h3>局域 Fock 块谱与能量可加性</h3>
+  <p>完整的 $0,w,-w,0$ 二聚体块</p>
+  <div class="formal-card-stats">
+    <span>1 个定理编号</span>
+    <span>1 个 Lean 声明</span>
+    <span>13 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-decomposition/">
+  <div class="formal-card-top"><span>第 21 章</span><span>第三部分</span></div>
+  <h3>局部二聚体算子分解</h3>
+  <p>把 $v=0$ Hamiltonian 写成独立二聚体块之和</p>
+  <div class="formal-card-stats">
+    <span>2 个定理编号</span>
+    <span>2 个 Lean 声明</span>
+    <span>14 分钟</span>
+  </div>
+</a>
+</div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>练习与代码</h2><span>C1 教学层</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/part-3/problem-set-3/">
+        <div class="formal-card-top"><span>习题集 3</span><span>C1 中文</span></div>
+        <h3>SSH 链、对称性、零模与二聚体分解</h3>
+        <p>手征配对、零模计数、二聚体 Fock 块与证据边界。</p>
+        <div class="formal-card-stats"><span>5 个问题</span><span>三层难度</span><span>提示</span></div>
+      </a>
+      <a class="formal-chapter-card" href="/formal/zh/part-3/lab-3/">
+        <div class="formal-card-top"><span>实验 3</span><span>教学实验</span></div>
+        <h3>SSH 链的谱、零模与手征检查</h3>
+        <p>运行六格点谱、手征残差、零模计数和局域 Fock 块实验。</p>
+        <div class="formal-card-stats"><span>6 个格点</span><span>64 个 Fock 态</span><span>不是 claim</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>本部分检验什么</h2>
+      <ul class="formal-list">
+        <li>手征残差和谱配对是否在有限矩阵中成立；</li>
+        <li>零模计数和边缘局域化是否一致；</li>
+        <li>二聚体谱与局域 Fock 块是否分清单粒子和多体；</li>
+        <li>教学实验是否明确不冒充 numerical claim。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>边界</b>
+      <p>本部分不建立热力学极限、绕数或体-边对应，也不声称所有全局乘积态的张量积分解和能量可加性已经证明；机制来源审阅仍为 pending。</p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

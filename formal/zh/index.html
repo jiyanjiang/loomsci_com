@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.32.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.33.0">
 <script>
 window.MathJax = {
   tex: {
@@ -101,7 +101,7 @@ window.MathJax = {
   <div class="formal-kicker">LOOMSCI · FORMAL · 中文版</div>
   <h1>凝聚态与磁学形式化讲义</h1>
   <p class="formal-lead">从自旋代数开始，一本可以运行、可以检查的中文凝聚态讲义。这里展示已经形式化的定义、定理、机制卡和 Lean 对应关系。</p>
-  <div class="formal-meta"><span>C1 中文完整版</span><span>内容日期 2026-12-12</span><span>站点 v0.32.0</span></div>
+  <div class="formal-meta"><span>C1 中文完整版</span><span>内容日期 2026-12-12</span><span>站点 v0.33.0</span></div>
 </header>
 
 <main class="formal-main">
@@ -131,10 +131,15 @@ window.MathJax = {
     <p><a class="formal-button" href="/formal/zh/part-2/">进入第二部分阅读版 →</a></p>
   </section>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → 二聚体 → 三角形</span></div>
+    <div class="formal-section-head"><h2>第三部分教学层</h2><span>SSH / Symmetry</span></div>
+    <p>从 SSH 开链走到统一偶数长度链，再检查手征对称性、零模计数和二聚体 Fock 块，配习题集 3 和实验 3。</p>
+    <p><a class="formal-button" href="/formal/zh/part-3/">进入第三部分阅读版 →</a></p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → Fock → SSH</span></div>
     <div class="formal-chapter-grid">
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/spin/">
-  <div class="formal-card-top"><span>第 01 章</span><span>自旋与磁性</span></div>
+  <div class="formal-card-top"><span>第 01 章</span><span>第一部分</span></div>
   <h3>自旋代数</h3>
   <p>自旋-1/2、Pauli 矩阵与两自旋单态/三重态</p>
   <div class="formal-card-stats">
@@ -145,7 +150,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/heisenberg-dimer/">
-  <div class="formal-card-top"><span>第 02 章</span><span>自旋与磁性</span></div>
+  <div class="formal-card-top"><span>第 02 章</span><span>第一部分</span></div>
   <h3>Heisenberg 二聚体</h3>
   <p>交换耦合、单态/三重态劈裂与两自旋谱</p>
   <div class="formal-card-stats">
@@ -156,7 +161,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/three-spin-heisenberg/">
-  <div class="formal-card-top"><span>第 03 章</span><span>自旋与磁性</span></div>
+  <div class="formal-card-top"><span>第 03 章</span><span>第一部分</span></div>
   <h3>三自旋 Heisenberg 三角形</h3>
   <p>对称三角形、四重态/双重态谱与反铁磁偏好</p>
   <div class="formal-card-stats">
@@ -167,7 +172,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh/">
-  <div class="formal-card-top"><span>第 04 章</span><span>拓扑与有限链</span></div>
+  <div class="formal-card-top"><span>第 04 章</span><span>第三部分</span></div>
   <h3>SSH 开链</h3>
   <p>四格点二聚化跃迁、手征对称性与有限链零模</p>
   <div class="formal-card-stats">
@@ -178,7 +183,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/fock-car/">
-  <div class="formal-card-top"><span>第 05 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 05 章</span><span>第二部分</span></div>
   <h3>两模 Fock 空间与 CAR</h3>
   <p>有限占据基、产生/湮灭算符与正则反交换关系</p>
   <div class="formal-card-stats">
@@ -189,7 +194,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/fock-n/">
-  <div class="formal-card-top"><span>第 06 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 06 章</span><span>第二部分</span></div>
   <h3>N 模 Fock 空间与 CAR</h3>
   <p>任意有限 N 的占据基、费米子符号与正则反交换关系</p>
   <div class="formal-card-stats">
@@ -200,7 +205,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-second-quantized/">
-  <div class="formal-card-top"><span>第 07 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 07 章</span><span>第二部分</span></div>
   <h3>SSH 二次量子化</h3>
   <p>把四格点单粒子链提升到有限 Fock 空间</p>
   <div class="formal-card-stats">
@@ -211,7 +216,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-many-body/">
-  <div class="formal-card-top"><span>第 08 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 08 章</span><span>第三部分</span></div>
   <h3>SSH 多体结构</h3>
   <p>二次量子化链的粒子数守恒与 Hermiticity</p>
   <div class="formal-card-stats">
@@ -222,7 +227,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chiral/">
-  <div class="formal-card-top"><span>第 09 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 09 章</span><span>第三部分</span></div>
   <h3>SSH 多体手征与粒子-空穴对称</h3>
   <p>Fock 空间对合、谱配对与反幺正共轭</p>
   <div class="formal-card-stats">
@@ -233,7 +238,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-spectrum/">
-  <div class="formal-card-top"><span>第 10 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 10 章</span><span>第三部分</span></div>
   <h3>SSH 多体谱结构</h3>
   <p>粒子数扇区、扇区维数与基本零模</p>
   <div class="formal-card-stats">
@@ -244,7 +249,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-six/">
-  <div class="formal-card-top"><span>第 11 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 11 章</span><span>第三部分</span></div>
   <h3>六格点 SSH 开链</h3>
   <p>有限链扩展、Fock 提升与边缘零模</p>
   <div class="formal-card-stats">
@@ -255,7 +260,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain/">
-  <div class="formal-card-top"><span>第 12 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 12 章</span><span>第三部分</span></div>
   <h3>统一偶数长度 SSH 开链</h3>
   <p>$2M+2$ 格点的单一构造、Fock 提升与边缘模</p>
   <div class="formal-card-stats">
@@ -266,7 +271,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-chiral/">
-  <div class="formal-card-top"><span>第 13 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 13 章</span><span>第三部分</span></div>
   <h3>统一多体手征与粒子-空穴对称</h3>
   <p>$2M+2$ 格点的手征对合、谱配对与反幺正共轭</p>
   <div class="formal-card-stats">
@@ -277,7 +282,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-spectrum/">
-  <div class="formal-card-top"><span>第 14 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 14 章</span><span>第三部分</span></div>
   <h3>统一块谱与零模计数</h3>
   <p>粒子数扇区、真空/全占据零模与 $v=0$ 边缘零子空间</p>
   <div class="formal-card-stats">
@@ -288,7 +293,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-zero-modes/">
-  <div class="formal-card-top"><span>第 15 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 15 章</span><span>第三部分</span></div>
   <h3>精确一粒子零模维数</h3>
   <p>为什么 $v=0$ 统一链恰好有两个零模</p>
   <div class="formal-card-stats">
@@ -299,7 +304,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-dimer-spectrum/">
-  <div class="formal-card-top"><span>第 16 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 16 章</span><span>第三部分</span></div>
   <h3>统一链的非零二聚体谱</h3>
   <p>$v=0$ 时精确的 $w$ 与 $-w$ 本征对</p>
   <div class="formal-card-stats">
@@ -310,7 +315,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-fock-dimer/">
-  <div class="formal-card-top"><span>第 17 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 17 章</span><span>第三部分</span></div>
   <h3>Fock 二聚体谱与张量积构件</h3>
   <p>能量为 $w$ 与 $-w$ 的一粒子二聚体激发</p>
   <div class="formal-card-stats">
@@ -321,7 +326,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-fock-dimer-block/">
-  <div class="formal-card-top"><span>第 18 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 18 章</span><span>第三部分</span></div>
   <h3>两粒子二聚体零模与局域 Fock 块</h3>
   <p>补全 $v=0$ 时四态二聚体块</p>
   <div class="formal-card-stats">
@@ -332,7 +337,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-global-zero/">
-  <div class="formal-card-top"><span>第 19 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 19 章</span><span>第三部分</span></div>
   <h3>全局张量积零模</h3>
   <p>二聚体封闭占据态与零能可加性</p>
   <div class="formal-card-stats">
@@ -343,7 +348,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-local-block/">
-  <div class="formal-card-top"><span>第 20 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 20 章</span><span>第三部分</span></div>
   <h3>局域 Fock 块谱与能量可加性</h3>
   <p>完整的 $0,w,-w,0$ 二聚体块</p>
   <div class="formal-card-stats">
@@ -354,7 +359,7 @@ window.MathJax = {
 </a>
 
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-chain-decomposition/">
-  <div class="formal-card-top"><span>第 21 章</span><span>多体基础</span></div>
+  <div class="formal-card-top"><span>第 21 章</span><span>第三部分</span></div>
   <h3>局部二聚体算子分解</h3>
   <p>把 $v=0$ Hamiltonian 写成独立二聚体块之和</p>
   <div class="formal-card-stats">

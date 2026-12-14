@@ -1,7 +1,7 @@
 {
   "site": "LoomSci Formal",
   "stage": "C1 Chinese edition + fact layer + numerical evidence",
-  "version": "v0.32.0",
+  "version": "v0.33.0",
   "content_updated_at": "2026-12-13",
   "chapters": 21,
   "theorems": 80,
@@ -16,8 +16,8 @@
     "Quot.sound"
   ],
   "source_review_status": "reviewed (target numerical sources); pending (mechanisms)",
-  "artifact": "loomsciformal-lean-v0.32.0.tar.gz",
-  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.32.0/loomsciformal-lean-v0.32.0.tar.gz",
-  "numerical_artifact": "loomsciformal-numerics-v0.32.0.tar.gz",
-  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.32.0/loomsciformal-numerics-v0.32.0.tar.gz"
+  "artifact": "loomsciformal-lean-v0.33.0.tar.gz",
+  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.33.0/loomsciformal-lean-v0.33.0.tar.gz",
+  "numerical_artifact": "loomsciformal-numerics-v0.33.0.tar.gz",
+  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.33.0/loomsciformal-numerics-v0.33.0.tar.gz"
 }
