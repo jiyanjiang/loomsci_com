@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>第二部分 — 费米子与 Fock 空间 · LoomSci Formal</title>
+<meta name="description" content="从占据数出发，把单粒子链提升到有限多体空间。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.31.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">C1 中文阅读版 · 第二部分</div>
+  <h1>第二部分 — 费米子与 Fock 空间</h1>
+  <p class="formal-lead">从占据数出发，把单粒子链提升到有限多体空间。</p>
+  <div class="formal-meta"><span>3 章</span><span>习题集 2</span><span>实验 2</span></div>
+</header>
+
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>C1 中文优先。</strong> 本部分从占据数出发，进入有限 Fock 空间和 SSH 二次量子化。事实层只有一套，页面与数值证据使用同一组 ID。
+  </div>
+  <div class="formal-prose formal-book-prose"><h2>为什么从这里开始</h2>
+<p>第一部分处理的是自旋的有限维代数。第二部分换一种“粒子”语言：我们不直接写多体波函数，而是写每个模式占据几个费米子。</p>
+<p>两模 Fock 空间只有四个态；四模 Fock 空间有十六个态。维度仍然很小，但已经足以练习：</p>
+<pre><code>占据基 -&gt; 产生/湮灭算符 -&gt; CAR -&gt; 粒子数扇区 -&gt; 二次量子化哈密顿量</code></pre>
+<p>这也是 SSH 链从单粒子问题进入多体问题的入口。</p>
+<h2>阅读顺序</h2>
+<ol>
+<li><a href="/formal/zh/condensed-matter/fock-car/">两模 Fock 空间与 CAR</a>：占据基、费米子符号、产生/湮灭算符和正则反交换关系。</li>
+<li><a href="/formal/zh/condensed-matter/fock-n/">N 模 Fock 空间与 CAR</a>：任意有限 N 的占据基、粒子数扇区和一般 CAR。</li>
+<li><a href="/formal/zh/condensed-matter/ssh-second-quantized/">SSH 二次量子化</a>：把四格点单粒子链提升到有限 Fock 空间。</li>
+</ol>
+<p>这三章仍然坚持有限维、可检查。它们不引入热力学极限、场论或连续场。</p>
+<h2>学完后应能</h2>
+<ul>
+<li>写出两模和 N 模 Fock 空间的占据基；</li>
+<li>计算产生/湮灭算符的矩阵元与费米子符号；</li>
+<li>验证 CAR；</li>
+<li>区分粒子数扇区；</li>
+<li>把单粒子 SSH 哈密顿量提升为 Fock 哈密顿量；</li>
+<li>检查一粒子扇区是否回到单粒子谱；</li>
+<li>说明 <code>proved</code>、<code>statement_audit</code> 和来源审阅各自意味着什么。</li>
+</ul>
+<h2>练习与代码</h2>
+<ul>
+<li><a href="/formal/zh/part-2/problem-set-2/">习题集 2</a>：CAR、粒子数、二次量子化和谱比较。</li>
+<li><a href="/formal/zh/part-2/lab-2/">实验 2</a>：用 <code>numerics/fock_space/car.py</code> 构造占据基、验证 CAR，并检查 SSH 的一粒子扇区。</li>
+</ul>
+<p>实验 2 是教学实验，不是数值 claim。它不产生 run manifest，也不改变任何状态轴。</p>
+<h2>与前后部分的关系</h2>
+<p>第一部分的自旋代数提供有限维矩阵语言；第二部分把语言换成费米子占据数；第三部分会继续处理 SSH 链的对称性、谱和零模。</p>
+<h2>边界</h2>
+<p>这一部分是有限维的，来源审阅仍为 pending。CAR 和二次量子化的 Lean 陈述经过 kernel 检查，但物理解释不是确认声明。数值一致只说明模型内的代数关系成立。</p></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>章节目录</h2><span>按顺序阅读</span></div>
+    <div class="formal-chapter-grid">
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/fock-car/">
+  <div class="formal-card-top"><span>第 05 章</span><span>多体基础</span></div>
+  <h3>两模 Fock 空间与 CAR</h3>
+  <p>有限占据基、产生/湮灭算符与正则反交换关系</p>
+  <div class="formal-card-stats">
+    <span>5 个定理编号</span>
+    <span>5 个 Lean 声明</span>
+    <span>14 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/fock-n/">
+  <div class="formal-card-top"><span>第 06 章</span><span>多体基础</span></div>
+  <h3>N 模 Fock 空间与 CAR</h3>
+  <p>任意有限 N 的占据基、费米子符号与正则反交换关系</p>
+  <div class="formal-card-stats">
+    <span>6 个定理编号</span>
+    <span>6 个 Lean 声明</span>
+    <span>16 分钟</span>
+  </div>
+</a>
+
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/ssh-second-quantized/">
+  <div class="formal-card-top"><span>第 07 章</span><span>多体基础</span></div>
+  <h3>SSH 二次量子化</h3>
+  <p>把四格点单粒子链提升到有限 Fock 空间</p>
+  <div class="formal-card-stats">
+    <span>3 个定理编号</span>
+    <span>4 个 Lean 声明</span>
+    <span>15 分钟</span>
+  </div>
+</a>
+</div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>练习与代码</h2><span>C1 教学层</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/part-2/problem-set-2/">
+        <div class="formal-card-top"><span>习题集 2</span><span>C1 中文</span></div>
+        <h3>费米子、Fock 空间与 SSH</h3>
+        <p>CAR、粒子数、二次量子化与谱比较。</p>
+        <div class="formal-card-stats"><span>5 个问题</span><span>三层难度</span><span>提示</span></div>
+      </a>
+      <a class="formal-chapter-card" href="/formal/zh/part-2/lab-2/">
+        <div class="formal-card-top"><span>实验 2</span><span>教学实验</span></div>
+        <h3>Fock 空间与 SSH 二次量子化</h3>
+        <p>构造占据基、验证 CAR，并检查一粒子扇区。</p>
+        <div class="formal-card-stats"><span>4 个模式</span><span>16 个态</span><span>不是 claim</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>本部分检验什么</h2>
+      <ul class="formal-list">
+        <li>占据基与费米子符号是否一致；</li>
+        <li>CAR 是否在有限矩阵中成立；</li>
+        <li>一粒子扇区是否回到单粒子 SSH 谱；</li>
+        <li>教学实验是否明确不冒充 numerical claim。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>边界</b>
+      <p>本部分不建立热力学极限，不引入材料参数，也不改变来源审阅状态。</p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

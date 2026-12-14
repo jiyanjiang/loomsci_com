@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>习题集 2 — 费米子、Fock 空间与 SSH · LoomSci Formal</title>
+<meta name="description" content="从占据数走到 CAR，再走到二次量子化谱。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.31.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">C1 中文阅读版 · 习题集 2</div>
+  <h1>习题集 2 — 费米子、Fock 空间与 SSH</h1>
+  <p class="formal-lead">从占据数走到 CAR，再走到二次量子化谱。</p>
+  <div class="formal-meta"><span>C1 中文优先</span><span>派生英文视图</span><span>source review pending</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/part-1/">← 第一部分</a>
+    <a href="/formal/zh/condensed-matter/">中文章节</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+  </div>
+  <div class="formal-prose formal-book-prose"><h2>说明</h2>
+<p>第 1–3 题是纸笔推导；第 4 题使用教学实验；第 5 题阅读形式化状态，不做数值计算。</p>
+<p>可以参考：</p>
+<ul>
+<li><a href="/formal/zh/condensed-matter/fock-car/">两模 Fock 空间与 CAR</a></li>
+<li><a href="/formal/zh/condensed-matter/fock-n/">N 模 Fock 空间与 CAR</a></li>
+<li><a href="/formal/zh/condensed-matter/ssh-second-quantized/">SSH 二次量子化</a></li>
+</ul>
+<h2>第 1 题 — 检查：两模 CAR</h2>
+<p>取两模占据基</p>
+<pre><code>|00&gt;, |10&gt;, |01&gt;, |11&gt;</code></pre>
+<p>其中第一个数字表示模式 0，第二个数字表示模式 1。</p>
+<ol>
+<li>写出 <code>a_0</code>、<code>a_1</code> 和它们的伴随在四个基态上的作用。</li>
+<li>说明为什么 <code>a_0 a_1 |11&gt;</code> 与 <code>a_1 a_0 |11&gt;</code> 相差一个负号。</li>
+<li>验证 <code>{a_i, a_j^dagger} = delta_ij</code>。</li>
+<li>验证 <code>{a_i, a_j} = 0</code>。</li>
+</ol>
+<h2>第 2 题 — 推导：N 模维度与粒子数</h2>
+<p>对 <code>N</code> 个费米模式：</p>
+<ol>
+<li>说明 Fock 空间维数是 <code>2^N</code>；</li>
+<li>写出粒子数算符 <code>N_hat = sum_i a_i^dagger a_i</code>；</li>
+<li>说明为什么 <code>N_hat</code> 与每个 <code>a_i</code>、<code>a_i^dagger</code> 的交换关系会导致粒子数扇区；</li>
+<li>对 <code>N = 4</code>，列出粒子数为 <code>0, 1, 2, 3, 4</code> 的扇区维度。</li>
+</ol>
+<h2>第 3 题 — 推导：二次量子化</h2>
+<p>设单粒子哈密顿量为 <code>h</code>。定义</p>
+<pre><code>H_F = sum_{i,j} h_ij a_i^dagger a_j。</code></pre>
+<ol>
+<li>说明为什么 <code>H_F</code> 保持粒子数；</li>
+<li>写出 <code>H_F</code> 在一粒子扇区上的矩阵；</li>
+<li>证明一粒子扇区的本征值与单粒子 <code>h</code> 的本征值相同；</li>
+<li>对四格点 SSH 链，写出 <code>h</code> 的非零矩阵元。</li>
+</ol>
+<h2>第 4 题 — 计算：Fock 谱</h2>
+<p>运行教学实验：</p>
+<pre><code>cd numerics
+make run-fock</code></pre>
+<p>记录：</p>
+<ol>
+<li>四模 Fock 空间的维数；</li>
+<li>CAR 残差；</li>
+<li>单粒子 SSH 谱；</li>
+<li>Fock 一粒子扇区谱；</li>
+<li>两者是否一致。</li>
+</ol>
+<p>解释为什么一粒子扇区只包含单粒子信息，而完整 Fock 空间还包含多粒子扇区。</p>
+<h2>第 5 题 — 阅读：形式化与来源边界</h2>
+<p>打开<a href="/formal/zh/status/">形式化状态页</a>，查看一条 CAR 或二次量子化定理。</p>
+<p>回答：</p>
+<ol>
+<li><code>formal_status: proved</code> 是什么意思？</li>
+<li><code>statement_audit: passed</code> 是什么意思？</li>
+<li>为什么 <code>source_review_status</code> 仍是 <code>pending</code>？</li>
+<li>数值谱与单粒子谱一致，是 Lean 证明、物理确认，还是两者都不是？</li>
+<li>如果要声称“这个模型描述某种真实材料”，还缺什么？</li>
+</ol>
+<h2>提示</h2>
+<ul>
+<li>费米子符号由被跳过的占据模式数决定。</li>
+<li>一粒子扇区可以取基 <code>|1000&gt;, |0100&gt;, |0010&gt;, |0001&gt;</code>。</li>
+<li>SSH 的单粒子矩阵是实对称三对角矩阵。</li>
+<li><code>H_F</code> 的一粒子扇区应当与单粒子 <code>h</code> 完全相同。</li>
+</ul>
+<h2>这份习题集不证明什么</h2>
+<p>这些练习检查有限维代数、CAR 和二次量子化的矩阵实现。它们不建立热力学极限、材料参数或实验结论，也不改变任何来源审阅状态。</p></div>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
