@@ -1,7 +1,7 @@
 {
   "site": "LoomSci Formal",
-  "stage": "C1 Chinese edition + fact layer + numerical evidence",
-  "version": "v0.37.0",
+  "stage": "C1 Chinese edition + fact layer + numerical evidence + knowledge cards",
+  "version": "v0.38.0",
   "content_updated_at": "2026-12-14",
   "chapters": 21,
   "theorems": 80,
@@ -10,6 +10,7 @@
   "numerical_claims": 5,
   "numerical_runs": 5,
   "reproductions": 5,
+  "knowledge_cards": 3,
   "axioms": [
     "propext",
     "Classical.choice",
@@ -17,8 +18,8 @@
   ],
   "notation_version": "v0.1.1",
   "source_review_status": "reviewed (target numerical sources); pending (mechanisms)",
-  "artifact": "loomsciformal-lean-v0.37.0.tar.gz",
-  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.37.0/loomsciformal-lean-v0.37.0.tar.gz",
-  "numerical_artifact": "loomsciformal-numerics-v0.37.0.tar.gz",
-  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.37.0/loomsciformal-numerics-v0.37.0.tar.gz"
+  "artifact": "loomsciformal-lean-v0.38.0.tar.gz",
+  "artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.38.0/loomsciformal-lean-v0.38.0.tar.gz",
+  "numerical_artifact": "loomsciformal-numerics-v0.38.0.tar.gz",
+  "numerical_artifact_url": "https://github.com/jiyanjiang/loomsciformal/releases/download/v0.38.0/loomsciformal-numerics-v0.38.0.tar.gz"
 }
