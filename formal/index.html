@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>选择语言 · LoomSci Formal</title>
-<meta name="description" content="LoomSci Formal 中文版与 agent 数据入口。">
+<title>Formal Condensed Matter and Magnetism · LoomSci Formal</title>
+<meta name="description" content="Project portal.">
 <meta name="loomsci-agent-entry" content="/formal/llms.txt">
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.29.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.30.0">
 <script>
 window.MathJax = {
   tex: {
@@ -100,44 +100,48 @@ window.MathJax = {
 <header class="formal-header">
   <div class="formal-kicker">LOOMSCI · FORMAL</div>
   <h1>LoomSci Formal</h1>
-  <p class="formal-lead">选择阅读语言。中文为 C1 人类完整版；英文提供 E1 Part I 阅读试点与 E0 全量预览。</p>
-  <div class="formal-meta"><span>C1 中文版</span><span>E1 Part I pilot</span><span>E0 agent data</span><span>Lean verified</span></div>
+  <p class="formal-lead">A formal and numerical knowledge base for finite condensed matter and magnetism.</p>
+  <div class="formal-meta"><span>21 chapters</span><span>80 theorem IDs</span><span>104 Lean declarations</span><span>4 numerical models</span></div>
 </header>
 
 <main class="formal-main">
-  <div class="formal-chapter-grid">
-    <a class="formal-chapter-card" href="/formal/zh/">
-      <div class="formal-card-top"><span>中文</span><span>C1 人类完整版</span></div>
-      <h3>凝聚态与磁学形式化讲义</h3>
-      <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
-      <div class="formal-card-stats"><span>21 章</span><span>80 个定理</span><span>104 个 Lean 声明</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/book/">
-      <div class="formal-card-top"><span>English</span><span>E1 Part I pilot</span></div>
-      <h3>Spins and finite systems</h3>
-      <p>Three reading chapters with Problem Set 1 and a teaching lab. The first English reading-edition pilot.</p>
-      <div class="formal-card-stats"><span>3 chapters</span><span>Problem Set 1</span><span>Lab 1</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/preview/">
-      <div class="formal-card-top"><span>English</span><span>E0 full preview</span></div>
-      <h3>Formal Condensed Matter and Magnetism</h3>
-      <p>All English canonical chapter bodies with theorem status and Lean mapping.</p>
-      <div class="formal-card-stats"><span>21 chapters</span><span>80 theorem IDs</span><span>agent data</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/numerics/">
-      <div class="formal-card-top"><span>NUMERICAL</span><span>N1–N3 evidence</span></div>
-      <h3>Numerical companion</h3>
-      <p>Executable evidence for selected formal claims: run manifests, validation, and reproduction status.</p>
-      <div class="formal-card-stats"><span>4 models</span><span>run manifests</span><span>agent JSON</span></div>
-    </a>
+  <div class="formal-note">
+    <strong>Project portal.</strong> The current human edition is Chinese. The English human edition is under construction; the English fact layer is available to agents.
   </div>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
+    <div class="formal-section-head"><h2>Editions</h2><span>current availability</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/">
+        <div class="formal-card-top"><span>CHINESE EDITION</span><span>AVAILABLE</span></div>
+        <h3>LoomSci Formal · 中文版</h3>
+        <p>Definitions, theorems, exercises, numerical evidence, and status axes in Chinese.</p>
+        <div class="formal-card-stats"><span>21 chapters</span><span>80 theorem IDs</span><span>reading mode</span></div>
+      </a>
+      <div class="formal-chapter-card" aria-disabled="true">
+        <div class="formal-card-top"><span>ENGLISH EDITION</span><span>UNDER CONSTRUCTION</span></div>
+        <h3>English human edition</h3>
+        <p>Not yet available. The English fact layer remains available for agents.</p>
+        <div class="formal-card-stats"><span>planned</span><span>not released</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Agent access</h2><span>files, not pages</span></div>
     <div class="formal-agent-grid">
-      <a href="/formal/llms.txt"><b>llms.txt</b><span>navigation</span></a>
-      <a href="/formal/data/en/index.json"><b>index.json</b><span>chapters</span></a>
-      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>theorem registry</span></a>
-      <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>Lean mapping</span></a>
+      <a href="/formal/llms.txt"><b>llms.txt</b><span>agent contract</span></a>
+      <a href="/formal/data/facts/index.json"><b>fact layer</b><span>language-neutral export</span></a>
+      <a href="/formal/data/en/index.json"><b>English data</b><span>canonical agent view</span></a>
+      <a href="/formal/data/en/theorems.json"><b>theorems</b><span>formal mapping</span></a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>What this portal is</h2>
+      <p>This is the stable project entry, not a third edition. It links to the current Chinese reading edition and the machine-readable fact layer.</p>
+    </div>
+    <div class="formal-callout">
+      <b>English edition</b>
+      <p>The English human edition is the last planned step. It is visible here only as an unavailable status, not as a live route.</p>
     </div>
   </section>
 </main>
