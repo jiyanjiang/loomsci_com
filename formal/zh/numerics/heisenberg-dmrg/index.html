@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.31.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.32.0">
 <script>
 window.MathJax = {
   tex: {
@@ -109,7 +109,7 @@ window.MathJax = {
     <a href="/formal/zh/numerics/">← 数值模块</a>
     <a href="/formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json">agent JSON</a>
   </div>
-  <div class="formal-pills"><span class="formal-pill neutral">形式: unstated</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill warn">来源审阅: pending</span><span class="formal-pill warn">证据: open</span></div>
+  <div class="formal-pills"><span class="formal-pill neutral">形式: unstated</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill good">来源审阅: reviewed</span><span class="formal-pill warn">证据: open</span></div>
   <section class="formal-section">
     <div class="formal-section-head"><h2>主张</h2><span>N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions</span></div>
     <div class="formal-prose"><p>对于各向同性最近邻交换 $J=1$ 的开边界自旋-1/2 Heisenberg 链，有限系统 DMRG 在 bond dimension $\chi=16$ 与 $32$ 下，对 $N=6,8,10$ 的基态能量与精确对角化在 $10^{-8}$ 内一致；$N=10$ 的结果在提高 bond dimension 后保持稳定。</p></div>
@@ -207,7 +207,7 @@ def run_dmrg(
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>复现</h2><span>解析 / 形式比较</span></div>
-    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>开边界 Heisenberg 链基态能量：Table I 复现</h3><p><b>来源：</b>Inequalities between ground-state energies of Heisenberg models · <a href="https://arxiv.org/abs/1410.5322" target="_blank" rel="noopener">arXiv:1410.5322</a> · <a href="https://doi.org/10.1016/j.physa.2014.09.042" target="_blank" rel="noopener">DOI</a></p><p class="formal-small"><b>技术审阅：</b>passed · Table I · 2026-12-13。人工来源审阅仍为 pending。</p><p><b>目标：</b>Wojtkiewicz 与 Skolasiński (2014) Table I：$N=6,8,10$ 的开链基态能量</p><p><b>比较：</b><code>paper_table</code> · abs_energy_error · 容差 <code>1e-08</code></p><div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N</th><th>论文 E</th><th>本 run E</th><th>|ΔE|</th><th>状态</th></tr></thead><tbody><tr><td>6</td><td>-2.493577133888</td><td>-2.493577133888</td><td>7.416e-14</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>8</td><td>-3.374932598688</td><td>-3.374932598688</td><td>1.088e-13</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>-4.258035207283</td><td>-4.258035207283</td><td>1.217e-13</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div><ul class="formal-list"><li>只复现 Table I 中 N=6,8,10 的数值</li><li>只覆盖有限尺寸</li><li>来源审阅仍为 pending</li><li>不声称复现整篇论文或论文图</li></ul></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>开边界 Heisenberg 链基态能量：Table I 复现</h3><p><b>来源：</b>Inequalities between ground-state energies of Heisenberg models · <a href="https://arxiv.org/abs/1410.5322" target="_blank" rel="noopener">arXiv:1410.5322</a> · <a href="https://doi.org/10.1016/j.physa.2014.09.042" target="_blank" rel="noopener">DOI</a></p><p class="formal-small"><b>技术审阅：</b>passed · Table I · 2026-12-13。</p><p class="formal-small"><b>Reviewed by Agent Alice</b> · target · Table I · 2026-12-14 · e5cd2d1599e7…</p><p><b>目标：</b>Wojtkiewicz 与 Skolasiński (2014) Table I：$N=6,8,10$ 的开链基态能量</p><p><b>比较：</b><code>paper_table</code> · abs_energy_error · 容差 <code>1e-08</code></p><div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N</th><th>论文 E</th><th>本 run E</th><th>|ΔE|</th><th>状态</th></tr></thead><tbody><tr><td>6</td><td>-2.493577133888</td><td>-2.493577133888</td><td>7.416e-14</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>8</td><td>-3.374932598688</td><td>-3.374932598688</td><td>1.088e-13</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td>10</td><td>-4.258035207283</td><td>-4.258035207283</td><td>1.217e-13</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div><ul class="formal-list"><li>只复现 Table I 中 N=6,8,10 的数值</li><li>只覆盖有限尺寸</li><li>目标来源已由 Agent Alice 审阅；背景文献仅做元数据核对</li><li>不声称复现整篇论文或论文图</li></ul></div>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
@@ -217,7 +217,7 @@ def run_dmrg(
 <section class="formal-section formal-feedback">
   <div class="formal-section-head"><h2>反馈</h2><span>claim-heisenberg-chain-ground-energy</span></div>
   <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
-  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.31.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-heisenberg-chain-ground-energy%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fheisenberg-dmrg%2F%0AVersion%3A+v0.32.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-heisenberg-chain-ground-energy%0AClaim%3A+claim-heisenberg-chain-ground-energy%0ARuns%3A+heisenberg-dmrg-6abe2b5b6c45%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
   <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
 </section>
 
