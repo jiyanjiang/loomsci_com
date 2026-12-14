@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>非均匀 SSH 链零模扩展宽度按 $\sqrt{N_c}$ 标度 · LoomSci Formal</title>
+<meta name="description" content="对 arXiv:2608.11021 式 (13a) 的光滑幂律非均匀开边界 SSH 链（$2N_c+1$ 个格点），取 $p=1/3$、$\alpha=1/4$ 和 $N_c=100,200,400,800,1600$ 时，高斯零模扩展宽度 $\xi$ 满足 $\xi\sim N_c^{1/2}$：双对数拟合指数为 0.5033，在预设容差 0.05 内等于 $1/2$。精确晶格零模满足 $H\psi=0$。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.37.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">数值模块 · 证据</div>
+  <h1>非均匀 SSH 链零模扩展宽度按 $\sqrt{N_c}$ 标度</h1>
+  <p class="formal-lead">Inhomogeneous open SSH chain zero mode · 高斯零模扩展宽度 $\xi=\sqrt{2\operatorname{Var}(r)}$（单位：原胞）与双对数拟合指数</p>
+  <div class="formal-meta"><span>claim-inhomogeneous-ssh-zero-mode-scaling</span><span>1 次运行</span><span>1 个复现记录</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/numerics/">← 数值模块</a>
+    <a href="/formal/data/en/library/claims/claim-inhomogeneous-ssh-zero-mode-scaling.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill neutral">形式: unstated</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill good">来源审阅: reviewed</span><span class="formal-pill warn">证据: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>主张</h2><span>N_c = 100, 200, 400, 800, 1600; p = 1/3; alpha = 1/4; open odd chain; a = 1</span></div>
+    <div class="formal-prose"><p>对 arXiv:2608.11021 式 (13a) 的光滑幂律非均匀开边界 SSH 链（$2N_c+1$ 个格点），取 $p=1/3$、$\alpha=1/4$ 和 $N_c=100,200,400,800,1600$ 时，高斯零模扩展宽度 $\xi$ 满足 $\xi\sim N_c^{1/2}$：双对数拟合指数为 0.5033，在预设容差 0.05 内等于 $1/2$。精确晶格零模满足 $H\psi=0$。</p></div>
+    <p class="formal-small">形式定理：</p>
+    <p class="formal-small">来源：<code>parez-2026-inhomogeneous-ssh</code>。来源审阅仍为 pending。</p>
+  </section>
+  <section class="formal-section"><div class="formal-section-head"><h2>说明</h2><span>算什么、为什么</span></div><div class="formal-prose"><h2>算什么</h2>
+<p>我们计算 arXiv:2608.11021v2 中光滑幂律非均匀 SSH 链的精确晶格零模。论文式 (13a) 的 profile 为</p>
+<pre><code>v_r = (p (1 - r/N_c))^alpha
+w_r = ((1-p)(r/N_c))^alpha</code></pre>
+<p>其中 $N_c$ 是原胞数，链共有 $2N_c+1$ 个格点；单位胞指标统一记为 $r$。本轮取 $p=1/3$、$\alpha=1/4$，并取 $N_c=100,200,400,800,1600$。</p>
+<p>零模的晶格分量为</p>
+<pre><code>psi_A,1 = 1 / sqrt(N_latt)
+psi_A,r+1 = (-1)^r prod_{j=1}^r (v_j / w_j) psi_A,1</code></pre>
+<p>所有 B 子格分量为零。我们读取零模概率分布，定义高斯扩展宽度</p>
+<pre><code>xi = sqrt(2 Var(r))</code></pre>
+<p>并对 $\log\xi$ 与 $\log N_c$ 做线性拟合。</p>
+<h2>为什么重要</h2>
+<p>论文指出，光滑界面分隔两个有能隙相时，零模的空间扩展不是指数局域的，而是普适地按系统尺寸的平方根增长。这个数值页直接检验该标度律，但只使用有限尺寸的精确晶格零模，不声称热力学极限。</p>
+<h2>结果</h2>
+<p>拟合结果为</p>
+<pre><code>exponent = 0.503303889
+abs error from 1/2 = 0.003303889
+R^2 = 0.999993455</code></pre>
+<p>最大零模残差为 <code>3.03e-17</code>。实测扩展宽度与论文式 (6) 的解析值 $\sqrt{p(1-p)N_c/\alpha}$ 在 $N_c=100$ 时相差约 1.1%，在 $N_c=1600$ 时相差约 0.07%，随 $N_c$ 增大而收敛。</p>
+<h2>检查了什么</h2>
+<ul>
+<li>精确晶格零模已归一化；</li>
+<li>有限链上满足 $H\psi=0$；</li>
+<li>拟合指数在预设容差 0.05 内等于 $1/2$；</li>
+<li>实测扩展宽度随 $N_c$ 增大趋近式 (6) 的解析公式。</li>
+</ul>
+<h2>本页不声称什么</h2>
+<p>这是有限尺寸、单 profile（$p=1/3$、$\alpha=1/4$、$q=1$）的计算。它不复现关联函数坍缩、纠缠熵曲线、无序平均或 $q&gt;1$ 推广，也不建立热力学极限或任何物理确认。数值一致不是 Lean 证明。</p>
+<h2>代码与复现</h2>
+<p>代码在 <code>numerics/inhomogeneous_ssh/</code>。run manifest 记录代码 commit、环境、参数、输出哈希和验证结果。目标来源已由 Agent Alice 审阅，审阅记录保存在 <code>reports/source_review/parez-2026-inhomogeneous-ssh/</code>。</p></div></section>
+  
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>自由度</th><td>single-particle tight-binding on 2N_c+1 sites (N_c unit cells plus one edge A site)</td></tr>
+      <tr><th>边界</th><td>open</td></tr>
+      <tr><th>区域</th><td>finite odd chain; smooth sign-changing mass profile; free fermions</td></tr>
+      <tr><th>近似</th><td>single-particle tight-binding; nearest-neighbor hopping only; power-law profile Eq. (13a) with p=1/3 and alpha=1/4 for the R1 target; no interaction, disorder, or external field</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>符号</th><th>类型</th><th>单位</th><th>说明</th></tr></thead><tbody><tr><td><code>N_c</code></td><td>integer</td><td>1</td><td>number of unit cells; chain has 2N_c+1 sites</td></tr><tr><td><code>p</code></td><td>real</td><td>1</td><td>interface position in the power-law hopping profile</td></tr><tr><td><code>alpha</code></td><td>real</td><td>1</td><td>power-law exponent of the smooth hopping profile</td></tr><tr><td><code>v_r</code></td><td>profile</td><td>energy</td><td>intra-cell hopping amplitude at unit cell r</td></tr><tr><td><code>w_r</code></td><td>profile</td><td>energy</td><td>inter-cell hopping amplitude between cells r and r+1</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>方法与运行</h2><span>可复现</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody><tr><td><code>inhomogeneous-ssh-374492a195fd</code></td><td>4125a6377ceb53ab4267ae268bf75dc095843463</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/inhomogeneous-ssh-374492a195fd.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; PYTHONPATH=. .venv/bin/python -m inhomogeneous_ssh.run --config inhomogeneous_ssh/configs/inhomogeneous_ssh.json</code></p>
+  </section>
+  
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>N_c</th><th>xi</th><th>xi formula</th><th>relative error</th><th>residual</th></tr></thead><tbody><tr><td>100</td><td>9.33259</td><td>9.42809</td><td>1.013e-02</td><td>3.032e-17</td></tr><tr><td>200</td><td>13.2663</td><td>13.3333</td><td>5.031e-03</td><td>2.480e-17</td></tr><tr><td>400</td><td>18.8089</td><td>18.8562</td><td>2.508e-03</td><td>3.030e-17</td></tr><tr><td>800</td><td>26.6333</td><td>26.6667</td><td>1.252e-03</td><td>2.290e-17</td></tr><tr><td>1600</td><td>37.6888</td><td>37.7124</td><td>6.255e-04</td><td>1.998e-17</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>验证</h2><span>分离状态轴</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>对照</th><th>指标</th><th>值</th><th>容差</th><th>状态</th></tr></thead><tbody><tr><td><code>inhomogeneous-ssh-374492a195fd</code></td><td>log-log scaling exponent target 1/2</td><td>abs_exponent_error</td><td>3.304e-03</td><td>0.05</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>inhomogeneous-ssh-374492a195fd</code></td><td>exact lattice zero-mode residual H psi = 0</td><td>max_abs_residual</td><td>3.032e-17</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>inhomogeneous-ssh-374492a195fd</code></td><td>normalized zero mode</td><td>max_abs_norm_error</td><td>0.000e+00</td><td>1e-10</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>复现</h2><span>解析 / 形式比较</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>非均匀 SSH 零模的 $\sqrt{N_c}$ 标度</h3><p><b>来源：</b>Universal scaling of spatially extended zero modes in inhomogeneous SSH chains · <a href="https://arxiv.org/abs/2608.11021" target="_blank" rel="noopener">arXiv:2608.11021</a></p><p class="formal-small"><b>技术审阅：</b>passed · Eq. (6)-(7), Eq. (13a) · 2026-12-14。</p><p class="formal-small"><b>Reviewed by Agent Alice</b> · target · Eq. (6)-(7), Eq. (13a) · 2026-12-14 · c4929bef3f50…</p><p><b>目标：</b>arXiv:2608.11021 式 (6)-(7) 与式 (13a)：$\xi=\sqrt{2\operatorname{Var}(r)}$ 在 $p=1/3$、$\alpha=1/4$ 下按 $N_c^{1/2}$ 标度。</p><p><b>比较：</b><code>analytic</code> · abs_exponent_error · 容差 <code>0.05</code></p><ul class="formal-list"><li>只覆盖有限尺寸</li><li>只覆盖单个 profile：$p=1/3$、$\alpha=1/4$、$q=1$</li><li>未尝试纠缠熵、关联函数和 $q&gt;1$ 等次要目标</li><li>不是论文图的数字化复现</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-374492a195fd/cases.json</code></td><td><code>d3d063bce54cc03b…</code></td></tr><tr><td><code>numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-374492a195fd/scaling.csv</code></td><td><code>2a1b8e65f8cd9907…</code></td></tr></tbody></table></div>
+  </section>
+  
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>反馈</h2><span>claim-inhomogeneous-ssh-zero-mode-scaling</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-inhomogeneous-ssh-zero-mode-scaling%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Finhomogeneous-ssh-zero-mode%2F%0AVersion%3A+v0.37.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-inhomogeneous-ssh-zero-mode-scaling%0AClaim%3A+claim-inhomogeneous-ssh-zero-mode-scaling%0ARuns%3A+inhomogeneous-ssh-374492a195fd%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
+</section>
+
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>限制</h2>
+      <ul class="formal-list"><li>只覆盖有限尺寸，不声称热力学极限。</li><li>只使用一个幂律 profile：$p=1/3$、$\alpha=1/4$、$q=1$。</li><li>不包含纠缠熵曲线、关联函数坍缩、无序平均或 $q&gt;1$ 推广。</li><li>这是方程和可观测量的复现，不是论文图的数字化复现。</li><li>数值一致不是 Lean 证明，也不是物理确认。</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>本页不声称什么</b>
+      <p>数值一致不是 Lean 证明；来源审阅尚未完成；不声称热力学极限或实验确认。</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>形式化链接</h2><span>独立层</span></div>
+    <ul class="formal-list"></ul>
+    <p><a class="formal-button" href="/formal/zh/status/">形式化状态 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>
