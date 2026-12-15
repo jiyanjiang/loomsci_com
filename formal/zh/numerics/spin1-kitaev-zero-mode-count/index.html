@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Spin-1 Kitaev 链零模手征指标等于 Jacobsthal 数 · LoomSci Formal</title>
+<meta name="description" content="对周期偶数长 spin-1 Kitaev 链（交替 $x/y$ 键交换，$J_x=J_y$），精确枚举所有 $2^L$ 个键电荷扇区，在 $L=4,6,8,10,12,14,16$ 时总手征指标 $N_L=\sum_w|\Delta_w|$ 等于 $(2^{L+1}+1)/3=J_{L+1}$；扇区维度之和等于 $3^L$，且每个扇区 $|\Delta_w|\le2$。手征子空间秩界因此给出 $N_L$ 个精确零模（尚未分辨残余空间对称性）。">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
+<link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.41.0">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="formal-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24">
+      <span class="nav-name">LoomSci</span>
+    </a>
+    <div class="nav-links-desktop">
+      <a class="nav-link" href="/cats/quantum_physics/">Quantum</a>
+      <a class="nav-link" href="/cats/artificial_intelligence/">AI</a>
+      <a class="nav-link" href="/cats/bioscience/">Bioscience</a>
+      <a class="nav-link" href="/cats/cosmos/">Cosmos</a>
+      <a class="nav-link" href="/cats/mathematics/">Math</a>
+      <a class="nav-link" href="/cats/matter_science/">Matter</a>
+      <a class="nav-link" href="/cats/people/">People</a>
+      <a class="nav-link" href="/cats/other_sciences/">Other</a>
+      <a class="nav-link nav-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_nav">LoomReport</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">About</button>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-item" href="/about.html">About</a>
+          <a class="nav-dropdown-item" href="/policy.html">Policy</a>
+          <a class="nav-dropdown-item" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+        </div>
+      </div>
+      <a class="nav-rss" href="/latest.rss" title="RSS Feed">📡</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer">
+    <div class="nav-drawer-overlay"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <a class="nav-brand" href="/"><img class="nav-logo" src="/nav-logo.png" alt="" width="24" height="24"><span class="nav-name">LoomSci</span></a>
+        <button class="nav-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+        <a class="nav-drawer-link" href="/cats/quantum_physics/">Quantum</a>
+        <a class="nav-drawer-link" href="/cats/artificial_intelligence/">AI</a>
+        <a class="nav-drawer-link" href="/cats/bioscience/">Bioscience</a>
+        <a class="nav-drawer-link" href="/cats/cosmos/">Cosmos</a>
+        <a class="nav-drawer-link" href="/cats/mathematics/">Math</a>
+        <a class="nav-drawer-link" href="/cats/matter_science/">Matter</a>
+        <a class="nav-drawer-link" href="/cats/people/">People</a>
+        <a class="nav-drawer-link" href="/cats/other_sciences/">Other</a>
+        <a class="nav-drawer-link nav-drawer-product" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_drawer">LoomReport →</a>
+        <div class="nav-drawer-collapsible">
+          <button class="nav-drawer-collapsible-toggle">About <span>›</span></button>
+          <div class="nav-drawer-collapsible-content">
+            <a class="nav-drawer-link nav-drawer-sublink" href="/about.html">About</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="/policy.html">Policy</a>
+            <a class="nav-drawer-link nav-drawer-sublink" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+          </div>
+        </div>
+        <a class="nav-drawer-link" href="/latest.rss">📡 RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
+
+
+<header class="formal-header">
+  <div class="formal-kicker">数值模块 · 证据</div>
+  <h1>Spin-1 Kitaev 链零模手征指标等于 Jacobsthal 数</h1>
+  <p class="formal-lead">Spin-1 Kitaev chain bond-charge chiral index · 总手征指标 $N_L=\sum_w|\Delta_w|$，由转移矩阵与手征奇偶插入的乘积迹计算</p>
+  <div class="formal-meta"><span>claim-spin1-kitaev-zero-mode-count</span><span>1 次运行</span><span>1 个复现记录</span></div>
+</header>
+
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/numerics/">← 数值模块</a>
+    <a href="/formal/data/en/library/claims/claim-spin1-kitaev-zero-mode-count.json">agent JSON</a>
+  </div>
+  <div class="formal-pills"><span class="formal-pill neutral">形式: unstated</span><span class="formal-pill good">数值: passed</span><span class="formal-pill good">复现: quantitative</span><span class="formal-pill good">来源审阅: reviewed</span><span class="formal-pill warn">证据: open</span></div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>主张</h2><span>periodic even spin-1 Kitaev chain; L=4..16; transfer-matrix enumeration; clean bond-charge sectors</span></div>
+    <div class="formal-prose"><p>对周期偶数长 spin-1 Kitaev 链（交替 $x/y$ 键交换，$J_x=J_y$），精确枚举所有 $2^L$ 个键电荷扇区，在 $L=4,6,8,10,12,14,16$ 时总手征指标 $N_L=\sum_w|\Delta_w|$ 等于 $(2^{L+1}+1)/3=J_{L+1}$；扇区维度之和等于 $3^L$，且每个扇区 $|\Delta_w|\le2$。手征子空间秩界因此给出 $N_L$ 个精确零模（尚未分辨残余空间对称性）。</p></div>
+    <p class="formal-small">形式定理：</p>
+    <p class="formal-small">来源：<code>sharma-2026-spin1-kitaev</code>。来源审阅仍为 pending。</p>
+  </section>
+  <section class="formal-section"><div class="formal-section-head"><h2>说明</h2><span>算什么、为什么</span></div><div class="formal-prose"><h2>复现简报（R4a-1 阶段检查点）</h2>
+<p><strong>核心主张。</strong> 对周期偶数长 spin-1 Kitaev 链（交替 $x/y$ 键交换，均匀耦合 $J_x=J_y$），按键电荷算符 $B_j$ 把 $3^L$ 维希尔伯特空间分成 $2^L$ 个扇区；对每个扇区计算手征不平衡 $\Delta_w$，则总手征指标</p>
+<pre><code>N_L = sum_w |Delta_w|</code></pre>
+<p>应等于 Jacobsthal 数 $(2^{L+1}+1)/3 = J_{L+1}$，从而给出精确零模数目的下界。</p>
+<p><strong>为什么重要。</strong> 这是论文的核心精确计数结果之一，也是 spin-1 Kitaev 链手征零模与一般“子空间维度不平衡”原理的干净结合；而且只用 $3\times3$ 转移矩阵即可严格检查，适合 32GB 本机完成。</p>
+<p><strong>本页复现了什么。</strong> <code>numerics/spin1_kitaev/</code> 构造论文式 (14) 的转移矩阵 $T^{(\\pm)}$ 和式 (17) 的手征奇偶矩阵 $D=\\operatorname{diag}(1,1,-1)$，对 $L=4,6,8,10,12,14,16$ 枚举全部 $2^L$ 个键电荷扇区，计算每个扇区的维度 $D(w)$ 和 $\Delta_w$，并求和。</p>
+<p><strong>论证逻辑。</strong> 扇区维度由 $D(w)=\\operatorname{Tr}\\prod_j T^{(w_j)}$ 给出；手征不平衡由插入奇键 $D$ 的转移矩阵乘积迹给出；总手征指标是所有扇区 $|\\Delta_w|$ 之和；再与 Jacobsthal 公式比较，并检查扇区维度总和为 $3^L$。</p>
+<h2>结果</h2>
+<pre><code>L=4:  N=11     target=11
+L=6:  N=43     target=43
+L=8:  N=171    target=171
+L=10: N=683    target=683
+L=12: N=2731   target=2731
+L=14: N=10923  target=10923
+L=16: N=43691  target=43691
+max |Delta_w| = 2 对所有 L</code></pre>
+<p>$L=8$ 的 256 个扇区完整记录在运行输出 <code>sectors_L8.json</code> 中；分布为 $|\\Delta_w|=0:128$、$1:85$、$2:43$，总和 171。</p>
+<h2>可靠性</h2>
+<p>所有 $L$ 的整数计数与 Jacobsthal 公式误差为 0；扇区维度总和严格等于 $3^L$；手征指标绝对值始终不超过 2，与论文 Fig. 2/3 的论断一致。该方法不需要迭代求解，也没有收敛容差问题。</p>
+<h2>本页不声称什么</h2>
+<p>这是 R4a-1 的有界检查点：只复现精确转移矩阵手征指标计数。它不复现弱无序下的稀疏精确对角化饱和、残余空间对称性分辨、反足配对零模的解析构造、scars/FSA 动力学或整篇论文的所有结果；也不是热力学极限证明或物理确认。数值一致不是 Lean 证明。</p>
+<h2>代码与复现</h2>
+<p>代码在 <code>numerics/spin1_kitaev/</code>。run manifest 记录代码 commit、参数、输出哈希和验证结果。目标来源已由 Agent Alice 审阅，审阅记录保存在 <code>reports/source_review/sharma-2026-spin1-kitaev/</code>。</p></div></section>
+  
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>模型</h2><span>quantum_lattice</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>自由度</th><td>periodic even-length spin-1 chain with 3^L local basis states; bond-charge sectors labeled by w in {+1,-1}^L</td></tr>
+      <tr><th>边界</th><td>periodic ring, even L</td></tr>
+      <tr><th>区域</th><td>homogeneous couplings Jx=Jy; clean periodic chain; even L=4,6,8,10,12,14,16; transfer-matrix enumeration over all 2^L bond sectors</td></tr>
+      <tr><th>近似</th><td>clean periodic chain with homogeneous couplings Jx=Jy (coupled strengths cancel in the chiral-index count); transfer-matrix chiral-index count before residual spatial-symmetry resolution; no weak-disorder saturation or scar/FSA dynamics in this bounded checkpoint</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>符号</th><th>类型</th><th>单位</th><th>说明</th></tr></thead><tbody><tr><td><code>N</code></td><td>integer</td><td>1</td><td>number of spin-1 sites (even)</td></tr><tr><td><code>J</code></td><td>real</td><td>energy</td><td>Kitaev x-bond exchange coupling</td></tr><tr><td><code>J</code></td><td>real</td><td>energy</td><td>Kitaev y-bond exchange coupling</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>方法与运行</h2><span>可复现</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody><tr><td><code>spin1-kitaev-fa277046cfdf</code></td><td>f82a3dade55af0eb1323e357479a2d2a904e284e</td><td><span class="formal-pill good">已通过</span></td><td><a href="/formal/data/en/library/runs/spin1-kitaev-fa277046cfdf.json">JSON</a></td></tr></tbody></table></div>
+    <p class="formal-small">复现入口：<code>cd numerics &amp;&amp; PYTHONPATH=. .venv/bin/python -m spin1_kitaev.run --config spin1_kitaev/configs/spin1_kitaev.json</code></p>
+  </section>
+  
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="https://github.com/jiyanjiang/loomsciformal/blob/f82a3dade55af0eb1323e357479a2d2a904e284e/numerics/spin1_kitaev/model.py" target="_blank" rel="noopener">model.py</a> · <a href="https://github.com/jiyanjiang/loomsciformal/blob/f82a3dade55af0eb1323e357479a2d2a904e284e/numerics/spin1_kitaev/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View model.py excerpt</summary>
+  <pre class="formal-code"><code>&quot;&quot;&quot;Transfer-matrix chiral index for the periodic spin-1 Kitaev chain.
+
+Implements Sec. III A of arXiv:2611.25051 for even periodic chains.
+
+Bond-charge sectors w=(w_1,...,w_L), w_j=+/-1 have transfer matrices
+T^(+) and T^(-) on the Cartesian local basis (x,y,z).  The sector dimension is
+    D(w) = Tr[T(w_1) ... T(w_L)],
+and the signed chiral imbalance is
+    Delta(w) = Tr[T(w_1) D T(w_2) T(w_3) D T(w_4) ...],
+with D=diag(1,1,-1) applied on the odd bonds; summing |Delta(w)| over all
+2^L sectors gives the chiral-index lower bound on exact zero modes.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import itertools
+from typing import Any
+
+Matrix = tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]
+
+IDENTITY: Matrix = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+T_PLUS: Matrix = ((0, 1, 1), (1, 0, 0), (0, 1, 1))
+T_MINUS: Matrix = ((1, 0, 0), (0, 1, 1), (1, 0, 0))
+D_CHIRAL: Matrix = ((1, 0, 0), (0, 1, 0), (0, 0, -1))
+
+
+def matmul(A: Matrix, B: Matrix) -&gt; Matrix:
+    return (
+        (
+            A[0][0] * B[0][0] + A[0][1] * B[1][0] + A[0][2] * B[2][0],
+            A[0][0] * B[0][1] + A[0][1] * B[1][1] + A[0][2] * B[2][1],
+            A[0][0] * B[0][2] + A[0][1] * B[1][2] + A[0][2] * B[2][2],
+        ),
+        (
+            A[1][0] * B[0][0] + A[1][1] * B[1][0] + A[1][2] * B[2][0],
+            A[1][0] * B[0][1] + A[1][1] * B[1][1] + A[1][2] * B[2][1],
+            A[1][0] * B[0][2] + A[1][1] * B[1][2] + A[1][2] * B[2][2],
+        ),
+        (
+            A[2][0] * B[0][0] + A[2][1] * B[1][0] + A[2][2] * B[2][0],</code></pre></details>
+</section>
+
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>数值结果</h2><span>有限尺寸抽样</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>L</th><th>N_L</th><th>Jacobsthal</th><th>abs error</th><th>max |Delta_w|</th></tr></thead><tbody><tr><td>4</td><td>11</td><td>11</td><td>0</td><td>2</td></tr><tr><td>6</td><td>43</td><td>43</td><td>0</td><td>2</td></tr><tr><td>8</td><td>171</td><td>171</td><td>0</td><td>2</td></tr><tr><td>10</td><td>683</td><td>683</td><td>0</td><td>2</td></tr><tr><td>12</td><td>2731</td><td>2731</td><td>0</td><td>2</td></tr><tr><td>14</td><td>10923</td><td>10923</td><td>0</td><td>2</td></tr><tr><td>16</td><td>43691</td><td>43691</td><td>0</td><td>2</td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>验证</h2><span>分离状态轴</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>对照</th><th>指标</th><th>值</th><th>容差</th><th>状态</th></tr></thead><tbody><tr><td><code>spin1-kitaev-fa277046cfdf</code></td><td>Jacobsthal chiral-index count N_L=(2^(L+1)+1)/3</td><td>max_abs_error</td><td>0.000e+00</td><td>0</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>spin1-kitaev-fa277046cfdf</code></td><td>sector-dimension sum equals full 3^L Hilbert space</td><td>max_abs_error</td><td>0.000e+00</td><td>0</td><td><span class="formal-pill good">已通过</span></td></tr><tr><td><code>spin1-kitaev-fa277046cfdf</code></td><td>sector chiral index magnitude at most two</td><td>max_abs_delta</td><td>2.000e+00</td><td>2</td><td><span class="formal-pill good">已通过</span></td></tr></tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>复现</h2><span>解析 / 形式比较</span></div>
+    <div class="formal-edge-card"><div class="formal-card-top"><span>复现</span><span><span class="formal-pill neutral">quantitative</span></span></div><h3>Spin-1 Kitaev 链手征指标零模计数</h3><p><b>来源：</b>Quantum many-body scars and zero modes in the spin-1 Kitaev chain · <a href="https://arxiv.org/abs/2611.25051" target="_blank" rel="noopener">arXiv:2611.25051</a></p><p class="formal-small"><b>技术审阅：</b>passed · Eq. (4)-(20), Sec. III, Fig. 2/3; exact chiral-index count · 2026-12-15。</p><p class="formal-small"><b>Reviewed by Agent Alice</b> · target · Eq. (4)-(20), Sec. III, Fig. 2/3; exact chiral-index count · 2026-12-15 · ca52d5119800…</p><p><b>目标：</b>arXiv:2611.25051v1 式 (4)-(20)、Sec. III、Fig. 2/3：对偶长 $L=4..16$ 枚举所有键电荷扇区，验证 $\sum_w|\Delta_w|=(2^{L+1}+1)/3$。</p><p><b>比较：</b><code>paper_figure</code> · max_abs_count_error · 容差 <code>0.0</code></p><ul class="formal-list"><li>仅覆盖精确转移矩阵手征指标计数</li><li>不包括弱无序 ED 饱和、scar/FSA 动力学或残余对称性分辨</li><li>有限组合检查，不是热力学极限证明或物理确认</li></ul></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>输出</h2><span>内容寻址</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>numerics/spin1_kitaev/runs/spin1-kitaev-fa277046cfdf/scaling.json</code></td><td><code>c2ee1a1c9d9c3fe4…</code></td></tr><tr><td><code>numerics/spin1_kitaev/runs/spin1-kitaev-fa277046cfdf/scaling.csv</code></td><td><code>be25722127225745…</code></td></tr><tr><td><code>numerics/spin1_kitaev/runs/spin1-kitaev-fa277046cfdf/sectors_L8.json</code></td><td><code>2945b7cd63bf261a…</code></td></tr></tbody></table></div>
+  </section>
+  
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>反馈</h2><span>claim-spin1-kitaev-zero-mode-count</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-spin1-kitaev-zero-mode-count%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fspin1-kitaev-zero-mode-count%2F%0AVersion%3A+v0.41.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-spin1-kitaev-zero-mode-count%0AClaim%3A+claim-spin1-kitaev-zero-mode-count%0ARuns%3A+spin1-kitaev-fa277046cfdf%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
+</section>
+
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>限制</h2>
+      <ul class="formal-list"><li>R4a-1 阶段检查点只覆盖精确转移矩阵手征指标计数。</li><li>不包含弱无序稀疏精确对角化饱和检验、残余空间对称性分辨、反足配对零模解析构造、scar/FSA 动力学或整篇论文的综述性结果。</li><li>这是有限组合精确检查，不声称热力学极限定理或物理确认。</li><li>目标来源由 Agent Alice 审阅；精确整数一致不是 Lean 证明。</li></ul>
+    </div>
+    <div class="formal-callout">
+      <b>本页不声称什么</b>
+      <p>数值一致不是 Lean 证明；来源审阅尚未完成；不声称热力学极限或实验确认。</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>形式化链接</h2><span>独立层</span></div>
+    <ul class="formal-list"></ul>
+    <p><a class="formal-button" href="/formal/zh/status/">形式化状态 →</a></p>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 LoomSci</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tagline">Understanding science in the age of AI</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link" href="https://bob.loomsci.com/?lang=en&utm_source=loomsci&utm_medium=home_footer">LoomReport</a>
+      <a class="footer-link" href="/about.html">About</a>
+      <a class="footer-link" href="/policy.html">Policy</a>
+      <a class="footer-link" href="https://forms.gle/xaSQNF54MnnNSsvq8" target="_blank" rel="noopener">FeedBack</a>
+      <a class="footer-link" href="/latest.rss">RSS</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var h=document.querySelector('.nav-hamburger'),d=document.querySelector('.nav-drawer');
+  if(!h||!d)return;
+  var o=d.querySelector('.nav-drawer-overlay'),c=d.querySelector('.nav-drawer-close'),
+      ct=d.querySelector('.nav-drawer-collapsible-toggle'),
+      cc=d.querySelector('.nav-drawer-collapsible');
+  function open(){d.classList.add('open');h.classList.add('active');document.body.classList.add('drawer-open');}
+  function close(){d.classList.remove('open');h.classList.remove('active');document.body.classList.remove('drawer-open');}
+  h.onclick=function(){d.classList.contains('open')?close():open();};
+  if(o)o.onclick=close;
+  if(c)c.onclick=close;
+  d.querySelector('.nav-drawer-links').onclick=function(e){if(e.target.tagName==='A')close();};
+  if(ct&&cc)ct.onclick=function(){cc.classList.toggle('open');};
+  document.onkeydown=function(e){if(e.key==='Escape')close();};
+  window.matchMedia('(min-width:769px)').onchange=function(e){if(e.matches)close();};
+})();
+</script>
+
+</body>
+</html>

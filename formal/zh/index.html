@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.40.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.41.0">
 <script>
 window.MathJax = {
   tex: {
@@ -101,7 +101,7 @@ window.MathJax = {
   <div class="formal-kicker">LOOMSCI · FORMAL · 中文版</div>
   <h1>凝聚态与磁学形式化讲义</h1>
   <p class="formal-lead">从自旋代数开始，一本可以运行、可以检查的中文凝聚态讲义。这里展示已经形式化的定义、定理、机制卡和 Lean 对应关系。</p>
-  <div class="formal-meta"><span>C1 中文完整版</span><span>内容日期 2026-12-12</span><span>站点 v0.40.0</span></div>
+  <div class="formal-meta"><span>C1 中文完整版</span><span>内容日期 2026-12-12</span><span>站点 v0.41.0</span></div>
 </header>
 
 <main class="formal-main">
@@ -140,6 +140,26 @@ window.MathJax = {
     <div class="formal-section-head"><h2>知识卡信息流</h2><span>按入库时间倒序 · 与教材式目录互补</span></div>
     <p class="formal-small">这里展示新进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
     <div class="formal-feed-list"><article class="formal-feed-item">
+      <div class="formal-feed-meta"><span class="formal-feed-kind">method</span><time datetime="2026-12-15T12:15:00Z">2026-12-15</time></div>
+      <h3>量子多体疤痕与前向散射近似</h3>
+      <p>量子多体疤痕是嵌入热化谱中的非典型低纠缠本征态，可产生相干的保真度振荡。对 PXP 类模型，前向散射近似（FSA）把动力学限制在由参考乘积态生成的最短路径 Krylov 子空间内，从而得到描述疤痕子空间的有效紧束缚哈密顿量。</p>
+      <p class="formal-small"><code>quantum-many-body-scars-fsa</code> · many-body quantum dynamics</p>
+    </article><article class="formal-feed-item">
+      <div class="formal-feed-meta"><span class="formal-feed-kind">theorem</span><time datetime="2026-12-15T12:10:00Z">2026-12-15</time></div>
+      <h3>由子空间不平衡计数手征零模</h3>
+      <p>若有限哈密顿量满足 $\{H,C\}=0$ 且 $C^2=1$，则在 $C=\pm1$ 本征基下 $H$ 呈块非对角形式，两块维度分别为 $n_+,n_-$；秩-零化度定理给出至少 $|n_+-n_-|$ 个精确零模。对碎片化系统，该界可逐扇区应用，带符号不平衡可由手征奇偶加权的构型迹计算。</p>
+      <p class="formal-small"><code>chiral-zero-mode-counting</code> · topological band theory / spin chains</p>
+    </article><article class="formal-feed-item">
+      <div class="formal-feed-meta"><span class="formal-feed-kind">method</span><time datetime="2026-12-15T12:05:00Z">2026-12-15</time></div>
+      <h3>键电荷扇区分解</h3>
+      <p>彼此对易的局域键奇偶算符 $B_j=P_j^\alpha P_{j+1}^\beta$（$B_j^2=1$）与哈密顿量对易，把希尔伯特空间分成由键构型 $w=(w_1,\ldots,w_L)$ 标记的扇区。固定扇区中允许的局域构型由转移矩阵 $T^{(w_j)}$ 编码，扇区维度为 $D(w)=\operatorname{Tr}\prod_jT^{(w_j)}$。</p>
+      <p class="formal-small"><code>bond-charge-sector-decomposition</code> · spin chains / fragmentation</p>
+    </article><article class="formal-feed-item">
+      <div class="formal-feed-meta"><span class="formal-feed-kind">model</span><time datetime="2026-12-15T12:00:00Z">2026-12-15</time></div>
+      <h3>spin-1 Kitaev 链</h3>
+      <p>spin-1 Kitaev 链在周期偶数长环上具有交替键方向的 Ising 型相互作用 $H=\sum_i(J_x S_{2i-1}^x S_{2i}^x+J_y S_{2i}^y S_{2i+1}^y)$，其中 $S^\alpha$ 为 spin-1 算符。它是 Kitaev 型键依赖交换的一维极限，三态 Cartesian 基可用于显式揭示其碎片化与对称性。</p>
+      <p class="formal-small"><code>spin-one-kitaev-chain</code> · quantum magnetism</p>
+    </article><article class="formal-feed-item">
       <div class="formal-feed-meta"><span class="formal-feed-kind">definition</span><time datetime="2026-12-15T10:15:00Z">2026-12-15</time></div>
       <h3>Floquet 手征不平衡</h3>
       <p>对具有手征对称性 $CVC^{-1}=V^\dagger$ 的 Floquet 幺正算符 $V$，手征迹 $\operatorname{Tr}(C)$ 与 $\operatorname{Tr}(CV)$ 定义准能 $0$ 与 $\pi$ 处的不平衡：$\nu_0=[\operatorname{Tr}(C)+\operatorname{Tr}(CV)]/2$，$\nu_\pi=[\operatorname{Tr}(C)-\operatorname{Tr}(CV)]/2$。它们计数两个固定点处的未配对模；若某扇区在 $T\to0$ 时 $V\to1$，则 $\nu_\pi=0$，$\nu_0=\operatorname{Tr}(C)$。</p>
