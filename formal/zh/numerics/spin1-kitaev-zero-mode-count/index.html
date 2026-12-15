@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1">
-<link rel="stylesheet" href="/formal/formal.css?v=v0.48.0">
+<link rel="stylesheet" href="/formal/formal.css?v=v0.49.0">
 <script>
 window.MathJax = {
   tex: {
@@ -120,7 +120,7 @@ window.MathJax = {
 <p><strong>核心主张。</strong> 对周期偶数长 spin-1 Kitaev 链（交替 $x/y$ 键交换，均匀耦合 $J_x=J_y$），按键电荷算符 $B_j$ 把 $3^L$ 维希尔伯特空间分成 $2^L$ 个扇区；对每个扇区计算手征不平衡 $\Delta_w$，则总手征指标</p>
 <pre><code>N_L = sum_w |Delta_w|</code></pre>
 <p>应等于 Jacobsthal 数 $(2^{L+1}+1)/3 = J_{L+1}$，从而给出精确零模数目的下界。</p>
-<p><strong>为什么重要。</strong> 这是论文的核心精确计数结果之一，也是 spin-1 Kitaev 链手征零模与一般“子空间维度不平衡”原理的干净结合；而且只用 $3\times3$ 转移矩阵即可严格检查，适合 32GB 本机完成。</p>
+<p><strong>为什么重要。</strong> 这是论文的核心精确计数结果之一，也是 spin-1 Kitaev 链手征零模与一般“子空间维度不平衡”原理的干净结合；而且只用 $3\times3$ 转移矩阵即可严格检查，适合本地小规模计算完成。</p>
 <p><strong>本页复现了什么。</strong> <code>numerics/spin1_kitaev/</code> 构造论文式 (14) 的转移矩阵 $T^{(\\pm)}$ 和式 (17) 的手征奇偶矩阵 $D=\\operatorname{diag}(1,1,-1)$，对 $L=4,6,8,10,12,14,16$ 枚举全部 $2^L$ 个键电荷扇区，计算每个扇区的维度 $D(w)$ 和 $\Delta_w$，并求和。</p>
 <p><strong>论证逻辑。</strong> 扇区维度由 $D(w)=\\operatorname{Tr}\\prod_j T^{(w_j)}$ 给出；手征不平衡由插入奇键 $D$ 的转移矩阵乘积迹给出；总手征指标是所有扇区 $|\\Delta_w|$ 之和；再与 Jacobsthal 公式比较，并检查扇区维度总和为 $3^L$。</p>
 <h2>结果</h2>
@@ -222,7 +222,7 @@ def matmul(A: Matrix, B: Matrix) -&gt; Matrix:
 <section class="formal-section formal-feedback">
   <div class="formal-section-head"><h2>反馈</h2><span>claim-spin1-kitaev-zero-mode-count</span></div>
   <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
-  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-spin1-kitaev-zero-mode-count%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fspin1-kitaev-zero-mode-count%2F%0AVersion%3A+v0.48.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-spin1-kitaev-zero-mode-count%0AClaim%3A+claim-spin1-kitaev-zero-mode-count%0ARuns%3A+spin1-kitaev-fa277046cfdf%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
+  <p><a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/issues/new?title=%5BFormal%5D%5Bclaim-spin1-kitaev-zero-mode-count%5D+Feedback&amp;body=Page%3A+https%3A%2F%2Fwww.loomsci.com%2Fformal%2Fzh%2Fnumerics%2Fspin1-kitaev-zero-mode-count%2F%0AVersion%3A+v0.49.0%0ALanguage%3A+zh%0AFeedback+ID%3A+claim-spin1-kitaev-zero-mode-count%0AClaim%3A+claim-spin1-kitaev-zero-mode-count%0ARuns%3A+spin1-kitaev-fa277046cfdf%0A%0AObserved%3A%0A%0AExpected%3A%0A%0AEvidence+%2F+source%3A&amp;labels=formal-feedback" target="_blank" rel="noopener">报告问题 / Open an issue</a>
   <a class="formal-button" href="https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction" target="_blank" rel="noopener">参与讨论 / Open discussion</a></p>
 </section>
 
